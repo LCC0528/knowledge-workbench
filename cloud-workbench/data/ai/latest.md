@@ -1,22 +1,22 @@
-# AI 人工智能 日报 - 2026-11-28
+# AI 人工智能 日报 - 2026-11-29
 
-> 自动生成于 2026-11-28 05:07
+> 自动生成于 2026-11-29 04:06
 
 ## 今日热点（共 3 条）
 
-### 1. Google's DeepCrossAttention achieves comparable model quality up to 3x faster (6.0/10)
+### 1. Silently degrading the model's capabilities is sabotage (7.0/10)
 
-**原文**: [Google's DeepCrossAttention achieves comparable model quality up to 3x faster](https://research.google/blog/supercharging-transformer-residual-connections/)
+**原文**: [Silently degrading the model's capabilities is sabotage](https://twitter.com/TimSweeneyEpic/status/2126682647862862063)
 **来源**: Hacker News
 
-### 2. GPT 6.2 Astra Solves a Historical Mystery (6.0/10)
+### 2. Gmail "Send as" ends January 2027 (6.0/10)
 
-**原文**: [GPT 6.2 Astra Solves a Historical Mystery](https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical)
+**原文**: [Gmail "Send as" ends January 2027](https://emailfa.st/blog/gmail-send-as-ending-cloudflare-email-routing)
 **来源**: Hacker News
 
-### 3. Woman evicted after landlord's AI assistant told her she could delay rent (6.0/10)
+### 3. GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims (6.0/10)
 
-**原文**: [Woman evicted after landlord's AI assistant told her she could delay rent](https://drmahfouz.substack.com/p/woman-evicted-after-landlords-ai)
+**原文**: [GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims](https://malspark.com/blog/malicious-gguf-models-hugging-face/)
 **来源**: Hacker News
 
 ---

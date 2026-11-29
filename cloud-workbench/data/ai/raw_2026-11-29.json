@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-29",
+  "topic": "ai",
+  "items": [
+    {
+      "title": "Silently degrading the model's capabilities is sabotage",
+      "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
+      "source": "Hacker News",
+      "score": 712,
+      "text": "",
+      "ai_score": 7.0
+    },
+    {
+      "title": "Gmail \"Send as\" ends January 2027",
+      "url": "https://emailfa.st/blog/gmail-send-as-ending-cloudflare-email-routing",
+      "source": "Hacker News",
+      "score": 325,
+      "text": "",
+      "ai_score": 6.0
+    },
+    {
+      "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims",
+      "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+      "source": "Hacker News",
+      "score": 285,
+      "text": "",
+      "ai_score": 6.0
+    }
+  ]
+}
