@@ -1,7 +1,27 @@
 {
-  "updated": "2026-11-29",
-  "count": 513,
+  "updated": "2026-11-30",
+  "count": 515,
   "items": [
+    {
+      "title": "Why I can't sell you a €1 email inbox",
+      "url": "https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/",
+      "source": "Hacker News",
+      "score": 723,
+      "text": "",
+      "ai_score": 7.0,
+      "date": "2026-11-30",
+      "topic": "ai"
+    },
+    {
+      "title": "If you want failover to work well, use it often",
+      "url": "https://bencane.com/posts/2026-11-25-failover-often/",
+      "source": "Hacker News",
+      "score": 335,
+      "text": "",
+      "ai_score": 6.0,
+      "date": "2026-11-30",
+      "topic": "ai"
+    },
     {
       "title": "Silently degrading the model's capabilities is sabotage",
       "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",

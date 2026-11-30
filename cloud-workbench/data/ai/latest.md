@@ -1,22 +1,17 @@
-# AI 人工智能 日报 - 2026-11-29
+# AI 人工智能 日报 - 2026-11-30
 
-> 自动生成于 2026-11-29 04:06
+> 自动生成于 2026-11-30 04:40
 
-## 今日热点（共 3 条）
+## 今日热点（共 2 条）
 
-### 1. Silently degrading the model's capabilities is sabotage (7.0/10)
+### 1. Why I can't sell you a €1 email inbox (7.0/10)
 
-**原文**: [Silently degrading the model's capabilities is sabotage](https://twitter.com/TimSweeneyEpic/status/2126682647862862063)
+**原文**: [Why I can't sell you a €1 email inbox](https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/)
 **来源**: Hacker News
 
-### 2. Gmail "Send as" ends January 2027 (6.0/10)
+### 2. If you want failover to work well, use it often (6.0/10)
 
-**原文**: [Gmail "Send as" ends January 2027](https://emailfa.st/blog/gmail-send-as-ending-cloudflare-email-routing)
-**来源**: Hacker News
-
-### 3. GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims (6.0/10)
-
-**原文**: [GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims](https://malspark.com/blog/malicious-gguf-models-hugging-face/)
+**原文**: [If you want failover to work well, use it often](https://bencane.com/posts/2026-11-25-failover-often/)
 **来源**: Hacker News
 
 ---
