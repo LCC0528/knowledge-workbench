@@ -6404,5 +6404,17 @@
     "nextReviewDate": "2026-11-28",
     "lastReviewDate": null,
     "phonetic": ""
+  },
+  {
+    "id": 1795847047236,
+    "word": "yield",
+    "translation": "v. 产生（收益/结果）；屈服，让步；出产 n. 产量；收益 (yield-yielded-yielded) 【易混淆词：surrender (投降), submit (屈服), produce (生产)】【派生词：yielding (adj. 柔顺的；屈服的), unyielding (adj. 不屈的)】【固定搭配：yield to (屈服于；让步于), yield results (产生结果), high yield (高产量/高收益)】",
+    "example": "The new agricultural techniques have helped to yield a much better harvest this year.",
+    "exampleTranslation": "新的农业技术帮助今年获得了更好的收成。",
+    "createdDate": "2026-11-28",
+    "level": 0,
+    "nextReviewDate": "2026-11-28",
+    "lastReviewDate": null,
+    "phonetic": "/jiːld/"
   }
 ]
