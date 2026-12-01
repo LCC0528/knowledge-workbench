@@ -6476,5 +6476,29 @@
     "nextReviewDate": "2026-12-01",
     "lastReviewDate": null,
     "phonetic": "/ˈmiːdɪəm/"
+  },
+  {
+    "id": 1796102249887,
+    "word": "relate",
+    "translation": "v. 有关联；讲述；理解；认同 (relate-related-related) 【易混淆词：connect (连接), associate (联系), link (联系)】【派生词：relation (n. 关系；亲属), relationship (n. 关系), relative (adj. 相对的；n. 亲戚), related (adj. 相关的)】【固定搭配：relate to (与...有关；理解；认同), be related to (与...有关), relate sth. to sb. (向某人讲述某事)】",
+    "example": "Many adults find it hard to relate to the problems faced by teenagers.",
+    "exampleTranslation": "很多成年人发现很难理解青少年面临的问题。",
+    "createdDate": "2026-12-01",
+    "level": 0,
+    "nextReviewDate": "2026-12-01",
+    "lastReviewDate": null,
+    "phonetic": "/ɹiˈleɪt/"
+  },
+  {
+    "id": 1796102294283,
+    "word": "present",
+    "translation": "adj. 现在的；出席的；存在的 n. 礼物；现在 v. 提出；呈现；颁发；赠送 (present-presented-presented) 【易混淆词：gift (礼物), current (现在的), absent (缺席的)】【派生词：presence (n. 出席；存在), presentation (n. 展示；陈述；颁发), presently (adv. 目前；不久)】【固定搭配：at present (目前), be present at (出席...), present sth. to sb. (向某人提交/颁发某物), for the present (暂时)】",
+    "example": "The manager presented a detailed report to the board members at the meeting.",
+    "exampleTranslation": "经理在会上向董事会成员提交了一份详细的报告。",
+    "createdDate": "2026-12-01",
+    "level": 0,
+    "nextReviewDate": "2026-12-01",
+    "lastReviewDate": null,
+    "phonetic": "/pɹəˈzɛnt/"
   }
 ]
