@@ -6427,6 +6427,18 @@
     "level": 0,
     "nextReviewDate": "2026-12-01",
     "lastReviewDate": null,
-    "phonetic": ""
+    "phonetic": "/ˈhɑːməni/"
+  },
+  {
+    "id": 1796101902784,
+    "word": "allow",
+    "translation": "v. 允许，准许；给予；承认 (allow-allowed-allowed) 【易混淆词：permit (允许，较正式), let (让，口语), forbid (禁止)】【派生词：allowance (n. 津贴；允许), allowable (adj. 可允许的)】【固定搭配：allow sb. to do sth. (允许某人做某事), allow for (考虑到；顾及), allow of (容许...的可能)】",
+    "example": "The new policy allows employees to work from home two days a week.",
+    "exampleTranslation": "新政策允许员工每周在家办公两天。",
+    "createdDate": "2026-12-01",
+    "level": 0,
+    "nextReviewDate": "2026-12-01",
+    "lastReviewDate": null,
+    "phonetic": "/əˈlaʊ/"
   }
 ]
