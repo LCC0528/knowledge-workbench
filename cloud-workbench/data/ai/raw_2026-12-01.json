@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-01",
+  "topic": "ai",
+  "items": [
+    {
+      "title": "Cloudflare Clairic System One Extraction Models Are Now Open-Weight",
+      "url": "https://blog.cloudflare.com/open-clairic/",
+      "source": "Hacker News",
+      "score": 200,
+      "text": "",
+      "ai_score": 6.0
+    },
+    {
+      "title": "CrowdGPT – A Collaboratively Trained AI",
+      "url": "https://www.crowdgpt.net/",
+      "source": "Hacker News",
+      "score": 499,
+      "text": "",
+      "ai_score": 6.0
+    },
+    {
+      "title": "People must remain in control of the future",
+      "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+      "source": "Hacker News",
+      "score": 267,
+      "text": "",
+      "ai_score": 6.0
+    },
+    {
+      "title": "A Visual Guide to Agent Harnesses",
+      "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses",
+      "source": "Hacker News",
+      "score": 337,
+      "text": "",
+      "ai_score": 6.0
+    },
+    {
+      "title": "DoorDash reduced LLM search costs by 98% without losing accuracy",
+      "url": "https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/",
+      "source": "Hacker News",
+      "score": 230,
+      "text": "",
+      "ai_score": 6.0
+    }
+  ]
+}
