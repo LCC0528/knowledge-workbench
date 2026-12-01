@@ -348,8 +348,8 @@
     "exampleTranslation": "",
     "createdDate": "2026-07-29",
     "level": 0,
-    "nextReviewDate": "2026-10-09",
-    "lastReviewDate": "2026-10-08"
+    "nextReviewDate": "2026-12-02",
+    "lastReviewDate": "2026-12-01"
   },
   {
     "id": 1785328044654,
@@ -2501,9 +2501,9 @@
   {
     "id": 1788037471101,
     "word": "conscious",
-    "translation": "adj. 有意识的，意识到的",
-    "example": "",
-    "exampleTranslation": "",
+    "translation": "adj. 意识到的；神志清醒的；有知觉的；刻意的 (形容词，无变形) 【易混淆词：aware (意识到的), awake (醒着的), unconscious (无意识的)】【派生词：consciousness (n. 意识；知觉), consciously (adv. 有意识地), subconscious (adj. 潜意识的), unconscious (adj. 失去知觉的；无意识的)】【固定搭配：be conscious of (意识到...), conscious effort (刻意的努力), self-conscious (自觉的；难为情的), environmentally conscious (有环保意识的)】",
+    "example": "She was very conscious of the fact that she was the only woman in the room.",
+    "exampleTranslation": "她非常清楚地意识到自己是房间里唯一的女性。",
     "createdDate": "2026-08-30",
     "level": 0,
     "nextReviewDate": "2026-09-21",
@@ -2733,9 +2733,9 @@
     "example": "Students should have easy access to the library's online resources.",
     "exampleTranslation": "学生应该能方便地使用图书馆的在线资源。(词根：cess (走) / 构词：ac- (向) + cess (走) → 走向 → 接近；使用权)",
     "createdDate": "2026-08-30",
-    "level": 2,
-    "nextReviewDate": "2026-11-18",
-    "lastReviewDate": "2026-11-15",
+    "level": 3,
+    "nextReviewDate": "2026-12-08",
+    "lastReviewDate": "2026-12-01",
     "phonetic": ""
   },
   {
