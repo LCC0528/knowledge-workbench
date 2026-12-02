@@ -1,7 +1,67 @@
 {
-  "updated": "2026-12-01",
-  "count": 520,
+  "updated": "2026-12-02",
+  "count": 526,
   "items": [
+    {
+      "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+      "url": "https://www.aboutamazon.com/amazon-ergo",
+      "source": "Hacker News",
+      "score": 1744,
+      "text": "<a href=\"https:&#x2F;&#x2F;techcrunch.com&#x2F;2026&#x2F;12&#x2F;01&#x2F;amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;techcrunch.com&#x2F;2026&#x2F;12&#x2F;01&#x2F;amazon-releases-its-first-...</a><p><a href=\"https:&#x2F;&#x2F;huggingface.co&#x2F;Amazon-FMR&#x2F;Ergo\" rel=\"nofollow\">https:&#x2F;&#x2F;huggingface.co&#x2F;Amazon-FMR&#x2F;Ergo</a>, <a href=\"https:&#x2F;&#x2F;huggingface.co&#x2F;collections&#x2F;Amazon-FMR&#x2F;amazon-ergo\" rel=\"nofollow\">https:&#x2F;&#x2F;huggingface.co&#x2F;collections&#x2F;Amazon-FMR&#x2F;amazon-ergo</a>",
+      "ai_score": 8.0,
+      "date": "2026-12-02",
+      "topic": "ai"
+    },
+    {
+      "title": "CellGemma – Model built to help accelerate discovery of new cancer therapies",
+      "url": "https://deepmind.google/models/gemma/cellgemma/",
+      "source": "Hacker News",
+      "score": 510,
+      "text": "",
+      "ai_score": 7.0,
+      "date": "2026-12-02",
+      "topic": "ai"
+    },
+    {
+      "title": "AI 'prepping' for the medium term",
+      "url": "https://anil.recoil.org/notes/ai-prepping",
+      "source": "Hacker News",
+      "score": 106,
+      "text": "",
+      "ai_score": 6.0,
+      "date": "2026-12-02",
+      "topic": "ai"
+    },
+    {
+      "title": "GameMaker adopts Godot's AI policy, hoping to establish consistency",
+      "url": "https://gamemaker.io/en/blog/gamemaker-ai-contributions",
+      "source": "Hacker News",
+      "score": 164,
+      "text": "",
+      "ai_score": 6.0,
+      "date": "2026-12-02",
+      "topic": "ai"
+    },
+    {
+      "title": "Code-driven AI illustrations are more useful than images from image models",
+      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "source": "Hacker News",
+      "score": 426,
+      "text": "",
+      "ai_score": 6.0,
+      "date": "2026-12-02",
+      "topic": "ai"
+    },
+    {
+      "title": "The Bitter Lesson Ate Your AI Factory",
+      "url": "https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/",
+      "source": "Hacker News",
+      "score": 304,
+      "text": "",
+      "ai_score": 6.0,
+      "date": "2026-12-02",
+      "topic": "ai"
+    },
     {
       "title": "Cloudflare Clairic System One Extraction Models Are Now Open-Weight",
       "url": "https://blog.cloudflare.com/open-clairic/",
