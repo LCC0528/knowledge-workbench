@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-03",
+  "topic": "ai",
+  "items": [
+    {
+      "title": "Prelude 9B open European model",
+      "url": "https://openeurollm.eu/blog/prelude-announcement",
+      "source": "Hacker News",
+      "score": 641,
+      "text": "",
+      "ai_score": 7.0
+    },
+    {
+      "title": "Rex is now available to everyone",
+      "url": "https://www.superlogical.com/updates/rex-available-to-everyone",
+      "source": "Hacker News",
+      "score": 501,
+      "text": "",
+      "ai_score": 7.0
+    },
+    {
+      "title": "Redmond WA Police secretly implemented AI mass surveillance",
+      "url": "https://eastsidewatch.com/news/2026/11/redmond-police-secretly-implemented-ai-mass-surveillance/",
+      "source": "Hacker News",
+      "score": 122,
+      "text": "",
+      "ai_score": 6.0
+    },
+    {
+      "title": "How Far Behind Are Open-Weight Models?",
+      "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
+      "source": "Hacker News",
+      "score": 422,
+      "text": "",
+      "ai_score": 6.0
+    },
+    {
+      "title": "Post-quantum key exchange in Tailscale v1.106",
+      "url": "https://tailscale.com/blog/pqc-key-exchange",
+      "source": "Hacker News",
+      "score": 214,
+      "text": "",
+      "ai_score": 6.0
+    },
+    {
+      "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts (MoE) model",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+      "source": "Hacker News",
+      "score": 362,
+      "text": "",
+      "ai_score": 6.0
+    },
+    {
+      "title": "Man Hooks Up His 1994 Jeep Cherokee to ChatGPT",
+      "url": "https://www.thedrive.com/news/man-hooks-up-his-1994-jeep-cherokee-to-chatgpt-and-the-results-are-astounding",
+      "source": "Hacker News",
+      "score": 111,
+      "text": "",
+      "ai_score": 6.0
+    },
+    {
+      "title": "Show HN: Nixorium – NixOS fleet management, in daily use in my school's labs",
+      "url": "https://github.com/giovantenne/nixorium",
+      "source": "Hacker News",
+      "score": 109,
+      "text": "",
+      "ai_score": 6.0
+    }
+  ]
+}

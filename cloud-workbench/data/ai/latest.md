@@ -1,37 +1,47 @@
-# AI 人工智能 日报 - 2026-12-02
+# AI 人工智能 日报 - 2026-12-03
 
-> 自动生成于 2026-12-02 18:43
+> 自动生成于 2026-12-03 22:26
 
-## 今日热点（共 6 条）
+## 今日热点（共 8 条）
 
-### 1. Amazon Ergo: A fast, cost-effective open-weights model (8.0/10)
+### 1. Prelude 9B open European model (7.0/10)
 
-**原文**: [Amazon Ergo: A fast, cost-effective open-weights model](https://www.aboutamazon.com/amazon-ergo)
+**原文**: [Prelude 9B open European model](https://openeurollm.eu/blog/prelude-announcement)
 **来源**: Hacker News
 
-### 2. CellGemma – Model built to help accelerate discovery of new cancer therapies (7.0/10)
+### 2. Rex is now available to everyone (7.0/10)
 
-**原文**: [CellGemma – Model built to help accelerate discovery of new cancer therapies](https://deepmind.google/models/gemma/cellgemma/)
+**原文**: [Rex is now available to everyone](https://www.superlogical.com/updates/rex-available-to-everyone)
 **来源**: Hacker News
 
-### 3. AI 'prepping' for the medium term (6.0/10)
+### 3. Redmond WA Police secretly implemented AI mass surveillance (6.0/10)
 
-**原文**: [AI 'prepping' for the medium term](https://anil.recoil.org/notes/ai-prepping)
+**原文**: [Redmond WA Police secretly implemented AI mass surveillance](https://eastsidewatch.com/news/2026/11/redmond-police-secretly-implemented-ai-mass-surveillance/)
 **来源**: Hacker News
 
-### 4. GameMaker adopts Godot's AI policy, hoping to establish consistency (6.0/10)
+### 4. How Far Behind Are Open-Weight Models? (6.0/10)
 
-**原文**: [GameMaker adopts Godot's AI policy, hoping to establish consistency](https://gamemaker.io/en/blog/gamemaker-ai-contributions)
+**原文**: [How Far Behind Are Open-Weight Models?](https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html)
 **来源**: Hacker News
 
-### 5. Code-driven AI illustrations are more useful than images from image models (6.0/10)
+### 5. Post-quantum key exchange in Tailscale v1.106 (6.0/10)
 
-**原文**: [Code-driven AI illustrations are more useful than images from image models](https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/)
+**原文**: [Post-quantum key exchange in Tailscale v1.106](https://tailscale.com/blog/pqc-key-exchange)
 **来源**: Hacker News
 
-### 6. The Bitter Lesson Ate Your AI Factory (6.0/10)
+### 6. MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts (MoE) model (6.0/10)
 
-**原文**: [The Bitter Lesson Ate Your AI Factory](https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/)
+**原文**: [MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts (MoE) model](https://github.com/MiniMax-AI/MiniMax-M4)
+**来源**: Hacker News
+
+### 7. Man Hooks Up His 1994 Jeep Cherokee to ChatGPT (6.0/10)
+
+**原文**: [Man Hooks Up His 1994 Jeep Cherokee to ChatGPT](https://www.thedrive.com/news/man-hooks-up-his-1994-jeep-cherokee-to-chatgpt-and-the-results-are-astounding)
+**来源**: Hacker News
+
+### 8. Show HN: Nixorium – NixOS fleet management, in daily use in my school's labs (6.0/10)
+
+**原文**: [Show HN: Nixorium – NixOS fleet management, in daily use in my school's labs](https://github.com/giovantenne/nixorium)
 **来源**: Hacker News
 
 ---
