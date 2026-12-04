@@ -5644,9 +5644,9 @@
     "example": "The manager rejected my application because I lacked experience.",
     "exampleTranslation": "经理拒绝了我的申请，因为我缺乏经验。(词根：ject (扔) / 构词：re- (回) + ject (扔) → 扔回去 → 拒绝)",
     "createdDate": "2026-10-01",
-    "level": 0,
-    "nextReviewDate": "2026-10-01",
-    "lastReviewDate": null,
+    "level": 1,
+    "nextReviewDate": "2026-12-05",
+    "lastReviewDate": "2026-12-04",
     "phonetic": ""
   },
   {
