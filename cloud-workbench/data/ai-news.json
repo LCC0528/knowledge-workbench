@@ -1,7 +1,87 @@
 {
-  "updated": "2026-12-03",
-  "count": 534,
+  "updated": "2026-12-04",
+  "count": 542,
   "items": [
+    {
+      "title": "I quit big tech to build with AI",
+      "url": "https://drawsolve.com/blog/building-with-ai",
+      "source": "Hacker News",
+      "score": 634,
+      "text": "Author here. I’m a career mechanical&#x2F;product-design engineer (23 years in hardware, first real software build) who left Big Tech in April to build a first-principles engineering physics engine solo with coding agents (LLMs formulate symbolic residual equations R(x) = 0), and an independent deterministic solver handles all the math and goal-seeking.<p>Across 1,000+ sessions, ~300k LOC, and a test suite ~75% the size of the product, the most surprising part was Week 2: newer frontier models obsoleted most of my 5-month, 89-step stateless pipeline, letting me refactor down to 15 steps and delete ~100k LOC while making the engine stronger across new domains.<p>Happy to answer technical questions on preventing architectural drift across 1,000+ agent sessions, solver&#x2F;LLM boundaries, or the 89→15 step rebuild.",
+      "ai_score": 7.0,
+      "date": "2026-12-04",
+      "topic": "ai"
+    },
+    {
+      "title": "How far behind are open-weight models?",
+      "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
+      "source": "Hacker News",
+      "score": 686,
+      "text": "",
+      "ai_score": 7.0,
+      "date": "2026-12-04",
+      "topic": "ai"
+    },
+    {
+      "title": "Rex is now available to everyone",
+      "url": "https://www.superlogical.com/updates/rex-available-to-everyone",
+      "source": "Hacker News",
+      "score": 904,
+      "text": "",
+      "ai_score": 7.0,
+      "date": "2026-12-04",
+      "topic": "ai"
+    },
+    {
+      "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+      "source": "Hacker News",
+      "score": 514,
+      "text": "",
+      "ai_score": 7.0,
+      "date": "2026-12-04",
+      "topic": "ai"
+    },
+    {
+      "title": "Prelude 9B open European model",
+      "url": "https://openeurollm.eu/blog/prelude-announcement",
+      "source": "Hacker News",
+      "score": 910,
+      "text": "",
+      "ai_score": 7.0,
+      "date": "2026-12-04",
+      "topic": "ai"
+    },
+    {
+      "title": "Intellectual Debt After Generative AI",
+      "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
+      "source": "Hacker News",
+      "score": 198,
+      "text": "",
+      "ai_score": 6.0,
+      "date": "2026-12-04",
+      "topic": "ai"
+    },
+    {
+      "title": "Post-quantum key exchange in Tailscale v1.106",
+      "url": "https://tailscale.com/blog/pqc-key-exchange",
+      "source": "Hacker News",
+      "score": 447,
+      "text": "",
+      "ai_score": 6.0,
+      "date": "2026-12-04",
+      "topic": "ai"
+    },
+    {
+      "title": "Man hooks up his 1994 Jeep Cherokee to ChatGPT",
+      "url": "https://www.thedrive.com/news/man-hooks-up-his-1994-jeep-cherokee-to-chatgpt-and-the-results-are-astounding",
+      "source": "Hacker News",
+      "score": 232,
+      "text": "",
+      "ai_score": 6.0,
+      "date": "2026-12-04",
+      "topic": "ai"
+    },
     {
       "title": "Prelude 9B open European model",
       "url": "https://openeurollm.eu/blog/prelude-announcement",
