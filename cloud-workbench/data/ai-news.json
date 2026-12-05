@@ -1,7 +1,87 @@
 {
-  "updated": "2026-12-04",
-  "count": 542,
+  "updated": "2026-12-05",
+  "count": 550,
   "items": [
+    {
+      "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
+      "url": "https://an.dywa.ng/ecc.html",
+      "source": "Hacker News",
+      "score": 823,
+      "text": "",
+      "ai_score": 7.0,
+      "date": "2026-12-05",
+      "topic": "ai"
+    },
+    {
+      "title": "Intellectual Debt After Generative AI",
+      "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
+      "source": "Hacker News",
+      "score": 521,
+      "text": "",
+      "ai_score": 7.0,
+      "date": "2026-12-05",
+      "topic": "ai"
+    },
+    {
+      "title": "My OpenAI Dot made a discovery without me asking",
+      "url": "https://echo.ls/dots-cwc/",
+      "source": "Hacker News",
+      "score": 350,
+      "text": "",
+      "ai_score": 6.0,
+      "date": "2026-12-05",
+      "topic": "ai"
+    },
+    {
+      "title": "OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf]",
+      "url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf",
+      "source": "Hacker News",
+      "score": 123,
+      "text": "<a href=\"https:&#x2F;&#x2F;github.com&#x2F;openai&#x2F;math&#x2F;tree&#x2F;main&#x2F;preprints&#x2F;Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;openai&#x2F;math&#x2F;tree&#x2F;main&#x2F;preprints&#x2F;Exotic-fo...</a>",
+      "ai_score": 6.0,
+      "date": "2026-12-05",
+      "topic": "ai"
+    },
+    {
+      "title": "OpenAI's matrix multiplication paper solved a harder problem in computer science",
+      "url": "https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/",
+      "source": "Hacker News",
+      "score": 124,
+      "text": "<a href=\"https:&#x2F;&#x2F;archive.ph&#x2F;vNsW4\" rel=\"nofollow\">https:&#x2F;&#x2F;archive.ph&#x2F;vNsW4</a>",
+      "ai_score": 6.0,
+      "date": "2026-12-05",
+      "topic": "ai"
+    },
+    {
+      "title": "Claude still falls for old jailbreak exploits",
+      "url": "https://spectrum.ieee.org/anthropic-ipo-security",
+      "source": "Hacker News",
+      "score": 333,
+      "text": "",
+      "ai_score": 6.0,
+      "date": "2026-12-05",
+      "topic": "ai"
+    },
+    {
+      "title": "Measuring model capabilities for pacing the frontier",
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "source": "Hacker News",
+      "score": 159,
+      "text": "",
+      "ai_score": 6.0,
+      "date": "2026-12-05",
+      "topic": "ai"
+    },
+    {
+      "title": "An OS with no threads: The Actor Model",
+      "url": "https://www.timdbg.com/posts/dbgos-actor-model/",
+      "source": "Hacker News",
+      "score": 310,
+      "text": "",
+      "ai_score": 6.0,
+      "date": "2026-12-05",
+      "topic": "ai"
+    },
     {
       "title": "I quit big tech to build with AI",
       "url": "https://drawsolve.com/blog/building-with-ai",

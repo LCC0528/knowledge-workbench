@@ -1,47 +1,47 @@
-# AI 人工智能 日报 - 2026-12-04
+# AI 人工智能 日报 - 2026-12-05
 
-> 自动生成于 2026-12-04 11:46
+> 自动生成于 2026-12-05 04:51
 
 ## 今日热点（共 8 条）
 
-### 1. I quit big tech to build with AI (7.0/10)
+### 1. Did AI rediscover a cryptographic attack NSA had known since 2015? (7.0/10)
 
-**原文**: [I quit big tech to build with AI](https://drawsolve.com/blog/building-with-ai)
+**原文**: [Did AI rediscover a cryptographic attack NSA had known since 2015?](https://an.dywa.ng/ecc.html)
 **来源**: Hacker News
 
-### 2. How far behind are open-weight models? (7.0/10)
-
-**原文**: [How far behind are open-weight models?](https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html)
-**来源**: Hacker News
-
-### 3. Rex is now available to everyone (7.0/10)
-
-**原文**: [Rex is now available to everyone](https://www.superlogical.com/updates/rex-available-to-everyone)
-**来源**: Hacker News
-
-### 4. MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model (7.0/10)
-
-**原文**: [MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model](https://github.com/MiniMax-AI/MiniMax-M4)
-**来源**: Hacker News
-
-### 5. Prelude 9B open European model (7.0/10)
-
-**原文**: [Prelude 9B open European model](https://openeurollm.eu/blog/prelude-announcement)
-**来源**: Hacker News
-
-### 6. Intellectual Debt After Generative AI (6.0/10)
+### 2. Intellectual Debt After Generative AI (7.0/10)
 
 **原文**: [Intellectual Debt After Generative AI](https://www.noemamag.com/intellectual-debt-after-generative-ai/)
 **来源**: Hacker News
 
-### 7. Post-quantum key exchange in Tailscale v1.106 (6.0/10)
+### 3. My OpenAI Dot made a discovery without me asking (6.0/10)
 
-**原文**: [Post-quantum key exchange in Tailscale v1.106](https://tailscale.com/blog/pqc-key-exchange)
+**原文**: [My OpenAI Dot made a discovery without me asking](https://echo.ls/dots-cwc/)
 **来源**: Hacker News
 
-### 8. Man hooks up his 1994 Jeep Cherokee to ChatGPT (6.0/10)
+### 4. OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf] (6.0/10)
 
-**原文**: [Man hooks up his 1994 Jeep Cherokee to ChatGPT](https://www.thedrive.com/news/man-hooks-up-his-1994-jeep-cherokee-to-chatgpt-and-the-results-are-astounding)
+**原文**: [OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf]](https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf)
+**来源**: Hacker News
+
+### 5. OpenAI's matrix multiplication paper solved a harder problem in computer science (6.0/10)
+
+**原文**: [OpenAI's matrix multiplication paper solved a harder problem in computer science](https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/)
+**来源**: Hacker News
+
+### 6. Claude still falls for old jailbreak exploits (6.0/10)
+
+**原文**: [Claude still falls for old jailbreak exploits](https://spectrum.ieee.org/anthropic-ipo-security)
+**来源**: Hacker News
+
+### 7. Measuring model capabilities for pacing the frontier (6.0/10)
+
+**原文**: [Measuring model capabilities for pacing the frontier](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier)
+**来源**: Hacker News
+
+### 8. An OS with no threads: The Actor Model (6.0/10)
+
+**原文**: [An OS with no threads: The Actor Model](https://www.timdbg.com/posts/dbgos-actor-model/)
 **来源**: Hacker News
 
 ---
