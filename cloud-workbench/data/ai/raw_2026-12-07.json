@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-07",
+  "topic": "ai",
+  "items": [
+    {
+      "title": "Making open-source models reliable research assistants for mathematicians",
+      "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
+      "source": "Hacker News",
+      "score": 830,
+      "text": "",
+      "ai_score": 7.0
+    },
+    {
+      "title": "LLM UI smells and how to avoid them",
+      "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "source": "Hacker News",
+      "score": 849,
+      "text": "",
+      "ai_score": 7.0
+    },
+    {
+      "title": "The bitter lesson for agent memory",
+      "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+      "source": "Hacker News",
+      "score": 585,
+      "text": "",
+      "ai_score": 7.0
+    },
+    {
+      "title": "Local models are good enough now",
+      "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
+      "source": "Hacker News",
+      "score": 547,
+      "text": "",
+      "ai_score": 7.0
+    },
+    {
+      "title": "NSA weighing restrictions on AI-powered cryptography work",
+      "url": "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/",
+      "source": "Hacker News",
+      "score": 226,
+      "text": "",
+      "ai_score": 6.0
+    }
+  ]
+}

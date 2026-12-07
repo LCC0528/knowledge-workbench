@@ -1,22 +1,32 @@
-# AI 人工智能 日报 - 2026-12-06
+# AI 人工智能 日报 - 2026-12-07
 
-> 自动生成于 2026-12-06 04:26
+> 自动生成于 2026-12-07 04:48
 
-## 今日热点（共 3 条）
+## 今日热点（共 5 条）
 
-### 1. Joint statement from Anthropic and OpenAI on recent advances in cryptography (7.0/10)
+### 1. Making open-source models reliable research assistants for mathematicians (7.0/10)
 
-**原文**: [Joint statement from Anthropic and OpenAI on recent advances in cryptography](https://www.anthropic.com/news/joint-statement-cryptography)
+**原文**: [Making open-source models reliable research assistants for mathematicians](https://hy.tencent.ai/research/hymath?langVersion=en)
 **来源**: Hacker News
 
-### 2. The bitter lesson for agent memory (6.0/10)
+### 2. LLM UI smells and how to avoid them (7.0/10)
+
+**原文**: [LLM UI smells and how to avoid them](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb)
+**来源**: Hacker News
+
+### 3. The bitter lesson for agent memory (7.0/10)
 
 **原文**: [The bitter lesson for agent memory](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory)
 **来源**: Hacker News
 
-### 3. Mistral Vibe: The coding agent for chonky codebases (6.0/10)
+### 4. Local models are good enough now (7.0/10)
 
-**原文**: [Mistral Vibe: The coding agent for chonky codebases](https://mistral.ai/products/vibe/)
+**原文**: [Local models are good enough now](https://www.potluria.com/blog/local-models-are-good-enough-now)
+**来源**: Hacker News
+
+### 5. NSA weighing restrictions on AI-powered cryptography work (6.0/10)
+
+**原文**: [NSA weighing restrictions on AI-powered cryptography work](https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/)
 **来源**: Hacker News
 
 ---
