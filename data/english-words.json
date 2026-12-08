@@ -106,8 +106,8 @@
     "exampleTranslation": "",
     "createdDate": "2026-07-29",
     "level": 5,
-    "nextReviewDate": "2026-10-14",
-    "lastReviewDate": "2026-09-14"
+    "nextReviewDate": "2027-01-07",
+    "lastReviewDate": "2026-12-08"
   },
   {
     "id": 1785328044632,
@@ -2853,9 +2853,9 @@
     "example": "",
     "exampleTranslation": "",
     "createdDate": "2026-08-30",
-    "level": 3,
-    "nextReviewDate": "2026-10-10",
-    "lastReviewDate": "2026-10-03",
+    "level": 4,
+    "nextReviewDate": "2026-12-23",
+    "lastReviewDate": "2026-12-08",
     "phonetic": ""
   },
   {
@@ -4588,9 +4588,9 @@
     "example": "This region is famous for its rich natural resources.",
     "exampleTranslation": "这个地区以其丰富的自然资源而闻名。(词根：reg (统治) / 构词：reg (统治) + -ion (名词后缀) → 统治的区域 → 地区)",
     "createdDate": "2026-09-20",
-    "level": 1,
-    "nextReviewDate": "2026-10-04",
-    "lastReviewDate": "2026-10-03",
+    "level": 2,
+    "nextReviewDate": "2026-12-11",
+    "lastReviewDate": "2026-12-08",
     "phonetic": ""
   },
   {
@@ -6448,9 +6448,9 @@
     "example": "The entire building was destroyed in the fire.",
     "exampleTranslation": "整栋大楼在火灾中被摧毁了。",
     "createdDate": "2026-12-01",
-    "level": 0,
-    "nextReviewDate": "2026-12-01",
-    "lastReviewDate": null,
+    "level": 1,
+    "nextReviewDate": "2026-12-09",
+    "lastReviewDate": "2026-12-08",
     "phonetic": "/ənˈtaɪə/"
   },
   {
