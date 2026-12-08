@@ -1,32 +1,27 @@
-# AI 人工智能 日报 - 2026-12-07
+# AI 人工智能 日报 - 2026-12-08
 
-> 自动生成于 2026-12-07 04:48
+> 自动生成于 2026-12-08 08:45
 
-## 今日热点（共 5 条）
+## 今日热点（共 4 条）
 
-### 1. Making open-source models reliable research assistants for mathematicians (7.0/10)
+### 1. Critical Vulnerability Chain in TeamViewer Clients (7.0/10)
 
-**原文**: [Making open-source models reliable research assistants for mathematicians](https://hy.tencent.ai/research/hymath?langVersion=en)
+**原文**: [Critical Vulnerability Chain in TeamViewer Clients](https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/)
 **来源**: Hacker News
 
-### 2. LLM UI smells and how to avoid them (7.0/10)
+### 2. Ask HN: Is AI "Skill" Irrelevant? (6.0/10)
 
-**原文**: [LLM UI smells and how to avoid them](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb)
+**原文**: [Ask HN: Is AI "Skill" Irrelevant?](https://news.ycombinator.com/item?id=50796504)
 **来源**: Hacker News
 
-### 3. The bitter lesson for agent memory (7.0/10)
+### 3. Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures (6.0/10)
 
-**原文**: [The bitter lesson for agent memory](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory)
+**原文**: [Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures](https://twitter.com/__alpoge__/status/2130080183470411888)
 **来源**: Hacker News
 
-### 4. Local models are good enough now (7.0/10)
+### 4. OpenRouter has GPT-4 and GPT-3.5 endpoints but they go to GPT-4.1 mini/4o (6.0/10)
 
-**原文**: [Local models are good enough now](https://www.potluria.com/blog/local-models-are-good-enough-now)
-**来源**: Hacker News
-
-### 5. NSA weighing restrictions on AI-powered cryptography work (6.0/10)
-
-**原文**: [NSA weighing restrictions on AI-powered cryptography work](https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/)
+**原文**: [OpenRouter has GPT-4 and GPT-3.5 endpoints but they go to GPT-4.1 mini/4o](https://bsky.app/profile/emollick.bsky.social/post/3n3wtotp3ps2d)
 **来源**: Hacker News
 
 ---
