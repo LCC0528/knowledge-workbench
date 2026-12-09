@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-09",
+  "topic": "ai",
+  "items": [
+    {
+      "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
+      "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
+      "source": "Hacker News",
+      "score": 323,
+      "text": "",
+      "ai_score": 6.0
+    },
+    {
+      "title": "State of AI, 2026",
+      "url": "https://openrouter.ai/state-of-ai/2026",
+      "source": "Hacker News",
+      "score": 433,
+      "text": "",
+      "ai_score": 6.0
+    },
+    {
+      "title": "Local LLM development is here?",
+      "url": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/",
+      "source": "Hacker News",
+      "score": 344,
+      "text": "",
+      "ai_score": 6.0
+    },
+    {
+      "title": "Cloudflare CLI (cf) 1.0 is now generally available",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/",
+      "source": "Hacker News",
+      "score": 161,
+      "text": "",
+      "ai_score": 6.0
+    },
+    {
+      "title": "I am curious about the anti-AI motivations",
+      "url": "https://twitter.com/ID_AA_Carmack/status/2130364067005251907",
+      "source": "Hacker News",
+      "score": 113,
+      "text": "",
+      "ai_score": 6.0
+    }
+  ]
+}

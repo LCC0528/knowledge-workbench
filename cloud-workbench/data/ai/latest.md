@@ -1,27 +1,32 @@
-# AI 人工智能 日报 - 2026-12-08
+# AI 人工智能 日报 - 2026-12-09
 
-> 自动生成于 2026-12-08 08:45
+> 自动生成于 2026-12-09 08:07
 
-## 今日热点（共 4 条）
+## 今日热点（共 5 条）
 
-### 1. Critical Vulnerability Chain in TeamViewer Clients (7.0/10)
+### 1. Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad (6.0/10)
 
-**原文**: [Critical Vulnerability Chain in TeamViewer Clients](https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/)
+**原文**: [Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad](https://web.eecs.umich.edu/~paulgrub/essay.html)
 **来源**: Hacker News
 
-### 2. Ask HN: Is AI "Skill" Irrelevant? (6.0/10)
+### 2. State of AI, 2026 (6.0/10)
 
-**原文**: [Ask HN: Is AI "Skill" Irrelevant?](https://news.ycombinator.com/item?id=50796504)
+**原文**: [State of AI, 2026](https://openrouter.ai/state-of-ai/2026)
 **来源**: Hacker News
 
-### 3. Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures (6.0/10)
+### 3. Local LLM development is here? (6.0/10)
 
-**原文**: [Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures](https://twitter.com/__alpoge__/status/2130080183470411888)
+**原文**: [Local LLM development is here?](https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/)
 **来源**: Hacker News
 
-### 4. OpenRouter has GPT-4 and GPT-3.5 endpoints but they go to GPT-4.1 mini/4o (6.0/10)
+### 4. Cloudflare CLI (cf) 1.0 is now generally available (6.0/10)
 
-**原文**: [OpenRouter has GPT-4 and GPT-3.5 endpoints but they go to GPT-4.1 mini/4o](https://bsky.app/profile/emollick.bsky.social/post/3n3wtotp3ps2d)
+**原文**: [Cloudflare CLI (cf) 1.0 is now generally available](https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/)
+**来源**: Hacker News
+
+### 5. I am curious about the anti-AI motivations (6.0/10)
+
+**原文**: [I am curious about the anti-AI motivations](https://twitter.com/ID_AA_Carmack/status/2130364067005251907)
 **来源**: Hacker News
 
 ---
