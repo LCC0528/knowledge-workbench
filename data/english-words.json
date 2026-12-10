@@ -358,9 +358,9 @@
     "example": "",
     "exampleTranslation": "",
     "createdDate": "2026-07-29",
-    "level": 4,
-    "nextReviewDate": "2026-12-05",
-    "lastReviewDate": "2026-11-20"
+    "level": 5,
+    "nextReviewDate": "2027-01-09",
+    "lastReviewDate": "2026-12-10"
   },
   {
     "id": 1785328044655,
@@ -1857,9 +1857,9 @@
     "example": "",
     "exampleTranslation": "",
     "createdDate": "2026-08-04",
-    "level": 2,
-    "nextReviewDate": "2026-11-20",
-    "lastReviewDate": "2026-11-17",
+    "level": 3,
+    "nextReviewDate": "2026-12-17",
+    "lastReviewDate": "2026-12-10",
     "phonetic": ""
   },
   {
@@ -2518,8 +2518,8 @@
     "exampleTranslation": "",
     "createdDate": "2026-08-30",
     "level": 5,
-    "nextReviewDate": "2026-11-20",
-    "lastReviewDate": "2026-10-21",
+    "nextReviewDate": "2027-01-09",
+    "lastReviewDate": "2026-12-10",
     "phonetic": ""
   },
   {
@@ -3940,9 +3940,9 @@
     "example": "There has been a significant improvement in air quality since the new policy was implemented.",
     "exampleTranslation": "自新政策实施以来，空气质量有了显著改善。",
     "createdDate": "2026-09-17",
-    "level": 1,
-    "nextReviewDate": "2026-12-05",
-    "lastReviewDate": "2026-12-04",
+    "level": 2,
+    "nextReviewDate": "2026-12-13",
+    "lastReviewDate": "2026-12-10",
     "phonetic": ""
   },
   {
