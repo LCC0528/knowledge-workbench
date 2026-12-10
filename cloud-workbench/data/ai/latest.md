@@ -1,32 +1,37 @@
-# AI 人工智能 日报 - 2026-12-09
+# AI 人工智能 日报 - 2026-12-10
 
-> 自动生成于 2026-12-09 08:07
+> 自动生成于 2026-12-10 11:42
 
-## 今日热点（共 5 条）
+## 今日热点（共 6 条）
 
-### 1. Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad (6.0/10)
+### 1. Theta – A foundation model trained on neural network weights directly (7.0/10)
 
-**原文**: [Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad](https://web.eecs.umich.edu/~paulgrub/essay.html)
+**原文**: [Theta – A foundation model trained on neural network weights directly](https://weightspacelabs.ai/theta/)
 **来源**: Hacker News
 
-### 2. State of AI, 2026 (6.0/10)
+### 2. After Oakland installed classroom air purifiers, kids missed less school (7.0/10)
 
-**原文**: [State of AI, 2026](https://openrouter.ai/state-of-ai/2026)
+**原文**: [After Oakland installed classroom air purifiers, kids missed less school](https://oaklandside.org/2026/12/04/after-oakland-installed-classroom-air-purifiers-kids-missed-less-school/)
 **来源**: Hacker News
 
-### 3. Local LLM development is here? (6.0/10)
+### 3. Vevo Is Ending Operations, but the Music Videos Will Remain (6.0/10)
 
-**原文**: [Local LLM development is here?](https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/)
+**原文**: [Vevo Is Ending Operations, but the Music Videos Will Remain](https://www.rollingstone.com/music/music-news/vevo-ending-operations-music-videos-1235672327/)
 **来源**: Hacker News
 
-### 4. Cloudflare CLI (cf) 1.0 is now generally available (6.0/10)
+### 4. Meta's Universal Brain Model: one encoder for five brain devices, 113k hours (6.0/10)
 
-**原文**: [Cloudflare CLI (cf) 1.0 is now generally available](https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/)
+**原文**: [Meta's Universal Brain Model: one encoder for five brain devices, 113k hours](https://github.com/facebookresearch/universal-brain)
 **来源**: Hacker News
 
-### 5. I am curious about the anti-AI motivations (6.0/10)
+### 5. Cisco Secure Email Gateway: unauthenticated root RCE under active exploitation (6.0/10)
 
-**原文**: [I am curious about the anti-AI motivations](https://twitter.com/ID_AA_Carmack/status/2130364067005251907)
+**原文**: [Cisco Secure Email Gateway: unauthenticated root RCE under active exploitation](https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW)
+**来源**: Hacker News
+
+### 6. A bill to provide for federal oversight of frontier AI [pdf] (6.0/10)
+
+**原文**: [A bill to provide for federal oversight of frontier AI [pdf]](https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf)
 **来源**: Hacker News
 
 ---
