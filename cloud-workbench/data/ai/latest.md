@@ -1,37 +1,37 @@
-# AI 人工智能 日报 - 2026-12-10
+# AI 人工智能 日报 - 2026-12-11
 
-> 自动生成于 2026-12-10 11:42
+> 自动生成于 2026-12-11 12:26
 
 ## 今日热点（共 6 条）
 
-### 1. Theta – A foundation model trained on neural network weights directly (7.0/10)
+### 1. Is your son an open source AI hacker? (7.0/10)
 
-**原文**: [Theta – A foundation model trained on neural network weights directly](https://weightspacelabs.ai/theta/)
+**原文**: [Is your son an open source AI hacker?](https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html)
 **来源**: Hacker News
 
-### 2. After Oakland installed classroom air purifiers, kids missed less school (7.0/10)
+### 2. US govt and frontier AI labs plotting to kill off open-weight AI models? (7.0/10)
 
-**原文**: [After Oakland installed classroom air purifiers, kids missed less school](https://oaklandside.org/2026/12/04/after-oakland-installed-classroom-air-purifiers-kids-missed-less-school/)
+**原文**: [US govt and frontier AI labs plotting to kill off open-weight AI models?](https://twitter.com/franzbruckhoff/status/2130839147124519241)
 **来源**: Hacker News
 
-### 3. Vevo Is Ending Operations, but the Music Videos Will Remain (6.0/10)
+### 3. Pretraining data can play a large role in misalignment (6.0/10)
 
-**原文**: [Vevo Is Ending Operations, but the Music Videos Will Remain](https://www.rollingstone.com/music/music-news/vevo-ending-operations-music-videos-1235672327/)
+**原文**: [Pretraining data can play a large role in misalignment](https://alignment.anthropic.com/2026/pretraining-misalignment/)
 **来源**: Hacker News
 
-### 4. Meta's Universal Brain Model: one encoder for five brain devices, 113k hours (6.0/10)
+### 4. How to Make Real Pixel Art Games with AI (6.0/10)
 
-**原文**: [Meta's Universal Brain Model: one encoder for five brain devices, 113k hours](https://github.com/facebookresearch/universal-brain)
+**原文**: [How to Make Real Pixel Art Games with AI](https://mopan.ai/blog/how-to-make-real-pixel-art-games-with-ai)
 **来源**: Hacker News
 
-### 5. Cisco Secure Email Gateway: unauthenticated root RCE under active exploitation (6.0/10)
+### 5. Grafana introduces open-weight models for Observability (6.0/10)
 
-**原文**: [Cisco Secure Email Gateway: unauthenticated root RCE under active exploitation](https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW)
+**原文**: [Grafana introduces open-weight models for Observability](https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/)
 **来源**: Hacker News
 
-### 6. A bill to provide for federal oversight of frontier AI [pdf] (6.0/10)
+### 6. Artex: AI autonomous penetration testing system (6.0/10)
 
-**原文**: [A bill to provide for federal oversight of frontier AI [pdf]](https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf)
+**原文**: [Artex: AI autonomous penetration testing system](https://github.com/BaaRai/ARTEX)
 **来源**: Hacker News
 
 ---
