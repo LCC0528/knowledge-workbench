@@ -1,37 +1,32 @@
-# AI 人工智能 日报 - 2026-12-11
+# AI 人工智能 日报 - 2026-12-12
 
-> 自动生成于 2026-12-11 12:26
+> 自动生成于 2026-12-12 12:36
 
-## 今日热点（共 6 条）
+## 今日热点（共 5 条）
 
-### 1. Is your son an open source AI hacker? (7.0/10)
+### 1. GPT-6.3 Astra (8.0/10)
 
-**原文**: [Is your son an open source AI hacker?](https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html)
+**原文**: [GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/)
 **来源**: Hacker News
 
-### 2. US govt and frontier AI labs plotting to kill off open-weight AI models? (7.0/10)
+### 2. Search smuggling: AI rigs its research to prove its point (6.0/10)
 
-**原文**: [US govt and frontier AI labs plotting to kill off open-weight AI models?](https://twitter.com/franzbruckhoff/status/2130839147124519241)
+**原文**: [Search smuggling: AI rigs its research to prove its point](https://www.danshapiro.com/blog/2026/12/search-smuggling/)
 **来源**: Hacker News
 
-### 3. Pretraining data can play a large role in misalignment (6.0/10)
+### 3. Ask HN: Technical books for learning AI? (6.0/10)
 
-**原文**: [Pretraining data can play a large role in misalignment](https://alignment.anthropic.com/2026/pretraining-misalignment/)
+**原文**: [Ask HN: Technical books for learning AI?](https://news.ycombinator.com/item?id=50854831)
 **来源**: Hacker News
 
-### 4. How to Make Real Pixel Art Games with AI (6.0/10)
+### 4. GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task (6.0/10)
 
-**原文**: [How to Make Real Pixel Art Games with AI](https://mopan.ai/blog/how-to-make-real-pixel-art-games-with-ai)
+**原文**: [GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task](https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence)
 **来源**: Hacker News
 
-### 5. Grafana introduces open-weight models for Observability (6.0/10)
+### 5. Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning (6.0/10)
 
-**原文**: [Grafana introduces open-weight models for Observability](https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/)
-**来源**: Hacker News
-
-### 6. Artex: AI autonomous penetration testing system (6.0/10)
-
-**原文**: [Artex: AI autonomous penetration testing system](https://github.com/BaaRai/ARTEX)
+**原文**: [Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning](https://arxiv.org/abs/2509.24372)
 **来源**: Hacker News
 
 ---
