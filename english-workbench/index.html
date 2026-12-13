@@ -182,6 +182,8 @@
             gap: 6px;
         }
         .btn:active { transform: scale(0.96); }
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        .btn:disabled:active { transform: none; }
         .btn-primary { background: var(--primary); color: white; }
         .btn-primary:hover { background: var(--primary-dark); }
         .btn-accent { background: var(--accent); color: white; }
@@ -388,6 +390,75 @@
         .sparkline { display:flex; align-items:flex-end; gap:2px; height:60px; padding:4px 0; }
         .sparkline .dot { flex:1; border-radius:2px 2px 0 0; min-height:2px; transition:height 0.5s ease; }
 
+        /* ===== 中 → 英 拼写练习 ===== */
+        .review-card .word-prompt {
+            font-size: 24px;
+            line-height: 1.5;
+            letter-spacing: 0;
+            word-break: break-word;
+        }
+        .review-card .word-prompt.word-small { font-size: 20px; }
+        .review-card .answer-section .answer-word {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            letter-spacing: 0.3px;
+            margin-bottom: 6px;
+            word-break: break-word;
+        }
+        .spell-wrap { width: 100%; margin: 2px 0 16px; }
+        .spell-input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #e3e8e5;
+            border-radius: var(--radius-sm);
+            font-size: 18px;
+            text-align: center;
+            font-family: inherit;
+            background: #fafafa;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .spell-input:focus { outline: none; border-color: var(--primary); background: #fff; }
+        .spell-input[readonly] { color: var(--text-light); background: #f4f6f5; }
+        .spell-input.spell-wrong { border-color: var(--danger); background: #fdf3f3; }
+        .spell-input.spell-right { border-color: var(--success); background: #f2f8f3; }
+        .spell-feedback {
+            font-size: 13px;
+            min-height: 18px;
+            margin-top: 8px;
+            color: var(--text-light);
+            line-height: 1.5;
+            word-break: break-word;
+        }
+        .spell-actions { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
+
+        .mode-switch {
+            display: flex;
+            gap: 0;
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 14px;
+        }
+        .mode-switch button {
+            flex: 1;
+            padding: 8px 4px;
+            border: none;
+            background: transparent;
+            border-radius: 9px;
+            font-size: 13px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .mode-switch button.active {
+            background: var(--card);
+            color: var(--primary-dark);
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .mode-switch button:active { transform: scale(0.97); }
+
         @media (max-width: 400px) {
             body { padding: 10px; }
             .card { padding: 16px; }
@@ -443,14 +514,31 @@
                 <button class="btn btn-sm btn-outline" id="quickFocusStopBtn" onclick="focusStopSave()" style="padding:5px 12px;font-size:12px;" disabled>■ 结束</button>
             </div>
 
+            <div class="mode-switch" id="modeSwitch">
+                <button data-mode="en2zh" onclick="setReviewMode('en2zh')">英 → 中</button>
+                <button data-mode="zh2en" onclick="setReviewMode('zh2en')">中 → 英</button>
+                <button data-mode="mixed" onclick="setReviewMode('mixed')">🔀 混合</button>
+            </div>
+
             <div id="reviewContent">
                 <div id="reviewCard" class="review-card hidden">
                     <div id="priorityBadge" class="hidden" style="align-self:flex-start;font-size:11px;font-weight:600;color:var(--accent);background:var(--accent-light);padding:3px 10px;border-radius:999px;margin-bottom:8px;">🔥 昨日待巩固 · 优先复习</div>
                     <div class="word" id="wordDisplay"></div>
                     <div style="font-size:14px;color:var(--text-light);margin-bottom:2px;" id="phoneticDisplay"></div>
                     <div style="font-size:13px;color:var(--accent);margin-bottom:6px;" id="posDisplay"></div>
-                    <div class="hint">点击【看答案】后选择记得与否</div>
+                    <div class="hint" id="reviewHint">点击【看答案】后选择记得与否</div>
+
+                    <div id="spellArea" class="spell-wrap hidden">
+                        <input type="text" id="spellInput" class="spell-input" placeholder="在这里拼写英文…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" onkeydown="onSpellKey(event, 'review')">
+                        <div class="spell-feedback" id="spellFeedback"></div>
+                        <div class="spell-actions">
+                            <button class="btn btn-sm btn-outline" id="spellHintBtn" onclick="spellHint('review')">💡 提示</button>
+                            <button class="btn btn-sm btn-primary" id="spellCheckBtn" onclick="checkSpelling('review')">✓ 检查</button>
+                        </div>
+                    </div>
+
                     <div id="answerSection" class="answer-section hidden">
+                        <div class="answer-word hidden" id="answerWordDisplay"></div>
                         <div class="translation" id="translationDisplay"></div>
                         <div class="example" id="exampleDisplay"></div>
                         <div class="example-zh" id="exampleZhDisplay"></div>
@@ -606,8 +694,19 @@ eloquent | 雄辩的 | His speech was eloquent. | 他的演讲很雄辩。" rows
                     <div class="word" id="wrongWordDisplay"></div>
                     <div style="font-size:14px;color:var(--text-light);margin-bottom:2px;" id="wrongPhoneticDisplay"></div>
                     <div style="font-size:13px;color:var(--accent);margin-bottom:6px;" id="wrongPosDisplay"></div>
-                    <div class="hint">点击【看答案】后选择记得与否</div>
+                    <div class="hint" id="wrongHint">点击【看答案】后选择记得与否</div>
+
+                    <div id="wrongSpellArea" class="spell-wrap hidden">
+                        <input type="text" id="wrongSpellInput" class="spell-input" placeholder="在这里拼写英文…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" onkeydown="onSpellKey(event, 'wrong')">
+                        <div class="spell-feedback" id="wrongSpellFeedback"></div>
+                        <div class="spell-actions">
+                            <button class="btn btn-sm btn-outline" id="wrongSpellHintBtn" onclick="spellHint('wrong')">💡 提示</button>
+                            <button class="btn btn-sm btn-primary" id="wrongSpellCheckBtn" onclick="checkSpelling('wrong')">✓ 检查</button>
+                        </div>
+                    </div>
+
                     <div id="wrongAnswerSection" class="answer-section hidden">
+                        <div class="answer-word hidden" id="wrongAnswerWordDisplay"></div>
                         <div class="translation" id="wrongTranslationDisplay"></div>
                         <div class="example" id="wrongExampleDisplay"></div>
                         <div class="example-zh" id="wrongExampleZhDisplay"></div>
@@ -804,7 +903,10 @@ eloquent | 雄辩的 | His speech was eloquent. | 他的演讲很雄辩。" rows
         todayStr: '',
         syncStatus: 'idle',
         ghToken: '',
-        ghFileSha: null
+        ghFileSha: null,
+        reviewMode: 'mixed',
+        currentDir: 'en2zh',
+        spell: { attempts: 0, revealed: false, hintShown: false }
     };
 
     let wrongState = {
@@ -812,7 +914,9 @@ eloquent | 雄辩的 | His speech was eloquent. | 他的演讲很雄辩。" rows
         index: 0,
         answerShown: false,
         rememberCount: 0,
-        forgotCount: 0
+        forgotCount: 0,
+        dir: 'en2zh',
+        spell: { attempts: 0, revealed: false, hintShown: false }
     };
 
     function getToday() {
@@ -830,6 +934,9 @@ eloquent | 雄辩的 | His speech was eloquent. | 他的演讲很雄辩。" rows
             const settings = JSON.parse(localStorage.getItem(SETTINGS_KEY));
             if (settings) {
                 state.dailyLimit = settings.dailyLimit || 20;
+                if (settings.reviewMode === 'en2zh' || settings.reviewMode === 'zh2en' || settings.reviewMode === 'mixed') {
+                    state.reviewMode = settings.reviewMode;
+                }
             }
         } catch {}
 
@@ -855,7 +962,8 @@ eloquent | 雄辩的 | His speech was eloquent. | 他的演讲很雄辩。" rows
 
     function saveSettings() {
         localStorage.setItem(SETTINGS_KEY, JSON.stringify({
-            dailyLimit: state.dailyLimit
+            dailyLimit: state.dailyLimit,
+            reviewMode: state.reviewMode
         }));
     }
 
@@ -1281,6 +1389,192 @@ eloquent | 雄辩的 | His speech was eloquent. | 他的演讲很雄辩。" rows
         return arr;
     }
 
+    // ===== 中 → 英 拼写练习 =====
+    const SPELL_UI = {
+        review: { input: 'spellInput', feedback: 'spellFeedback', hintBtn: 'spellHintBtn', checkBtn: 'spellCheckBtn', area: 'spellArea' },
+        wrong: { input: 'wrongSpellInput', feedback: 'wrongSpellFeedback', hintBtn: 'wrongSpellHintBtn', checkBtn: 'wrongSpellCheckBtn', area: 'wrongSpellArea' }
+    };
+    const DIR_CACHE = new WeakMap();
+
+    // 决定当前单词的练习方向；混合模式下每个单词随机一次（同一页面内保持不变）
+    function dirFor(w) {
+        if (!w) return 'en2zh';
+        if (state.reviewMode === 'zh2en' || state.reviewMode === 'en2zh') return state.reviewMode;
+        if (!w.translation) return 'en2zh';
+        let d = DIR_CACHE.get(w);
+        if (!d) {
+            d = Math.random() < 0.5 ? 'zh2en' : 'en2zh';
+            DIR_CACHE.set(w, d);
+        }
+        return d;
+    }
+
+    function getSpellWord(kind) {
+        if (kind === 'wrong') return wrongState.queue[wrongState.index] || null;
+        return state.reviewQueue[state.reviewIndex] || null;
+    }
+
+    function getSpellState(kind) {
+        return kind === 'wrong' ? wrongState.spell : state.spell;
+    }
+
+    function normalizeSpelling(s) {
+        return String(s == null ? '' : s)
+            .replace(/[’‘]/g, "'")
+            .replace(/\s+/g, ' ')
+            .trim()
+            .toLowerCase();
+    }
+
+    function setSpellArea(kind, visible) {
+        const el = document.getElementById(SPELL_UI[kind].area);
+        if (el) el.classList.toggle('hidden', !visible);
+    }
+
+    function resetSpell(kind) {
+        const ui = SPELL_UI[kind];
+        const spell = getSpellState(kind);
+        spell.attempts = 0;
+        spell.revealed = false;
+        spell.hintShown = false;
+
+        const input = document.getElementById(ui.input);
+        if (input) {
+            input.value = '';
+            input.readOnly = false;
+            input.classList.remove('spell-wrong', 'spell-right');
+        }
+        const fb = document.getElementById(ui.feedback);
+        if (fb) { fb.textContent = ''; fb.style.color = ''; }
+        const hb = document.getElementById(ui.hintBtn);
+        const cb = document.getElementById(ui.checkBtn);
+        if (hb) hb.disabled = false;
+        if (cb) cb.disabled = false;
+    }
+
+    function lockSpell(kind, locked) {
+        const ui = SPELL_UI[kind];
+        const input = document.getElementById(ui.input);
+        if (input) input.readOnly = !!locked;
+        const cb = document.getElementById(ui.checkBtn);
+        if (cb) cb.disabled = !!locked;
+        const hb = document.getElementById(ui.hintBtn);
+        if (hb) hb.disabled = !!locked;
+    }
+
+    function spellHintText(w) {
+        const word = String(w.word || '').trim();
+        const letters = word.replace(/[^a-zA-Z]/g, '');
+        const first = (word.match(/[a-zA-Z]/) || [''])[0];
+        let text = '💡 首字母 "' + (first ? first.toUpperCase() : '?') + '" · 共 ' + letters.length + ' 个字母';
+        if (/\s/.test(word)) text += ' · ' + word.split(/\s+/).length + ' 个单词';
+        text += ' · ' + (w.phonetic ? w.phonetic : '音标获取中…');
+        return text;
+    }
+
+    function spellHint(kind) {
+        kind = kind === 'wrong' ? 'wrong' : 'review';
+        const w = getSpellWord(kind);
+        const spell = getSpellState(kind);
+        if (!w || spell.revealed) return;
+
+        spell.hintShown = true;
+        const fb = document.getElementById(SPELL_UI[kind].feedback);
+        if (!fb) return;
+        fb.textContent = spellHintText(w);
+        fb.style.color = 'var(--primary-dark)';
+
+        if (!w.phonetic) {
+            fetchPhonetic(w, function() {
+                if (!spell.hintShown || spell.revealed) return;
+                const cur = getSpellWord(kind);
+                if (!cur || cur.id !== w.id) return;
+                const f = document.getElementById(SPELL_UI[kind].feedback);
+                if (f) {
+                    f.textContent = spellHintText(w);
+                    f.style.color = 'var(--primary-dark)';
+                }
+            });
+        }
+    }
+
+    function checkSpelling(kind) {
+        kind = kind === 'wrong' ? 'wrong' : 'review';
+        const ui = SPELL_UI[kind];
+        const w = getSpellWord(kind);
+        const spell = getSpellState(kind);
+        if (!w || spell.revealed) return;
+
+        const input = document.getElementById(ui.input);
+        const fb = document.getElementById(ui.feedback);
+        if (!input || !fb) return;
+
+        const typed = normalizeSpelling(input.value);
+        if (!typed) {
+            fb.textContent = '先拼出英文再检查';
+            fb.style.color = 'var(--text-light)';
+            input.focus();
+            return;
+        }
+
+        if (typed === normalizeSpelling(w.word)) {
+            spell.revealed = true;
+            input.classList.remove('spell-wrong');
+            input.classList.add('spell-right');
+            fb.textContent = '✅ 拼写正确：' + w.word;
+            fb.style.color = 'var(--success)';
+            revealAnswerFor(kind);
+            showToast('拼对了！');
+            return;
+        }
+
+        spell.attempts++;
+        input.classList.remove('spell-right');
+        input.classList.add('spell-wrong');
+
+        if (spell.attempts >= 2) {
+            spell.revealed = true;
+            fb.textContent = '❌ 正确答案：' + w.word;
+            fb.style.color = 'var(--danger)';
+            revealAnswerFor(kind);
+            showToast('看一眼正确拼写');
+        } else {
+            fb.textContent = '❌ 拼写不对，再试一次';
+            fb.style.color = 'var(--danger)';
+            setTimeout(function() { input.classList.remove('spell-wrong'); }, 700);
+            input.select();
+        }
+    }
+
+    function onSpellKey(e, kind) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            checkSpelling(kind);
+        }
+    }
+
+    function revealAnswerFor(kind) {
+        if (kind === 'wrong') revealWrongAnswer();
+        else revealReviewAnswer();
+    }
+
+    function setReviewMode(mode) {
+        if (mode !== 'en2zh' && mode !== 'zh2en' && mode !== 'mixed') return;
+        if (state.reviewMode === mode) return;
+        state.reviewMode = mode;
+        saveSettings();
+        renderModeSwitch();
+        if (state.reviewQueue[state.reviewIndex] && !state.currentAnswerShown) {
+            showCurrentWord();
+        }
+    }
+
+    function renderModeSwitch() {
+        document.querySelectorAll('#modeSwitch button').forEach(function(btn) {
+            btn.classList.toggle('active', btn.dataset.mode === state.reviewMode);
+        });
+    }
+
     function getGhToken() {
         try { return localStorage.getItem(GITHUB_TOKEN_KEY) || ''; } catch { return ''; }
     }
@@ -1624,40 +1918,68 @@ eloquent | 雄辩的 | His speech was eloquent. | 他的演讲很雄辩。" rows
         }
 
         const w = state.reviewQueue[state.reviewIndex];
-        document.getElementById('wordDisplay').textContent = w.word;
-        document.getElementById('wordDisplay').className = 'word' + (w.word.length > 12 ? ' word-small' : '');
-        document.getElementById('phoneticDisplay').textContent = w.phonetic || '';
+        const dir = dirFor(w);
+        const isZh = dir === 'zh2en';
+        state.currentDir = dir;
+        const prompt = isZh ? (w.translation || '(无中文释义)') : w.word;
+
+        const wordEl = document.getElementById('wordDisplay');
+        let cls = 'word';
+        if (isZh) cls += ' word-prompt';
+        if (prompt.length > (isZh ? 14 : 12)) cls += ' word-small';
+        wordEl.className = cls;
+        wordEl.textContent = prompt;
+
+        document.getElementById('phoneticDisplay').textContent = isZh ? '' : (w.phonetic || '');
         document.getElementById('posDisplay').textContent = w.pos || '';
+
+        const dirPrefix = state.reviewMode === 'mixed' ? (isZh ? '🔀 中 → 英 · ' : '🔀 英 → 中 · ') : '';
+        document.getElementById('reviewHint').textContent = dirPrefix +
+            (isZh ? '看中文，拼出英文后按回车或点【检查】' : '点击【看答案】后选择记得与否');
 
         const badge = document.getElementById('priorityBadge');
         if (badge) {
             badge.classList.toggle('hidden', !(state.priorityIdSet && state.priorityIdSet[w.id]));
         }
 
-        document.getElementById('answerSection').classList.add('hidden');
-        document.getElementById('translationDisplay').textContent = '';
-        document.getElementById('exampleDisplay').textContent = '';
-        document.getElementById('exampleZhDisplay').textContent = '';
+        // 答案区内容先填好，展示时不再重设
+        const answerWord = document.getElementById('answerWordDisplay');
+        answerWord.textContent = isZh ? w.word : '';
+        answerWord.classList.toggle('hidden', !isZh);
+        const translationEl = document.getElementById('translationDisplay');
+        translationEl.textContent = isZh ? '' : (w.translation || '');
+        translationEl.classList.toggle('hidden', isZh);
+        document.getElementById('exampleDisplay').textContent = w.example || '';
+        document.getElementById('exampleZhDisplay').textContent = w.exampleTranslation || '';
 
+        document.getElementById('answerSection').classList.add('hidden');
         state.currentAnswerShown = false;
+
+        setSpellArea('review', isZh);
+        resetSpell('review');
         updateProgress();
 
-
+        if (isZh && !('ontouchstart' in window)) {
+            setTimeout(function() {
+                const input = document.getElementById('spellInput');
+                if (input && !input.readOnly) input.focus();
+            }, 60);
+        }
     }
 
     function showAnswer() {
         if (state.currentAnswerShown) return;
+        if (!state.reviewQueue[state.reviewIndex]) return;
+        revealReviewAnswer();
+    }
+
+    function revealReviewAnswer() {
         const w = state.reviewQueue[state.reviewIndex];
         if (!w) return;
-
-        document.getElementById('translationDisplay').textContent = w.translation;
-        document.getElementById('exampleDisplay').textContent = w.example || '';
-        document.getElementById('exampleZhDisplay').textContent = w.exampleTranslation || '';
         document.getElementById('answerSection').classList.remove('hidden');
-
+        document.getElementById('phoneticDisplay').textContent = w.phonetic || '';
+        lockSpell('review', true);
         state.currentAnswerShown = true;
-
-
     }
 
     function markRemembered() {
@@ -1747,33 +2069,39 @@ eloquent | 雄辩的 | His speech was eloquent. | 他的演讲很雄辩。" rows
         }
     }
 
-    function fetchPhonetic(wordObj) {
+    function fetchPhonetic(wordObj, onDone) {
         const word = wordObj.word.trim().toLowerCase().split(' ')[0];
-        if (!word || wordObj.phonetic) return;
+        if (!word) return;
+        if (wordObj.phonetic) {
+            if (onDone) onDone(wordObj.phonetic);
+            return;
+        }
+
+        function applyPhonetic(phon) {
+            if (!phon) return;
+            wordObj.phonetic = phon;
+            saveWords();
+            if (state.reviewQueue[state.reviewIndex] && state.reviewQueue[state.reviewIndex].id === wordObj.id) {
+                // 中→英 模式在揭晓答案前不显示音标，避免提前泄题
+                if (state.currentDir !== 'zh2en' || state.currentAnswerShown) {
+                    const el = document.getElementById('phoneticDisplay');
+                    if (el) el.textContent = phon;
+                }
+            }
+            if (onDone) onDone(phon);
+        }
+
         const url = 'https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(word);
         fetch(url).then(r => r.ok ? r.json() : null).then(data => {
             if (!data || !data[0]) throw new Error();
             const phon = data[0].phonetic || (data[0].phonetics && data[0].phonetics[0] && data[0].phonetics[0].text) || '';
-            if (phon) {
-                wordObj.phonetic = phon;
-                saveWords();
-                if (state.reviewQueue[state.reviewIndex] && state.reviewQueue[state.reviewIndex].id === wordObj.id) {
-                    document.getElementById('phoneticDisplay').textContent = phon;
-                }
-            }
+            applyPhonetic(phon);
         }).catch(() => {
             try {
                 fetch('https://dict.youdao.com/suggest?q=' + encodeURIComponent(word) + '&num=1&doctype=json')
                     .then(r => r.ok ? r.json() : null).then(d => {
                         if (d && d.data && d.data.entries && d.data.entries[0]) {
-                            const phon = d.data.entries[0].phonetic || '';
-                            if (phon) {
-                                wordObj.phonetic = phon;
-                                saveWords();
-                                if (state.reviewQueue[state.reviewIndex] && state.reviewQueue[state.reviewIndex].id === wordObj.id) {
-                                    document.getElementById('phoneticDisplay').textContent = phon;
-                                }
-                            }
+                            applyPhonetic(d.data.entries[0].phonetic || '');
                         }
                     }).catch(() => {});
             } catch(e) {}
@@ -2007,12 +2335,34 @@ eloquent | 雄辩的 | His speech was eloquent. | 他的演讲很雄辩。" rows
             return;
         }
         var w = wrongState.queue[wrongState.index];
-        document.getElementById('wrongWordDisplay').textContent = w.word;
-        document.getElementById('wrongPhoneticDisplay').textContent = w.phonetic || '';
+        var dir = dirFor(w);
+        var isZh = dir === 'zh2en';
+        wrongState.dir = dir;
+        var prompt = isZh ? (w.translation || '(无中文释义)') : w.word;
+
+        var wordEl = document.getElementById('wrongWordDisplay');
+        var cls = 'word';
+        if (isZh) cls += ' word-prompt';
+        if (prompt.length > (isZh ? 14 : 12)) cls += ' word-small';
+        wordEl.className = cls;
+        wordEl.textContent = prompt;
+
+        document.getElementById('wrongPhoneticDisplay').textContent = isZh ? '' : (w.phonetic || '');
         document.getElementById('wrongPosDisplay').textContent = w.pos || '';
-        document.getElementById('wrongTranslationDisplay').textContent = w.translation;
+
+        var dirPrefix = state.reviewMode === 'mixed' ? (isZh ? '🔀 中 → 英 · ' : '🔀 英 → 中 · ') : '';
+        document.getElementById('wrongHint').textContent = dirPrefix +
+            (isZh ? '看中文，拼出英文后按回车或点【检查】' : '点击【看答案】后选择记得与否');
+
+        var translationEl = document.getElementById('wrongTranslationDisplay');
+        translationEl.textContent = isZh ? '' : (w.translation || '');
+        translationEl.classList.toggle('hidden', isZh);
+        var answerWord = document.getElementById('wrongAnswerWordDisplay');
+        answerWord.textContent = isZh ? w.word : '';
+        answerWord.classList.toggle('hidden', !isZh);
         document.getElementById('wrongExampleDisplay').textContent = w.example || '';
         document.getElementById('wrongExampleZhDisplay').textContent = w.exampleTranslation || '';
+
         document.getElementById('wrongAnswerSection').classList.add('hidden');
         var card = document.getElementById('wrongReviewCard');
         card.querySelector('.btn-accent').classList.remove('hidden');
@@ -2020,19 +2370,37 @@ eloquent | 雄辩的 | His speech was eloquent. | 他的演讲很雄辩。" rows
         card.querySelector('.btn-warning').classList.add('hidden');
         card.querySelector('.btn-success').classList.add('hidden');
         wrongState.answerShown = false;
+
+        setSpellArea('wrong', isZh);
+        resetSpell('wrong');
+
         var total = wrongState.queue.length;
         var pct = total > 0 ? Math.round((wrongState.index / total) * 100) : 0;
         document.getElementById('wrongProgressFill').style.width = pct + '%';
         document.getElementById('wrongProgressText').textContent = wrongState.index + ' / ' + total;
+
+        if (isZh && !('ontouchstart' in window)) {
+            setTimeout(function() {
+                var input = document.getElementById('wrongSpellInput');
+                if (input && !input.readOnly) input.focus();
+            }, 60);
+        }
     }
 
     function wrongShowAnswer() {
+        revealWrongAnswer();
+    }
+
+    function revealWrongAnswer() {
+        var w = wrongState.queue[wrongState.index];
         document.getElementById('wrongAnswerSection').classList.remove('hidden');
+        if (w) document.getElementById('wrongPhoneticDisplay').textContent = w.phonetic || '';
         var card = document.getElementById('wrongReviewCard');
         card.querySelector('.btn-accent').classList.add('hidden');
         card.querySelector('.btn-danger').classList.remove('hidden');
         card.querySelector('.btn-warning').classList.remove('hidden');
         card.querySelector('.btn-success').classList.remove('hidden');
+        lockSpell('wrong', true);
         wrongState.answerShown = true;
     }
 
@@ -2453,6 +2821,7 @@ eloquent | 雄辩的 | His speech was eloquent. | 他的演讲很雄辩。" rows
         }
 
         loadData();
+        renderModeSwitch();
 
         document.getElementById('dailyLimit').addEventListener('input', function() {
             state.dailyLimit = parseInt(this.value) || 20;
@@ -2479,10 +2848,6 @@ eloquent | 雄辩的 | His speech was eloquent. | 他的演讲很雄辩。" rows
         focusRestore();
         focusRender();
         renderStatsFocusToday();
-
-        if (state.reviewQueue.length > 0) {
-            document.getElementById('reviewWelcome').classList.remove('hidden');
-        }
     });
 </script>
 </body>
