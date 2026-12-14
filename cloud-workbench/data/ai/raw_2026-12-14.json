@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-14",
+  "topic": "ai",
+  "items": [
+    {
+      "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
+      "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
+      "source": "Hacker News",
+      "score": 624,
+      "text": "",
+      "ai_score": 7.0
+    },
+    {
+      "title": "Deterministic BitTorrent Infohashes for Open-Weight Models",
+      "url": "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md",
+      "source": "Hacker News",
+      "score": 304,
+      "text": "",
+      "ai_score": 6.0
+    },
+    {
+      "title": "AI is writing the equivalent of the public internet every 15 days",
+      "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+      "source": "Hacker News",
+      "score": 418,
+      "text": "",
+      "ai_score": 6.0
+    }
+  ]
+}
