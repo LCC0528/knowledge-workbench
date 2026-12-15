@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-15",
+  "topic": "ai",
+  "items": [
+    {
+      "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+      "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+      "source": "Hacker News",
+      "score": 828,
+      "text": "",
+      "ai_score": 7.0
+    },
+    {
+      "title": "Gemini Agent",
+      "url": "https://gemini.google/overview/agent/",
+      "source": "Hacker News",
+      "score": 605,
+      "text": "",
+      "ai_score": 7.0
+    },
+    {
+      "title": "Wisdom, believed to be the oldest wild bird, spotted on Hawaiian island",
+      "url": "https://apnews.com/article/albatross-oldest-bird-hawaiian-islands-646731ead82f0d3abb03ade0481284b4",
+      "source": "Hacker News",
+      "score": 112,
+      "text": "",
+      "ai_score": 6.0
+    }
+  ]
+}
