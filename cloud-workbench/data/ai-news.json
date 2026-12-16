@@ -1,7 +1,57 @@
 {
-  "updated": "2026-12-15",
-  "count": 590,
+  "updated": "2026-12-16",
+  "count": 595,
   "items": [
+    {
+      "title": "AI attack tools are making margin calls on tech debt",
+      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+      "source": "Hacker News",
+      "score": 234,
+      "text": "",
+      "ai_score": 6.0,
+      "date": "2026-12-16",
+      "topic": "ai"
+    },
+    {
+      "title": "Way faster lossless compression with LLMs",
+      "url": "https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/",
+      "source": "Hacker News",
+      "score": 136,
+      "text": "",
+      "ai_score": 6.0,
+      "date": "2026-12-16",
+      "topic": "ai"
+    },
+    {
+      "title": "Go Contributions in the LLM Era",
+      "url": "https://go.dev/blog/llm-era",
+      "source": "Hacker News",
+      "score": 440,
+      "text": "",
+      "ai_score": 6.0,
+      "date": "2026-12-16",
+      "topic": "ai"
+    },
+    {
+      "title": "AI was cheap until we couldn't work without it",
+      "url": "https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/",
+      "source": "Hacker News",
+      "score": 250,
+      "text": "",
+      "ai_score": 6.0,
+      "date": "2026-12-16",
+      "topic": "ai"
+    },
+    {
+      "title": "The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB",
+      "url": "https://jo3-l.dev/posts/chonky-sdk/",
+      "source": "Hacker News",
+      "score": 220,
+      "text": "",
+      "ai_score": 6.0,
+      "date": "2026-12-16",
+      "topic": "ai"
+    },
     {
       "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
       "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
