@@ -161,6 +161,8 @@
             color: var(--text-light);
             margin-top: 6px;
         }
+        .example-list .example { margin-top: 10px; }
+        .example-list .example:first-child { margin-top: 0; }
 
         .btn-group {
             display: flex;
@@ -211,7 +213,7 @@
             margin-bottom: 4px;
             font-weight: 500;
         }
-        .form-group input, .form-group textarea {
+        .form-group input, .form-group textarea, .form-group select {
             width: 100%;
             padding: 10px 14px;
             border: 2px solid #eee;
@@ -221,7 +223,7 @@
             font-family: inherit;
             background: #fafafa;
         }
-        .form-group input:focus, .form-group textarea:focus {
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
             outline: none;
             border-color: var(--primary);
             background: white;
@@ -540,8 +542,7 @@
                     <div id="answerSection" class="answer-section hidden">
                         <div class="answer-word hidden" id="answerWordDisplay"></div>
                         <div class="translation" id="translationDisplay"></div>
-                        <div class="example" id="exampleDisplay"></div>
-                        <div class="example-zh" id="exampleZhDisplay"></div>
+                        <div class="example-list" id="exampleList"></div>
                     </div>
                     <div class="btn-group">
                         <button class="btn btn-accent" onclick="showAnswer()">👁 看答案</button>
@@ -575,6 +576,43 @@
     </div>
 
     <div id="tab-add" class="hidden">
+        <div class="card" id="aiGenCard">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+                <h2 style="color: var(--primary-dark); font-size: 17px;">🤖 AI 生成设置</h2>
+                <span id="aiKeyHint" onclick="switchTab('settings')" style="font-size:12px;color:var(--danger);cursor:pointer;text-align:right;"></span>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <div class="form-group" style="flex:1;min-width:120px;margin-bottom:0;">
+                    <label>例句难度（CEFR）</label>
+                    <select id="aiLevel">
+                        <option value="">不限</option>
+                        <option value="A1">A1</option>
+                        <option value="A2">A2</option>
+                        <option value="B1">B1</option>
+                        <option value="B2">B2</option>
+                        <option value="C1">C1</option>
+                        <option value="C2">C2</option>
+                    </select>
+                </div>
+                <div class="form-group" style="flex:2;min-width:160px;margin-bottom:0;">
+                    <label>例句场景（可选）</label>
+                    <input type="text" id="aiScene" list="aiSceneOptions" placeholder="如：职场、校园、旅行" autocomplete="off">
+                    <datalist id="aiSceneOptions">
+                        <option value="日常"></option>
+                        <option value="校园"></option>
+                        <option value="职场"></option>
+                        <option value="商务"></option>
+                        <option value="科技"></option>
+                        <option value="旅行"></option>
+                        <option value="购物"></option>
+                        <option value="健康"></option>
+                        <option value="考试"></option>
+                    </datalist>
+                </div>
+            </div>
+            <div style="font-size:12px;color:var(--text-light);margin-top:8px;line-height:1.5;">单条补全和批量补全都会使用这里的难度与场景设置。</div>
+        </div>
+
         <div class="card" id="singleEntry">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
                 <h2 style="color: var(--primary-dark); font-size: 18px;">➕ 录入新单词</h2>
@@ -584,7 +622,7 @@
                 <label>英文单词 / 短语 *</label>
                 <div style="display:flex;gap:8px;">
                     <input type="text" id="inputWord" placeholder="如：ubiquitous" autocomplete="off" style="flex:1;">
-                    <button class="btn btn-sm btn-outline" onclick="autoFillWord()" id="btnAutoFill" style="white-space:nowrap;">🔄 自动</button>
+                    <button class="btn btn-sm btn-outline" onclick="autoFillWord()" id="btnAutoFill" style="white-space:nowrap;">🤖 AI 补全</button>
                 </div>
                 <div id="autoFillStatus" style="font-size:12px;color:var(--text-light);margin-top:4px;"></div>
             </div>
@@ -593,12 +631,24 @@
                 <input type="text" id="inputTranslation" placeholder="如：无处不在的" autocomplete="off">
             </div>
             <div class="form-group">
-                <label>例句（英文）</label>
+                <label>词性</label>
+                <input type="text" id="inputPos" placeholder="如：adj. / n. / v. / phr." autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label>例句 1（英文）</label>
                 <textarea id="inputExample" placeholder="如：Smartphones are ubiquitous in modern society." rows="2"></textarea>
             </div>
             <div class="form-group">
-                <label>例句翻译（中文）</label>
+                <label>例句 1 翻译（中文）</label>
                 <textarea id="inputExampleTranslation" placeholder="如：智能手机在现代社会无处不在。" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+                <label>例句 2（英文）</label>
+                <textarea id="inputExample2" placeholder="可选，AI 补全会自动生成" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+                <label>例句 2 翻译（中文）</label>
+                <textarea id="inputExampleTranslation2" placeholder="可选" rows="2"></textarea>
             </div>
             <button class="btn btn-primary" onclick="addWord()" style="width:100%">💾 保存</button>
         </div>
@@ -609,17 +659,17 @@
                 <button class="btn btn-sm btn-outline" onclick="toggleBatchMode()">✏️ 单个录入</button>
             </div>
             <div class="form-group">
-                <label>每行一个单词，格式：<code>英文 | 中文 | 例句 | 例句翻译</code></label>
-                <textarea id="batchInput" placeholder="ubiquitous | 无处不在的 | Smartphones are ubiquitous. | 智能手机无处不在。
-diligent | 勤奋的 | She is a diligent student. | 她是个勤奋的学生。
-eloquent | 雄辩的 | His speech was eloquent. | 他的演讲很雄辩。" rows="8" style="font-size:14px;font-family:Consolas,monospace;"></textarea>
+                <label>每行一个单词，格式：<code>英文 | 中文 | 例句1 | 翻译1 | 例句2 | 翻译2</code></label>
+                <textarea id="batchInput" placeholder="ubiquitous | 无处不在的
+diligent | 勤奋的
+eloquent" rows="8" style="font-size:14px;font-family:Consolas,monospace;"></textarea>
             </div>
             <div style="font-size:12px;color:var(--text-light);margin-bottom:12px;line-height:1.6;">
                 <strong>支持的分隔符：</strong><code>|</code>（竖线）、<code>TAB</code>（制表符）、<code>-</code>（短横）
-                <br>例句和例句翻译可选填
+                <br>中文和例句都可留空：点击「DeepSeek 批量补全」会生成释义、词性和 2 条例句（已填写的内容不覆盖）。
             </div>
             <div style="display:flex;gap:8px;margin-bottom:12px">
-                <button class="btn btn-outline btn-sm" onclick="batchAutoFill()" style="flex:1">🔄 批量自动翻译</button>
+                <button class="btn btn-outline btn-sm" id="btnBatchAutoFill" onclick="batchAutoFill()" style="flex:1">🤖 DeepSeek 批量补全</button>
                 <button class="btn btn-primary btn-sm" onclick="batchAdd()" style="flex:1">📦 批量导入</button>
             </div>
             <div id="batchStatus" style="font-size:12px;color:var(--text-light);margin-bottom:6px;"></div>
@@ -708,8 +758,7 @@ eloquent | 雄辩的 | His speech was eloquent. | 他的演讲很雄辩。" rows
                     <div id="wrongAnswerSection" class="answer-section hidden">
                         <div class="answer-word hidden" id="wrongAnswerWordDisplay"></div>
                         <div class="translation" id="wrongTranslationDisplay"></div>
-                        <div class="example" id="wrongExampleDisplay"></div>
-                        <div class="example-zh" id="wrongExampleZhDisplay"></div>
+                        <div class="example-list" id="wrongExampleList"></div>
                     </div>
                     <div class="btn-group">
                         <button class="btn btn-accent" onclick="wrongShowAnswer()">👁 看答案</button>
@@ -851,6 +900,29 @@ eloquent | 雄辩的 | His speech was eloquent. | 他的演讲很雄辩。" rows
                 <input type="number" id="dailyLimit" min="5" max="100" value="20">
             </div>
             <hr style="border: none; border-top: 1px solid #f0f0f0; margin: 16px 0;">
+            <h3 style="font-size:14px; color:var(--text-light); margin-bottom:12px;">🤖 DeepSeek AI（录入自动补全）</h3>
+            <div class="form-group">
+                <label>DeepSeek API Key</label>
+                <input type="password" id="deepseekKeyInput" placeholder="sk-xxxxxxxxxxxxxxxx" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label>模型</label>
+                <input type="text" id="deepseekModelInput" placeholder="deepseek-chat" autocomplete="off">
+            </div>
+            <div class="settings-row" style="margin-bottom:8px;">
+                <label>连接状态</label>
+                <div style="display:flex;gap:8px;">
+                    <button class="btn btn-sm btn-outline" id="btnTestDeepSeek" onclick="testDeepSeek()">✓ 测试连接</button>
+                    <button class="btn btn-sm btn-outline" onclick="clearDeepSeekKey()">清除密钥</button>
+                </div>
+            </div>
+            <div id="deepseekStatus" style="font-size:12px;color:var(--text-light);line-height:1.6;margin-bottom:8px;"></div>
+            <div style="font-size:12px; color:var(--text-light); line-height:1.6; background:#fafafa; padding:10px 14px; border-radius:10px;">
+                <strong>说明：</strong><br>
+                密钥只保存在本机浏览器（localStorage），不会同步到 GitHub，也不会随词库上传。<br>
+                按量计费，只有点击「AI 补全」/「批量补全」时才会调用；建议使用单独的 Key 并控制余额。
+            </div>
+            <hr style="border: none; border-top: 1px solid #f0f0f0; margin: 16px 0;">
             <h3 style="font-size:14px; color:var(--text-light); margin-bottom:12px;">☁️ GitHub 数据同步</h3>
             <div class="form-group">
                 <label>Personal Access Token</label>
@@ -885,6 +957,10 @@ eloquent | 雄辩的 | His speech was eloquent. | 他的演讲很雄辩。" rows
     const REVIEW_LOG_KEY = 'english_workbench_review_log';
     const FOCUS_LOG_KEY = 'english_workbench_focus_log';
     const FOCUS_RUNNING_KEY = 'english_workbench_focus_running';
+    const DEEPSEEK_KEY_KEY = 'ew_deepseek_key';
+    const DEEPSEEK_MODEL_KEY = 'ew_deepseek_model';
+    const DEEPSEEK_DEFAULT_MODEL = 'deepseek-chat';
+    const DEEPSEEK_API = 'https://api.deepseek.com/chat/completions';
 
     const GITHUB_OWNER = 'LCC0528';
     const GITHUB_REPO = 'knowledge-workbench';
@@ -947,6 +1023,12 @@ eloquent | 雄辩的 | His speech was eloquent. | 他的演讲很雄辩。" rows
             document.getElementById('githubToken').value = state.ghToken ? state.ghToken.substring(0, 10) + '···' : '';
         }
         document.getElementById('githubTokenInput').value = state.ghToken;
+        var dsKeyInput = document.getElementById('deepseekKeyInput');
+        if (dsKeyInput) dsKeyInput.value = getDeepSeekKey();
+        var dsModelInput = document.getElementById('deepseekModelInput');
+        if (dsModelInput) dsModelInput.value = getDeepSeekModel();
+        updateAiKeyHint();
+        updateDeepSeekStatus();
 
         if (state.ghToken) {
             pullFromGitHub();
@@ -1712,90 +1794,329 @@ eloquent | 雄辩的 | His speech was eloquent. | 他的演讲很雄辩。" rows
         if (tab === 'focus') renderFocusPage();
     }
 
-    function autoFillWord() {
-        const word = document.getElementById('inputWord').value.trim().toLowerCase();
+    // ===== 词条例句（兼容旧数据） =====
+    function normalizeExamples(w) {
+        if (!w) return [];
+        if (Array.isArray(w.examples)) {
+            return w.examples
+                .map(function(e) {
+                    return { en: String((e && e.en) || '').trim(), zh: String((e && e.zh) || '').trim() };
+                })
+                .filter(function(e) { return e.en; });
+        }
+        if (w.example || w.exampleTranslation) {
+            return [{ en: String(w.example || '').trim(), zh: String(w.exampleTranslation || '').trim() }];
+        }
+        return [];
+    }
+
+    function setWordExamples(w, examples) {
+        if (!w) return;
+        var clean = (examples || [])
+            .map(function(e) {
+                return { en: String((e && e.en) || '').trim(), zh: String((e && e.zh) || '').trim() };
+            })
+            .filter(function(e) { return e.en; });
+        if (clean.length > 0) {
+            w.examples = clean;
+            w.example = clean[0].en;
+            w.exampleTranslation = clean[0].zh;
+        } else {
+            delete w.examples;
+            w.example = '';
+            w.exampleTranslation = '';
+        }
+    }
+
+    function renderExamplesInto(containerId, w) {
+        var el = document.getElementById(containerId);
+        if (!el) return;
+        var list = normalizeExamples(w);
+        if (list.length === 0) { el.innerHTML = ''; return; }
+        el.innerHTML = list.map(function(ex) {
+            var html = '<div class="example">' + escHtml(ex.en) + '</div>';
+            if (ex.zh) html += '<div class="example-zh">' + escHtml(ex.zh) + '</div>';
+            return html;
+        }).join('');
+    }
+
+    // ===== DeepSeek AI 补全 =====
+    function getDeepSeekKey() {
+        try { return localStorage.getItem(DEEPSEEK_KEY_KEY) || ''; } catch { return ''; }
+    }
+
+    function getDeepSeekModel() {
+        try { return localStorage.getItem(DEEPSEEK_MODEL_KEY) || DEEPSEEK_DEFAULT_MODEL; } catch { return DEEPSEEK_DEFAULT_MODEL; }
+    }
+
+    function saveDeepSeekConfig() {
+        var keyInput = document.getElementById('deepseekKeyInput');
+        var modelInput = document.getElementById('deepseekModelInput');
+        try {
+            if (keyInput) {
+                var key = keyInput.value.trim();
+                if (key) localStorage.setItem(DEEPSEEK_KEY_KEY, key);
+                else localStorage.removeItem(DEEPSEEK_KEY_KEY);
+            }
+            if (modelInput) {
+                var model = modelInput.value.trim() || DEEPSEEK_DEFAULT_MODEL;
+                localStorage.setItem(DEEPSEEK_MODEL_KEY, model);
+            }
+        } catch (e) {}
+    }
+
+    function setDeepSeekStatus(text, color) {
+        var el = document.getElementById('deepseekStatus');
+        if (!el) return;
+        el.textContent = text;
+        el.style.color = color || 'var(--text-light)';
+    }
+
+    function updateDeepSeekStatus() {
+        if (getDeepSeekKey()) {
+            setDeepSeekStatus('✓ 本机已保存密钥（不会同步到 GitHub）', 'var(--success)');
+        } else {
+            setDeepSeekStatus('未配置 DeepSeek API Key', 'var(--text-light)');
+        }
+    }
+
+    function updateAiKeyHint() {
+        var el = document.getElementById('aiKeyHint');
+        if (!el) return;
+        if (getDeepSeekKey()) {
+            el.textContent = '✓ 已配置 DeepSeek';
+            el.style.color = 'var(--success)';
+        } else {
+            el.textContent = '⚠️ 未配置，点这里去设置';
+            el.style.color = 'var(--danger)';
+        }
+    }
+
+    function clearDeepSeekKey() {
+        if (!confirm('确定清除本机保存的 DeepSeek 密钥？')) return;
+        try { localStorage.removeItem(DEEPSEEK_KEY_KEY); } catch (e) {}
+        var input = document.getElementById('deepseekKeyInput');
+        if (input) input.value = '';
+        updateDeepSeekStatus();
+        updateAiKeyHint();
+        showToast('已清除 DeepSeek 密钥');
+    }
+
+    async function deepSeekChat(messages, options) {
+        options = options || {};
+        var key = getDeepSeekKey();
+        if (!key) throw new Error('请先在「设置」页填写 DeepSeek API Key');
+        var controller = new AbortController();
+        var timer = setTimeout(function() { controller.abort(); }, options.timeoutMs || 60000);
+        var resp;
+        try {
+            resp = await fetch(DEEPSEEK_API, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + key
+                },
+                body: JSON.stringify({
+                    model: getDeepSeekModel(),
+                    messages: messages,
+                    temperature: options.temperature === undefined ? 0.4 : options.temperature,
+                    max_tokens: options.maxTokens || 800,
+                    response_format: options.jsonMode === false ? undefined : { type: 'json_object' }
+                }),
+                signal: controller.signal
+            });
+        } catch (err) {
+            if (err && err.name === 'AbortError') throw new Error('请求超时，请稍后重试');
+            throw new Error('网络请求失败：请检查网络，或确认当前页面能访问 api.deepseek.com');
+        } finally {
+            clearTimeout(timer);
+        }
+        var raw = '';
+        try { raw = await resp.text(); } catch (e) {}
+        var data = null;
+        try { data = raw ? JSON.parse(raw) : null; } catch (e) {}
+        if (!resp.ok) {
+            var apiMsg = data && data.error && data.error.message ? data.error.message : '';
+            var msg;
+            if (resp.status === 401) msg = 'API Key 无效或已过期';
+            else if (resp.status === 402) msg = 'DeepSeek 账户余额不足';
+            else if (resp.status === 429) msg = '请求过于频繁，请稍后再试';
+            else if (resp.status === 400) msg = '请求参数有误' + (apiMsg ? '：' + apiMsg : '');
+            else if (resp.status === 503) msg = 'DeepSeek 服务繁忙，请稍后重试';
+            else msg = '请求失败（HTTP ' + resp.status + '）' + (apiMsg ? '：' + apiMsg : '');
+            throw new Error(msg);
+        }
+        if (!data || !data.choices || !data.choices[0] || !data.choices[0].message) {
+            throw new Error('DeepSeek 返回内容为空');
+        }
+        if (data.choices[0].finish_reason === 'length' && !options.allowTruncated) {
+            throw new Error('生成内容过长被截断，请重试');
+        }
+        return String(data.choices[0].message.content || '');
+    }
+
+    function parseDeepSeekJSON(text) {
+        var t = String(text || '').trim();
+        t = t.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+        try { return JSON.parse(t); } catch (e) {}
+        var m = t.match(/\{[\s\S]*\}/);
+        if (m) {
+            try { return JSON.parse(m[0]); } catch (e) {}
+        }
+        throw new Error('AI 返回格式无法解析');
+    }
+
+    async function generateWordInfo(word, level, scene) {
+        var system = [
+            '你是一位严谨的英语词典编辑，为英语学习者的单词或短语生成学习词条。',
+            '只输出一个合法 JSON 对象，不要输出 Markdown、注释或多余文字。JSON 字段如下：',
+            '{"translation":"中文释义，简明准确，多个义项按常用度排序并用；分隔","pos":"词性缩写，如 n. / v. / adj. / adv. / phr.","phonetic":"IPA 音标，含斜杠，如 /juːˈbɪkwɪtəs/，短语可为空","examples":[{"en":"英文例句1","zh":"中文翻译1"},{"en":"英文例句2","zh":"中文翻译2"}]}',
+            '要求：examples 必须恰好 2 个；例句自然地道，必须包含目标词或其适当词形变化，不要使用目标词以外的生僻词；若给出难度和场景，例句的词汇和情境要符合它们。'
+        ].join('\n');
+        var user = ['目标单词或短语：' + word];
+        if (level) user.push('难度：CEFR ' + level);
+        if (scene) user.push('场景：' + scene);
+        user.push('请按上述 schema 输出 JSON。');
+        var content = await deepSeekChat([
+            { role: 'system', content: system },
+            { role: 'user', content: user.join('\n') }
+        ], { maxTokens: 700, temperature: 0.4 });
+        var data = parseDeepSeekJSON(content);
+        var translation = String(data.translation || '').trim();
+        if (!translation) throw new Error('AI 未返回中文释义');
+        var examples = (Array.isArray(data.examples) ? data.examples : [])
+            .map(function(e) {
+                return { en: String((e && e.en) || '').trim(), zh: String((e && e.zh) || '').trim() };
+            })
+            .filter(function(e) { return e.en; })
+            .slice(0, 2);
+        if (examples.length === 0) throw new Error('AI 未返回例句');
+        return {
+            translation: translation,
+            pos: String(data.pos || '').trim(),
+            phonetic: String(data.phonetic || '').trim(),
+            examples: examples
+        };
+    }
+
+    async function testDeepSeek() {
+        saveDeepSeekConfig();
+        var btn = document.getElementById('btnTestDeepSeek');
+        if (!getDeepSeekKey()) {
+            setDeepSeekStatus('请先填写 API Key', 'var(--danger)');
+            return;
+        }
+        if (btn) btn.disabled = true;
+        setDeepSeekStatus('⏳ 正在测试连接…', 'var(--text-light)');
+        try {
+            await deepSeekChat([{ role: 'user', content: 'ping' }], { maxTokens: 16, temperature: 0, jsonMode: false, allowTruncated: true });
+            setDeepSeekStatus('✅ 连接成功，模型可用', 'var(--success)');
+        } catch (err) {
+            setDeepSeekStatus('❌ ' + (err && err.message ? err.message : '连接失败'), 'var(--danger)');
+        } finally {
+            if (btn) btn.disabled = false;
+        }
+    }
+
+    function getAiLevel() {
+        var el = document.getElementById('aiLevel');
+        return el ? el.value : '';
+    }
+
+    function getAiScene() {
+        var el = document.getElementById('aiScene');
+        return el ? el.value.trim() : '';
+    }
+
+    function fetchDictionaryPhonetic(word) {
+        var w = String(word || '').trim().toLowerCase().split(' ')[0];
+        if (!w) return Promise.resolve('');
+        return fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(w))
+            .then(function(r) { return r.ok ? r.json() : null; })
+            .then(function(data) {
+                if (!data || !data[0]) return '';
+                if (data[0].phonetic) return data[0].phonetic;
+                var arr = data[0].phonetics || [];
+                for (var i = 0; i < arr.length; i++) {
+                    if (arr[i] && arr[i].text) return arr[i].text;
+                }
+                return '';
+            })
+            .catch(function() { return ''; });
+    }
+
+    async function autoFillWord() {
+        const word = document.getElementById('inputWord').value.trim();
         if (!word) { showToast('请先输入英文单词'); return; }
         const status = document.getElementById('autoFillStatus');
-        status.textContent = '⏳ 查询中...';
-        document.getElementById('btnAutoFill').disabled = true;
-        document.getElementById('inputTranslation').dataset.phonetic = '';
-
-        const wordOnly = word.split(' ')[0];
-        let cnOk = false;
-
-        function fetchYoudaoJSONP(w) {
-            return new Promise(resolve => {
-                const cb = 'yd_cb_' + Date.now();
-                let cleaned = false;
-                function cleanup() {
-                    if (cleaned) return;
-                    cleaned = true;
-                    delete window[cb];
-                    const s = document.getElementById('yd_script');
-                    if (s) s.remove();
-                }
-                window[cb] = function(data) {
-                    cleanup();
-                    if (data && data.data && data.data.entries && data.data.entries[0]) {
-                        const e = data.data.entries[0];
-                        resolve({
-                            translation: e.explain ? e.explain.replace(/<[^>]+>/g, '').trim() : '',
-                            phonetic: e.phonetic || ''
-                        });
-                    } else {
-                        resolve(null);
-                    }
-                };
-                const s = document.createElement('script');
-                s.id = 'yd_script';
-                s.src = 'https://dict.youdao.com/suggest?q=' + encodeURIComponent(w) + '&num=1&doctype=json&callback=' + cb;
-                s.onerror = () => { cleanup(); resolve(null); };
-                document.head.appendChild(s);
-                setTimeout(() => { if (!cleaned) { cleanup(); resolve(null); } }, 5000);
-            });
+        if (!getDeepSeekKey()) {
+            status.textContent = '⚠️ 请先到「设置」页填写 DeepSeek API Key';
+            showToast('请先在设置中配置 DeepSeek 密钥');
+            return;
         }
-
-        fetchYoudaoJSONP(wordOnly).then(result => {
-            if (result && result.translation) {
-                document.getElementById('inputTranslation').value = result.translation;
-                cnOk = true;
-                if (result.phonetic) {
-                    document.getElementById('inputTranslation').dataset.phonetic = result.phonetic;
-                }
-                status.textContent = '✅ 中文释义已填充';
-            }
-            fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(wordOnly))
-                .then(r => r.ok ? r.json() : null).then(data => {
-                    if (!data || !data[0]) throw new Error();
-                    const meanings = data[0].meanings || [];
-                    const posSet = new Set();
-                    meanings.forEach(m => { if (m.partOfSpeech) posSet.add(m.partOfSpeech); });
-                    const pos = [...posSet].join(', ');
-                    const phon = data[0].phonetic || (data[0].phonetics && data[0].phonetics[0] && data[0].phonetics[0].text) || '';
+        const btn = document.getElementById('btnAutoFill');
+        if (btn) btn.disabled = true;
+        document.getElementById('inputTranslation').dataset.phonetic = '';
+        status.textContent = '⏳ DeepSeek 生成中，请稍候…';
+        try {
+            const info = await generateWordInfo(word, getAiLevel(), getAiScene());
+            document.getElementById('inputTranslation').value = info.translation;
+            document.getElementById('inputPos').value = info.pos || '';
+            document.getElementById('inputTranslation').dataset.phonetic = info.phonetic || '';
+            const ex1 = info.examples[0] || { en: '', zh: '' };
+            const ex2 = info.examples[1] || { en: '', zh: '' };
+            document.getElementById('inputExample').value = ex1.en || '';
+            document.getElementById('inputExampleTranslation').value = ex1.zh || '';
+            document.getElementById('inputExample2').value = ex2.en || '';
+            document.getElementById('inputExampleTranslation2').value = ex2.zh || '';
+            status.textContent = '✅ 已填入释义、词性、' + info.examples.length + ' 条例句' + (info.phonetic ? '、音标' : '');
+            if (!info.phonetic) {
+                fetchDictionaryPhonetic(word).then(function(phon) {
                     if (phon && !document.getElementById('inputTranslation').dataset.phonetic) {
                         document.getElementById('inputTranslation').dataset.phonetic = phon;
                     }
-                    const parts = [];
-                    if (pos) parts.push('📎 ' + pos);
-                    const finalPhon = document.getElementById('inputTranslation').dataset.phonetic || phon;
-                    if (finalPhon) parts.push('🔊 ' + finalPhon);
-                    if (parts.length > 0 && !cnOk) status.textContent = parts.join(' · ') + ' · ⚠️ 未找到中文释义';
-                    else if (parts.length > 0) status.textContent = parts.join(' · ');
-                }).catch(() => {
-                    if (!cnOk) status.textContent = '⚠️ 未找到中文释义，请手动填写';
-                }).finally(() => {
-                    document.getElementById('btnAutoFill').disabled = false;
                 });
-        });
+            }
+        } catch (err) {
+            const msg = err && err.message ? err.message : '生成失败';
+            status.textContent = '❌ ' + msg;
+            showToast('生成失败：' + msg);
+        } finally {
+            if (btn) btn.disabled = false;
+        }
+    }
+
+    function readEntryExamples() {
+        return [
+            {
+                en: document.getElementById('inputExample').value.trim(),
+                zh: document.getElementById('inputExampleTranslation').value.trim()
+            },
+            {
+                en: document.getElementById('inputExample2').value.trim(),
+                zh: document.getElementById('inputExampleTranslation2').value.trim()
+            }
+        ].filter(function(e) { return e.en; });
+    }
+
+    function clearEntryForm() {
+        document.getElementById('inputWord').value = '';
+        document.getElementById('inputTranslation').value = '';
+        document.getElementById('inputPos').value = '';
+        document.getElementById('inputTranslation').dataset.phonetic = '';
+        document.getElementById('inputExample').value = '';
+        document.getElementById('inputExampleTranslation').value = '';
+        document.getElementById('inputExample2').value = '';
+        document.getElementById('inputExampleTranslation2').value = '';
+        document.getElementById('autoFillStatus').textContent = '';
     }
 
     function addWord() {
         const word = document.getElementById('inputWord').value.trim();
-        let translation = document.getElementById('inputTranslation').value.trim();
-        const example = document.getElementById('inputExample').value.trim();
-        const exampleTranslation = document.getElementById('inputExampleTranslation').value.trim();
+        const translation = document.getElementById('inputTranslation').value.trim();
+        const pos = document.getElementById('inputPos').value.trim();
         const phonetic = document.getElementById('inputTranslation').dataset.phonetic || '';
-        const posHint = document.getElementById('autoFillStatus').textContent || '';
+        const examples = readEntryExamples();
 
         if (!word || !translation) {
             showToast('请至少填写英文和中文释义');
@@ -1803,22 +2124,15 @@ eloquent | 雄辩的 | His speech was eloquent. | 他的演讲很雄辩。" rows
         }
 
         const existIdx = state.words.findIndex(w => w.word.toLowerCase() === word.toLowerCase());
-        const pos = posHint.replace(/^📎 词性：/, '').replace(/ · .*$/, '').replace(/^✅.*$/, '').replace(/^⚠️.*$/, '').trim();
         if (existIdx >= 0) {
             const existing = state.words[existIdx];
             existing.translation = translation;
-            existing.example = example;
-            existing.exampleTranslation = exampleTranslation;
-            if (phonetic) existing.phonetic = phonetic;
             if (pos) existing.pos = pos;
+            if (phonetic) existing.phonetic = phonetic;
+            if (examples.length > 0) setWordExamples(existing, examples);
             showToast('已覆盖更新：' + word);
             saveWords();
-            document.getElementById('inputWord').value = '';
-            document.getElementById('inputTranslation').value = '';
-            document.getElementById('inputTranslation').dataset.phonetic = '';
-            document.getElementById('inputExample').value = '';
-            document.getElementById('inputExampleTranslation').value = '';
-            document.getElementById('autoFillStatus').textContent = '';
+            clearEntryForm();
             updateDailyStats();
             return;
         }
@@ -1827,8 +2141,8 @@ eloquent | 雄辩的 | His speech was eloquent. | 他的演讲很雄辩。" rows
             id: Date.now(),
             word,
             translation,
-            example,
-            exampleTranslation,
+            example: '',
+            exampleTranslation: '',
             createdDate: state.todayStr,
             level: 0,
             nextReviewDate: state.todayStr,
@@ -1836,17 +2150,11 @@ eloquent | 雄辩的 | His speech was eloquent. | 他的演讲很雄辩。" rows
             phonetic: phonetic,
             pos: pos
         };
+        setWordExamples(newWord, examples);
         state.words.push(newWord);
 
         saveWords();
-
-        document.getElementById('inputWord').value = '';
-        document.getElementById('inputTranslation').value = '';
-        document.getElementById('inputTranslation').dataset.phonetic = '';
-        document.getElementById('inputExample').value = '';
-        document.getElementById('inputExampleTranslation').value = '';
-        document.getElementById('autoFillStatus').textContent = '';
-
+        clearEntryForm();
         showToast('已保存：' + word);
         updateDailyStats();
     }
@@ -1949,8 +2257,7 @@ eloquent | 雄辩的 | His speech was eloquent. | 他的演讲很雄辩。" rows
         const translationEl = document.getElementById('translationDisplay');
         translationEl.textContent = isZh ? '' : (w.translation || '');
         translationEl.classList.toggle('hidden', isZh);
-        document.getElementById('exampleDisplay').textContent = w.example || '';
-        document.getElementById('exampleZhDisplay').textContent = w.exampleTranslation || '';
+        renderExamplesInto('exampleList', w);
 
         document.getElementById('answerSection').classList.add('hidden');
         state.currentAnswerShown = false;
@@ -2091,20 +2398,8 @@ eloquent | 雄辩的 | His speech was eloquent. | 他的演讲很雄辩。" rows
             if (onDone) onDone(phon);
         }
 
-        const url = 'https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(word);
-        fetch(url).then(r => r.ok ? r.json() : null).then(data => {
-            if (!data || !data[0]) throw new Error();
-            const phon = data[0].phonetic || (data[0].phonetics && data[0].phonetics[0] && data[0].phonetics[0].text) || '';
+        fetchDictionaryPhonetic(word).then(function(phon) {
             applyPhonetic(phon);
-        }).catch(() => {
-            try {
-                fetch('https://dict.youdao.com/suggest?q=' + encodeURIComponent(word) + '&num=1&doctype=json')
-                    .then(r => r.ok ? r.json() : null).then(d => {
-                        if (d && d.data && d.data.entries && d.data.entries[0]) {
-                            applyPhonetic(d.data.entries[0].phonetic || '');
-                        }
-                    }).catch(() => {});
-            } catch(e) {}
         });
     }
 
@@ -2360,8 +2655,7 @@ eloquent | 雄辩的 | His speech was eloquent. | 他的演讲很雄辩。" rows
         var answerWord = document.getElementById('wrongAnswerWordDisplay');
         answerWord.textContent = isZh ? w.word : '';
         answerWord.classList.toggle('hidden', !isZh);
-        document.getElementById('wrongExampleDisplay').textContent = w.example || '';
-        document.getElementById('wrongExampleZhDisplay').textContent = w.exampleTranslation || '';
+        renderExamplesInto('wrongExampleList', w);
 
         document.getElementById('wrongAnswerSection').classList.add('hidden');
         var card = document.getElementById('wrongReviewCard');
@@ -2624,171 +2918,240 @@ eloquent | 雄辩的 | His speech was eloquent. | 他的演讲很雄辩。" rows
     }
 
     window._batchEntries = null;
+    let batchAutoFillRunning = false;
 
-    function batchAutoFill() {
-        var text = document.getElementById('batchInput').value.trim();
-        if (!text) { showToast('请先输入单词'); return; }
-        var lines = text.split('\n').map(function(l) { return l.trim(); }).filter(function(l) { return l; });
-        var status = document.getElementById('batchStatus');
-        var result = document.getElementById('batchResult');
-        result.classList.remove('hidden');
-        status.textContent = '⏳ 正在翻译 0/' + lines.length + ' ...';
-        result.innerHTML = '';
-
-        var entries = [];
-        lines.forEach(function(line) {
-            var parts;
-            if (line.includes('|')) parts = line.split('|').map(function(s) { return s.trim(); });
-            else if (line.includes('\t')) parts = line.split('\t').map(function(s) { return s.trim(); });
-            else if (line.match(/^[^-]+-[^-]+/)) { parts = line.split(/-(.+)/).map(function(s) { return s.trim(); }); if (parts.length > 2) parts = [parts[0], parts[1]]; }
-            else parts = [line];
-            entries.push({ word: parts[0], translation: parts[1] || '', example: parts[2] || '', exampleTranslation: parts[3] || '' });
-        });
-
-        var completed = 0;
-        var html = '';
-        window._batchEntries = entries;
-
-        function next(i) {
-            if (i >= entries.length) {
-                status.textContent = '✅ 翻译完成。检查无误后点击"批量导入"';
-                result.innerHTML = '<div style="border-bottom:1px solid rgba(0,0,0,0.06);padding-bottom:8px;margin-bottom:8px;font-weight:600;color:var(--primary-dark)">预览（' + entries.length + ' 个单词）</div>' + html;
-                return;
-            }
-            var e = entries[i];
-            if (e.translation) {
-                html += '<div style="display:flex;gap:4px;margin-bottom:4px"><span style="font-weight:500;min-width:80px">' + escHtml(e.word) + '</span><span>' + escHtml(e.translation) + '</span></div>';
-                completed++;
-                status.textContent = '⏳ 正在翻译 ' + completed + '/' + entries.length + ' ...';
-                result.innerHTML = '<div style="border-bottom:1px solid rgba(0,0,0,0.06);padding-bottom:8px;margin-bottom:8px;font-weight:600;color:var(--primary-dark)">翻译中...</div>' + html;
-                next(i + 1);
-                return;
-            }
-            fetchYoudaoJSONP(e.word).then(function(data) {
-                if (data && data.translation) {
-                    e.translation = data.translation;
-                    if (data.phonetic) e.phonetic = data.phonetic;
-                }
-                html += '<div style="display:flex;gap:4px;margin-bottom:4px"><span style="font-weight:500;min-width:80px">' + escHtml(e.word) + '</span><span>' + escHtml(e.translation || '⚠️ 未找到') + '</span></div>';
-                completed++;
-                status.textContent = '⏳ 正在翻译 ' + completed + '/' + entries.length + ' ...';
-                result.innerHTML = '<div style="border-bottom:1px solid rgba(0,0,0,0.06);padding-bottom:8px;margin-bottom:8px;font-weight:600;color:var(--primary-dark)">翻译中...</div>' + html;
-                next(i + 1);
-            });
+    function parseBatchLine(line) {
+        var parts;
+        if (line.includes('|')) parts = line.split('|');
+        else if (line.includes('\t')) parts = line.split('\t');
+        else if (line.match(/^[^-]+-[^-]+/)) {
+            parts = line.split(/-(.+)/);
+            if (parts.length > 2) parts = [parts[0], parts[1]];
+        } else {
+            parts = [line];
         }
-        next(0);
+        parts = parts.map(function(s) { return String(s || '').trim(); });
+        var entry = {
+            word: parts[0] || '',
+            translation: parts[1] || '',
+            pos: '',
+            phonetic: '',
+            examples: [],
+            status: 'idle',
+            error: ''
+        };
+        if (parts[2] || parts[3]) entry.examples.push({ en: parts[2] || '', zh: parts[3] || '' });
+        if (parts[4] || parts[5]) entry.examples.push({ en: parts[4] || '', zh: parts[5] || '' });
+        entry.examples = entry.examples.filter(function(e) { return e.en; });
+        return entry;
+    }
+
+    function parseBatchEntries(text) {
+        var lines = String(text || '').split('\n')
+            .map(function(l) { return l.trim(); })
+            .filter(function(l) { return l; });
+        var entries = [];
+        var errors = [];
+        lines.forEach(function(line, idx) {
+            var e = parseBatchLine(line);
+            if (!e.word) {
+                errors.push('第 ' + (idx + 1) + ' 行：缺少英文');
+                return;
+            }
+            e.lineNo = idx + 1;
+            entries.push(e);
+        });
+        return { entries: entries, errors: errors };
+    }
+
+    function renderBatchPreview(entries) {
+        var result = document.getElementById('batchResult');
+        if (!result) return;
+        result.classList.remove('hidden');
+        var html = '<div style="border-bottom:1px solid rgba(0,0,0,0.06);padding-bottom:8px;margin-bottom:8px;font-weight:600;color:var(--primary-dark)">预览（' + entries.length + ' 个单词）</div>';
+        entries.forEach(function(e) {
+            html += '<div style="margin-bottom:10px">';
+            html += '<div style="display:flex;gap:6px;align-items:baseline;flex-wrap:wrap">';
+            html += '<span style="font-weight:600;min-width:80px">' + escHtml(e.word) + '</span>';
+            html += '<span>' + escHtml(e.translation || '（待生成）') + '</span>';
+            if (e.pos) html += '<span style="font-size:11px;color:var(--text-light)">' + escHtml(e.pos) + '</span>';
+            if (e.status === 'loading') html += '<span style="font-size:11px;color:var(--accent)">生成中…</span>';
+            else if (e.status === 'ok') html += '<span style="font-size:11px;color:var(--success)">✓</span>';
+            else if (e.status === 'error') html += '<span style="font-size:11px;color:var(--danger)">失败</span>';
+            html += '</div>';
+            (e.examples || []).forEach(function(ex) {
+                if (!ex.en) return;
+                html += '<div style="font-size:11px;color:var(--text-light);padding-left:86px;line-height:1.5;">' +
+                    escHtml(ex.en) + (ex.zh ? '<br>' + escHtml(ex.zh) : '') + '</div>';
+            });
+            if (e.error) html += '<div style="font-size:11px;color:var(--danger);padding-left:86px;">' + escHtml(e.error) + '</div>';
+            html += '</div>';
+        });
+        result.innerHTML = html;
+    }
+
+    async function batchAutoFill() {
+        if (batchAutoFillRunning) return;
+        const text = document.getElementById('batchInput').value.trim();
+        if (!text) { showToast('请先输入单词'); return; }
+        const status = document.getElementById('batchStatus');
+        if (!getDeepSeekKey()) {
+            status.textContent = '⚠️ 请先到「设置」页填写 DeepSeek API Key';
+            showToast('请先在设置中配置 DeepSeek 密钥');
+            return;
+        }
+        const parsed = parseBatchEntries(text);
+        const entries = parsed.entries;
+        if (entries.length === 0) {
+            status.textContent = '⚠️ ' + (parsed.errors[0] || '没有可处理的单词');
+            return;
+        }
+        const errPrefix = parsed.errors.length ? '（忽略 ' + parsed.errors.length + ' 行无效内容）' : '';
+        window._batchEntries = entries;
+        batchAutoFillRunning = true;
+        const btn = document.getElementById('btnBatchAutoFill');
+        if (btn) btn.disabled = true;
+        const level = getAiLevel();
+        const scene = getAiScene();
+        const total = entries.length;
+        let done = 0;
+        let failed = 0;
+        let cursor = 0;
+
+        function refresh() {
+            status.textContent = '⏳ 正在生成 ' + done + '/' + total + ' ...' + errPrefix;
+            renderBatchPreview(entries);
+        }
+        refresh();
+
+        async function worker() {
+            while (true) {
+                const i = cursor++;
+                if (i >= total) return;
+                const e = entries[i];
+                const needTranslation = !e.translation;
+                const needExamples = !e.examples || e.examples.length === 0;
+                if (!needTranslation && !needExamples) {
+                    done++;
+                    refresh();
+                    continue;
+                }
+                e.status = 'loading';
+                refresh();
+                try {
+                    const info = await generateWordInfo(e.word, level, scene);
+                    if (needTranslation) e.translation = info.translation;
+                    if (needExamples) e.examples = info.examples;
+                    if (!e.pos) e.pos = info.pos || '';
+                    if (!e.phonetic) e.phonetic = info.phonetic || '';
+                    e.status = 'ok';
+                    e.error = '';
+                } catch (err) {
+                    e.status = 'error';
+                    e.error = err && err.message ? err.message : '生成失败';
+                    failed++;
+                }
+                done++;
+                refresh();
+            }
+        }
+
+        const workers = [];
+        const workerCount = Math.min(3, entries.length);
+        for (let k = 0; k < workerCount; k++) workers.push(worker());
+        await Promise.all(workers);
+
+        batchAutoFillRunning = false;
+        if (btn) btn.disabled = false;
+        status.textContent = (failed === 0 ? '✅' : '⚠️') + ' 生成完成：成功 ' + (total - failed) + '/' + total +
+            (failed ? '，失败 ' + failed + '（修改后重试）' : '') + '。检查无误后点击「批量导入」' + errPrefix;
+        renderBatchPreview(entries);
     }
 
     function batchAdd() {
+        let entries;
+        let parseErrors = [];
         if (window._batchEntries && window._batchEntries.length > 0) {
-            var entries = window._batchEntries;
-            window._batchEntries = null;
-            var addedAuto = 0, updatedAuto = 0;
-            entries.forEach(function(e) {
-                if (!e.word || !e.translation) return;
-                var existIdx = state.words.findIndex(function(w) { return w.word.toLowerCase() === e.word.toLowerCase(); });
-                if (existIdx >= 0) {
-                    state.words[existIdx].translation = e.translation;
-                    state.words[existIdx].example = e.example || '';
-                    state.words[existIdx].exampleTranslation = e.exampleTranslation || '';
-                    if (e.phonetic) state.words[existIdx].phonetic = e.phonetic;
-                    updatedAuto++;
-                    return;
-                }
-                var w = {
-                    id: Date.now() + addedAuto,
-                    word: e.word,
-                    translation: e.translation,
-                    example: e.example || '',
-                    exampleTranslation: e.exampleTranslation || '',
-                    createdDate: state.todayStr,
-                    level: 0,
-                    nextReviewDate: state.todayStr,
-                    lastReviewDate: null,
-                    phonetic: e.phonetic || ''
-                };
-                state.words.push(w);
-                fetchPhonetic(w);
-                addedAuto++;
-            });
-            if (addedAuto > 0 || updatedAuto > 0) { saveWords(); updateDailyStats(); }
-            showToast('✅ 导入 ' + addedAuto + ' 个单词' + (updatedAuto ? '，覆盖更新 ' + updatedAuto + ' 个' : ''));
-            document.getElementById('batchInput').value = '';
-            document.getElementById('batchResult').classList.add('hidden');
+            entries = window._batchEntries;
+        } else {
+            const parsed = parseBatchEntries(document.getElementById('batchInput').value.trim());
+            entries = parsed.entries;
+            parseErrors = parsed.errors;
+        }
+        if (!entries || entries.length === 0) {
+            showToast('请先输入单词');
             return;
         }
-
-        const text = document.getElementById('batchInput').value.trim();
-
-        const lines = text.split('\n').map(l => l.trim()).filter(l => l);
-        let added = 0, updated = 0, errors = [];
-
-        lines.forEach((line, idx) => {
-            let parts;
-            if (line.includes('|')) {
-                parts = line.split('|').map(s => s.trim());
-            } else if (line.includes('\t')) {
-                parts = line.split('\t').map(s => s.trim());
-            } else if (line.match(/^[^-]+-[^-]+/)) {
-                parts = line.split(/-(.+)/).map(s => s.trim());
-                if (parts.length > 2) parts = [parts[0], parts[1]];
-            } else {
-                errors.push('第 ' + (idx+1) + ' 行：无法识别分隔符');
+        let added = 0, updated = 0;
+        const skippedWords = [];
+        const baseTs = Date.now();
+        let seq = 0;
+        entries.forEach(function(e) {
+            if (!e.word) return;
+            if (!e.translation) {
+                skippedWords.push(e.word);
                 return;
             }
-
-            const word = parts[0];
-            const translation = parts[1] || '';
-            const example = parts[2] || '';
-            const exampleTranslation = parts[3] || '';
-
-            if (!word || !translation) {
-                errors.push('第 ' + (idx+1) + ' 行：缺少英文或中文');
-                return;
-            }
-
-            const existIdx = state.words.findIndex(w => w.word.toLowerCase() === word.toLowerCase());
+            const examples = (e.examples || []).map(function(x) {
+                return { en: String((x && x.en) || '').trim(), zh: String((x && x.zh) || '').trim() };
+            }).filter(function(x) { return x.en; });
+            const existIdx = state.words.findIndex(function(w) { return w.word.toLowerCase() === e.word.toLowerCase(); });
             if (existIdx >= 0) {
-                state.words[existIdx].translation = translation;
-                state.words[existIdx].example = example;
-                state.words[existIdx].exampleTranslation = exampleTranslation;
+                const obj = state.words[existIdx];
+                obj.translation = e.translation;
+                if (examples.length > 0) setWordExamples(obj, examples);
+                if (e.pos) obj.pos = e.pos;
+                if (e.phonetic) obj.phonetic = e.phonetic;
                 updated++;
                 return;
             }
-
             const w = {
-                id: Date.now() + added,
-                word, translation, example, exampleTranslation,
+                id: baseTs + (seq++),
+                word: e.word,
+                translation: e.translation,
+                example: '',
+                exampleTranslation: '',
                 createdDate: state.todayStr,
                 level: 0,
                 nextReviewDate: state.todayStr,
                 lastReviewDate: null,
-                phonetic: ''
+                phonetic: e.phonetic || '',
+                pos: e.pos || ''
             };
+            setWordExamples(w, examples);
             state.words.push(w);
-            fetchPhonetic(w);
+            if (!w.phonetic) fetchPhonetic(w);
             added++;
         });
-
-        if (added > 0) {
+        if (added > 0 || updated > 0) {
             saveWords();
             updateDailyStats();
         }
+        window._batchEntries = null;
 
         const result = document.getElementById('batchResult');
         result.classList.remove('hidden');
         result.style.background = added > 0 ? 'var(--primary-light)' : '#fff3e0';
-        result.innerHTML = '';
         const msgs = [];
         if (added > 0) msgs.push('✅ 成功导入 <strong>' + added + '</strong> 个单词');
         if (updated > 0) msgs.push('🔄 覆盖更新 <strong>' + updated + '</strong> 个重复单词');
-        if (errors.length > 0) msgs.push('⚠️ ' + errors.slice(0, 3).join('<br>') + (errors.length > 3 ? '<br>...还有 ' + (errors.length-3) + ' 条错误' : ''));
+        if (skippedWords.length > 0) {
+            msgs.push('⚠️ 跳过 <strong>' + skippedWords.length + '</strong> 个缺少中文释义的词：' +
+                escHtml(skippedWords.slice(0, 3).join('、')) + (skippedWords.length > 3 ? ' 等' : '') +
+                '（可先点「DeepSeek 批量补全」）');
+        }
+        if (parseErrors.length > 0) {
+            msgs.push('⚠️ ' + parseErrors.slice(0, 3).join('<br>') +
+                (parseErrors.length > 3 ? '<br>...还有 ' + (parseErrors.length - 3) + ' 条提示' : ''));
+        }
         result.innerHTML = msgs.join('<br>');
 
-        if (added > 0) {
+        if (added > 0 && skippedWords.length === 0) {
             document.getElementById('batchInput').value = '';
-            showToast('成功导入 ' + added + ' 个单词');
         }
+        if (added > 0) showToast('成功导入 ' + added + ' 个单词' + (updated ? '，更新 ' + updated + ' 个' : ''));
+        else if (updated > 0) showToast('已更新 ' + updated + ' 个单词');
+        else showToast('没有导入任何单词');
     }
 
     function manualSync() {
@@ -2842,6 +3205,21 @@ eloquent | 雄辩的 | His speech was eloquent. | 他的演讲很雄辩。" rows
                 showToast('Token 已保存');
             }
         });
+
+        var dsKeyInput = document.getElementById('deepseekKeyInput');
+        if (dsKeyInput) {
+            dsKeyInput.addEventListener('input', function() {
+                saveDeepSeekConfig();
+                updateAiKeyHint();
+                updateDeepSeekStatus();
+            });
+        }
+        var dsModelInput = document.getElementById('deepseekModelInput');
+        if (dsModelInput) {
+            dsModelInput.addEventListener('input', function() {
+                saveDeepSeekConfig();
+            });
+        }
 
         updateDailyStats();
         prepareReview();
