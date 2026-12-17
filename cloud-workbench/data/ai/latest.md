@@ -1,32 +1,32 @@
-# AI 人工智能 日报 - 2026-12-16
+# AI 人工智能 日报 - 2026-12-17
 
-> 自动生成于 2026-12-16 10:23
+> 自动生成于 2026-12-17 03:38
 
 ## 今日热点（共 5 条）
 
-### 1. AI attack tools are making margin calls on tech debt (6.0/10)
+### 1. Show HN: I'm 80 and built a wisdom playground with AI (6.0/10)
 
-**原文**: [AI attack tools are making margin calls on tech debt](https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/)
+**原文**: [Show HN: I'm 80 and built a wisdom playground with AI](https://wisdomtable.ai/)
 **来源**: Hacker News
 
-### 2. Way faster lossless compression with LLMs (6.0/10)
+### 2. AI undermines decades of research on effective problem solving (6.0/10)
 
-**原文**: [Way faster lossless compression with LLMs](https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/)
+**原文**: [AI undermines decades of research on effective problem solving](https://www.fast.ai/posts/2026-12-09-problem-finding/)
 **来源**: Hacker News
 
-### 3. Go Contributions in the LLM Era (6.0/10)
+### 3. Opensky – Open-source alternative to OpenAI Skydive (6.0/10)
 
-**原文**: [Go Contributions in the LLM Era](https://go.dev/blog/llm-era)
+**原文**: [Opensky – Open-source alternative to OpenAI Skydive](https://github.com/saadkamal/opensky)
 **来源**: Hacker News
 
-### 4. AI was cheap until we couldn't work without it (6.0/10)
+### 4. Allstate has been attacked almost continuously by AI tools (6.0/10)
 
-**原文**: [AI was cheap until we couldn't work without it](https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/)
+**原文**: [Allstate has been attacked almost continuously by AI tools](https://www.allstate.com/serviceupdate)
 **来源**: Hacker News
 
-### 5. The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB (6.0/10)
+### 5. Neither snow nor rain nor heat nor gloom of night: becoming a mail carrier (6.0/10)
 
-**原文**: [The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB](https://jo3-l.dev/posts/chonky-sdk/)
+**原文**: [Neither snow nor rain nor heat nor gloom of night: becoming a mail carrier](https://a.wholelottanothing.org/neither-snow-nor-rain-nor-heat-nor-gloom-of-night-becoming-a-mail-carrier/)
 **来源**: Hacker News
 
 ---

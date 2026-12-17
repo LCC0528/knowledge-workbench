@@ -1,7 +1,57 @@
 {
-  "updated": "2026-12-16",
-  "count": 595,
+  "updated": "2026-12-17",
+  "count": 600,
   "items": [
+    {
+      "title": "Show HN: I'm 80 and built a wisdom playground with AI",
+      "url": "https://wisdomtable.ai/",
+      "source": "Hacker News",
+      "score": 155,
+      "text": "Hi HN. I&#x27;m 80. Over a long life I&#x27;ve been a tailor, co-founded The Farm community in Tennessee and The Book Publishing Company, and spent six decades practicing Zen in Suzuki Roshi&#x27;s lineage. I&#x27;m not a programmer. I built this over a few months on my iPad, by talking it through with Claude.<p>The idea is simple: bring a real question, choose up to ten voices from 79 (the Buddha, Jesus, Marcus Aurelius, Hannah Arendt, Freud, Mary Oliver, a hospice nurse, your grandmother…) or add your own favorite, and they answer together, nodding to or gently differing with each other. You can ask a follow-up, have one voice &quot;tell me more,&quot; or sum up the table: where the voices agree, where they differ, and one thing to carry with you.<p>The replies are imagined by AI from each person&#x27;s real teachings and way of speaking. They&#x27;re not quotes, and the site says so. I think of it as an invitation to go and read the real words.<p>Under the hood it&#x27;s one HTML page on GitHub Pages, with a small Cloudflare Worker that calls Claude. There are no accounts, no ads and nothing stored. It&#x27;s free; I cover the AI costs as a gift.<p>The few people I&#x27;ve shown it to have found it fun, and sometimes moving. I&#x27;d love to hear what you&#x27;d ask it, who&#x27;s missing from the table, and where it falls short.",
+      "ai_score": 6.0,
+      "date": "2026-12-17",
+      "topic": "ai"
+    },
+    {
+      "title": "AI undermines decades of research on effective problem solving",
+      "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
+      "source": "Hacker News",
+      "score": 399,
+      "text": "",
+      "ai_score": 6.0,
+      "date": "2026-12-17",
+      "topic": "ai"
+    },
+    {
+      "title": "Opensky – Open-source alternative to OpenAI Skydive",
+      "url": "https://github.com/saadkamal/opensky",
+      "source": "Hacker News",
+      "score": 454,
+      "text": "",
+      "ai_score": 6.0,
+      "date": "2026-12-17",
+      "topic": "ai"
+    },
+    {
+      "title": "Allstate has been attacked almost continuously by AI tools",
+      "url": "https://www.allstate.com/serviceupdate",
+      "source": "Hacker News",
+      "score": 442,
+      "text": "",
+      "ai_score": 6.0,
+      "date": "2026-12-17",
+      "topic": "ai"
+    },
+    {
+      "title": "Neither snow nor rain nor heat nor gloom of night: becoming a mail carrier",
+      "url": "https://a.wholelottanothing.org/neither-snow-nor-rain-nor-heat-nor-gloom-of-night-becoming-a-mail-carrier/",
+      "source": "Hacker News",
+      "score": 147,
+      "text": "",
+      "ai_score": 6.0,
+      "date": "2026-12-17",
+      "topic": "ai"
+    },
     {
       "title": "AI attack tools are making margin calls on tech debt",
       "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
