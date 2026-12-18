@@ -1,73 +1,27 @@
-# 📚 自生长知识库
+# 个人工作台
 
-基于 Karpathy「自生长」理论搭建的个人知识库，覆盖 **AI高效使用、Unity学习、英语学习** 三个领域。
+简洁的个人日常工具合集，通过 GitHub Pages 部署访问，包含三个核心模块：
 
-## 快速开始
-
-### 1. 用 Obsidian 打开知识库
-
-1. 下载安装 [Obsidian](https://obsidian.md/)
-2. 打开 Obsidian → 「打开文件夹作为仓库」→ 选择 `c:\Users\李超超\Desktop\知识`
-3. 信任作者，即可看到知识库首页
-
-### 2. 用 AI 管理知识库
-
-**方式一：Trae IDE（推荐，你现在正在用的）**
-- 直接在这个 IDE 里对 AI 说话
-- 例如："帮我把这份资料整理到 AI高效使用 领域"
-
-**方式二：DeepSeek / 其他模型**
-- 详见 [.ai-config/模型配置指南.md](.ai-config/模型配置指南.md)
-
-### 3. 开始使用
-
-| 你想做什么 | 怎么做 |
-|-----------|--------|
-| 存入新资料 | 把资料放进对应领域的 `raw/` 文件夹，告诉 AI 整理 |
-| 查看知识 | 打开 `00-首页.md`，从导航进入各领域 |
-| 让 AI 整理 | 对 AI 说："整理 XX 领域的 raw 文件夹" |
-| 产出内容 | 对 AI 说："基于知识库帮我写一份 XX" |
-| 知识复盘 | 对 AI 说："检查 XX 领域，去重补链接" |
+- 💰 **记账工作台**（`accounting-workbench/index.html`）：日常收支记录、分类统计、GitHub 云同步
+- 📝 **英语学习工作台**（`english-workbench/index.html`）：艾宾浩斯遗忘曲线背单词、每日复习池、DeepSeek AI 自动补全
+- 📡 **AI 最新资讯**（`ai-news/index.html`）：GitHub Actions 每日自动抓取 AI 热点并翻译为中文，同时支持页面内实时抓取与一键触发更新
 
 ## 目录结构
 
 ```
-知识库/
-├── 00-首页.md              # 知识库导航首页
-├── AGENTS.md               # AI 工作指南（给AI看）
-├── README.md               # 本文件（给人看）
-├── 01-AI高效使用/           # AI 工具、提示词、工作流
-│   ├── raw/                #   原始资料
-│   ├── wiki/               #   结构化知识
-│   ├── skills/             #   方法论/模板
-│   └── output/             #   输出成果
-├── 02-Unity学习/            # Unity 引擎学习
-│   ├── raw/  wiki/  skills/  output/
-├── 03-英语学习/             # 英语学习
-│   ├── raw/  wiki/  skills/  output/
-├── 04-共享方法库/           # 跨领域通用方法
-├── templates/              # 笔记模板
-└── .ai-config/             # AI 模型配置
+工作台/
+├── index.html                  # 入口跳转至 web/index.html
+├── web/index.html              # 工作台主页
+├── accounting-workbench/       # 记账工作台
+├── english-workbench/          # 英语学习工作台
+├── ai-news/                    # AI 最新资讯前端页
+├── cloud-workbench/            # AI 新闻抓取脚本与历史日报数据
+├── data/                       # 前端数据文件（english-words.json、ai-news.json / ai-news.js）
+└── .github/workflows/          # GitHub Actions 每日自动抓取任务（fetch-ai.yml）
 ```
 
-## 自生长循环
+## AI 资讯自动更新说明
 
-```
-原始资料 → AI整理 → 知识沉淀 → 输出成果 → 回流更新
-  raw/      wiki/    skills/     output/      ↺
-```
-
-1. **输入**：把网页、文章、视频转录等放进 `raw/`
-2. **整理**：AI 读取原始资料，提炼概念，生成知识页放入 `wiki/`
-3. **沉淀**：可复用的方法提取到 `skills/`
-4. **输出**：基于知识库产出文档、笔记等放入 `output/`
-5. **回流**：输出成果反哺知识库，AI 定期复盘更新
-
-## 核心文件说明
-
-| 文件 | 作用 | 给谁看 |
-|------|------|--------|
-| [AGENTS.md](AGENTS.md) | AI 工作规范、处理流程 | AI |
-| [00-首页.md](00-首页.md) | 知识库导航 | 人 |
-| [.ai-config/模型配置指南.md](.ai-config/模型配置指南.md) | 模型切换方法 | 人 |
-| templates/ | 四种笔记模板 | 人 + AI |
+1. GitHub Actions（`.github/workflows/fetch-ai.yml`）每天 UTC 00:00（北京时间 08:00）自动执行抓取，也可在 GitHub Actions 页面或 `ai-news` 页面内手动触发。
+2. 如需启用 AI 自动筛选与中文翻译，请在 GitHub 仓库 `Settings -> Secrets and variables -> Actions` 中配置有效的 `DEEPSEEK_API_KEY`（并确保余额充足）。
+3. 即使不配置云端 Key，也可在 `ai-news` 页面中直接使用浏览器保存的 DeepSeek Key 进行一键中文翻译，或直接实时拉取当日热点。

@@ -3,17 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>AI 大事件 · 资讯雷达</title>
+    <title>AI 最新资讯 · 工作台</title>
     <style>
         :root {
             --bg: #f4f6f9;
             --card: #ffffff;
             --primary: #3b5e8a;
+            --primary-dark: #2a4668;
             --primary-light: #e8eef6;
             --accent: #e67e22;
+            --success: #2e7d32;
+            --success-light: #e8f5e9;
+            --danger: #c0392b;
             --text: #2c3e50;
             --text-light: #7f8c8d;
             --tag-bg: #eef2f7;
+            --border: #e6ebf2;
             --shadow: 0 2px 20px rgba(59, 94, 138, 0.08);
             --radius: 16px;
         }
@@ -25,33 +30,136 @@
             color: var(--text);
             padding: 16px;
         }
-        .container { max-width: 720px; margin: 0 auto; }
+        .container { max-width: 780px; margin: 0 auto; }
         .hidden { display: none !important; }
 
         header {
             background: var(--card);
             border-radius: var(--radius);
-            padding: 24px 20px;
-            margin-bottom: 16px;
+            padding: 20px;
+            margin-bottom: 14px;
             box-shadow: var(--shadow);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
         }
-        header h1 { font-size: 20px; color: var(--primary); display: flex; align-items: center; gap: 8px; }
-        header .badge {
+        .header-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        header h1 { font-size: 21px; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+        header .sub { color: var(--text-light); font-size: 13px; margin-top: 4px; }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+        .back-link:hover { color: var(--primary); }
+        .badge {
             background: var(--primary-light);
             color: var(--primary);
             padding: 4px 12px;
             border-radius: 12px;
             font-size: 12px;
+            white-space: nowrap;
         }
-        header .sub { color: var(--text-light); font-size: 13px; }
 
-        .loading, .error {
-            text-align: center;
-            padding: 60px 20px;
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        .btn-primary:hover:not(:disabled) { background: var(--primary-dark); color: #fff; }
+        .btn-soft {
+            background: var(--primary-light);
+            color: var(--primary);
+            border-color: transparent;
+        }
+        .btn-soft:hover:not(:disabled) { background: #dce6f4; }
+
+        .status-toast {
+            margin-top: 10px;
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            line-height: 1.5;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+        .status-toast.ok { background: var(--success-light); color: var(--success); }
+        .status-toast.err { background: #fdecea; color: var(--danger); }
+
+        .filter-bar {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 12px 16px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            justify-content: space-between;
+        }
+        .search-input {
+            flex: 1;
+            min-width: 180px;
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 13px;
+            outline: none;
+        }
+        .search-input:focus { border-color: var(--primary); }
+        .range-tabs { display: flex; gap: 6px; }
+        .range-tab {
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: none;
+            background: var(--tag-bg);
             color: var(--text-light);
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .range-tab.active {
+            background: var(--primary);
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .loading, .error, .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-light);
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
         }
         .loading .spinner {
             width: 32px; height: 32px;
@@ -68,7 +176,7 @@
             font-size: 15px;
             font-weight: 600;
             color: var(--primary);
-            padding: 8px 4px 12px;
+            padding: 6px 4px 10px;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -82,55 +190,71 @@
         .news-card {
             background: var(--card);
             border-radius: var(--radius);
-            padding: 20px;
+            padding: 18px 20px;
             margin-bottom: 12px;
             box-shadow: var(--shadow);
             transition: transform 0.15s;
         }
         .news-card:hover { transform: translateY(-1px); }
+        .news-card.live-card { border-left: 4px solid var(--success); }
 
-        .news-card .score {
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+        .score {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            gap: 6px;
             font-size: 12px;
             font-weight: 600;
             color: var(--accent);
-            margin-bottom: 6px;
         }
-        .news-card .score .bar {
+        .score .bar {
             width: 48px; height: 4px;
             background: #eee;
             border-radius: 2px;
             overflow: hidden;
         }
-        .news-card .score .bar-fill {
+        .score .bar-fill {
             height: 100%;
             background: var(--accent);
             border-radius: 2px;
         }
+        .live-pill {
+            font-size: 11px;
+            background: var(--success-light);
+            color: var(--success);
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
 
         .news-card h2 {
-            font-size: 17px;
+            font-size: 16.5px;
             font-weight: 600;
             color: var(--text);
-            margin-bottom: 8px;
+            margin-bottom: 4px;
             line-height: 1.5;
         }
-        .news-card h2 a {
-            color: inherit;
-            text-decoration: none;
-        }
+        .news-card h2 a { color: inherit; text-decoration: none; }
         .news-card h2 a:hover { color: var(--primary); }
 
-        .news-card .summary {
+        .orig-title {
+            font-size: 12.5px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .summary {
             font-size: 14px;
             line-height: 1.7;
-            color: #555;
+            color: #4f5b66;
             margin-bottom: 10px;
         }
-
-        .news-card .meta {
+        .meta {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
@@ -138,29 +262,53 @@
             font-size: 12px;
             color: var(--text-light);
         }
-        .news-card .meta .source {
+        .meta .source {
             background: var(--tag-bg);
             padding: 2px 10px;
             border-radius: 8px;
         }
-        .news-card .meta .tag {
+        .meta .tag {
             background: var(--primary-light);
             color: var(--primary);
             padding: 2px 10px;
             border-radius: 8px;
         }
-        .news-card .meta .discuss a {
-            color: var(--primary);
-            text-decoration: none;
-        }
-        .news-card .meta .discuss a:hover { text-decoration: underline; }
 
-        .empty-state {
-            text-align: center;
-            padding: 60px 20px;
-            color: var(--text-light);
+        .load-more-wrap { text-align: center; margin: 16px 0 24px; }
+
+        /* Modal */
+        .modal-mask {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1000;
         }
-        .empty-state .icon { font-size: 48px; margin-bottom: 12px; opacity: 0.4; }
+        .modal {
+            background: var(--card);
+            border-radius: 18px;
+            padding: 22px;
+            width: 100%;
+            max-width: 460px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+        }
+        .modal h3 { font-size: 17px; color: var(--primary); margin-bottom: 12px; }
+        .field { margin-bottom: 14px; }
+        .field label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+        .field input {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 13px;
+            outline: none;
+        }
+        .field input:focus { border-color: var(--primary); }
+        .field .hint { font-size: 11.5px; color: var(--text-light); margin-top: 4px; line-height: 1.5; }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 
         footer {
             text-align: center;
@@ -170,55 +318,226 @@
         }
         footer a { color: var(--primary); text-decoration: none; }
 
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            color: var(--text-light);
-            text-decoration: none;
-            font-size: 13px;
-            margin-bottom: 4px;
-        }
-        .back-link:hover { color: var(--primary); }
-
-        @media (max-width: 480px) {
+        @media (max-width: 520px) {
             body { padding: 10px; }
-            .news-card { padding: 16px; }
+            .news-card { padding: 15px; }
             .news-card h2 { font-size: 15px; }
+            .btn { padding: 7px 11px; font-size: 12px; }
         }
     </style>
 </head>
 <body>
 <div class="container">
     <header>
-        <div>
-            <div class="back-link" onclick="history.back()">← 返回</div>
-            <h1>📡 AI 大事件</h1>
-            <div class="sub">Horizon 雷达自动抓取 · 每日更新</div>
+        <div class="header-top">
+            <div>
+                <a class="back-link" href="../web/index.html">← 返回工作台主页</a>
+                <h1>📡 AI 最新资讯</h1>
+                <div class="sub" id="subInfo">每日自动抓取 · 支持一键实时刷新与中文翻译</div>
+            </div>
+            <div class="badge" id="countBadge">加载中...</div>
         </div>
-        <div class="badge" id="countBadge">加载中...</div>
+
+        <div class="action-bar">
+            <button class="btn btn-primary" id="btnLiveFetch" onclick="fetchLiveNews()">🌐 实时抓取热点</button>
+            <button class="btn btn-soft" id="btnTranslate" onclick="translateVisibleItems()">🤖 一键中文翻译</button>
+            <button class="btn" id="btnCloudTrigger" onclick="triggerCloudWorkflow()">⚡ 触发云端更新</button>
+            <button class="btn" onclick="openSettings()">⚙️ 设置</button>
+        </div>
+
+        <div id="statusToast" class="status-toast hidden"></div>
     </header>
+
+    <div class="filter-bar">
+        <input id="searchInput" class="search-input" type="text" placeholder="搜索关键词（如 OpenAI、Claude、LLM、Agent...）" oninput="applyFilters()">
+        <div class="range-tabs">
+            <button class="range-tab active" data-days="7" onclick="setRange(7, this)">近 7 天</button>
+            <button class="range-tab" data-days="30" onclick="setRange(30, this)">近 30 天</button>
+            <button class="range-tab" data-days="0" onclick="setRange(0, this)">全部</button>
+        </div>
+    </div>
 
     <div id="loading" class="loading">
         <div class="spinner"></div>
-        <p>正在获取最新 AI 资讯...</p>
+        <p>正在加载最新 AI 资讯...</p>
     </div>
 
     <div id="error" class="error hidden">
-        <div style="font-size:40px;margin-bottom:8px;">⚠️</div>
-        <p>获取资讯失败，请稍后重试</p>
-        <button class="btn" onclick="loadNews()" style="margin-top:12px;padding:8px 20px;border:none;border-radius:8px;background:var(--primary);color:white;cursor:pointer;">🔄 重试</button>
+        <div style="font-size:38px;margin-bottom:8px;">⚠️</div>
+        <p id="errorMsg">获取资讯失败，请稍后重试</p>
+        <div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="loadNews()">🔄 重试加载</button>
+            <button class="btn btn-soft" onclick="fetchLiveNews()">🌐 直接实时抓取</button>
+        </div>
     </div>
 
     <div id="newsContent" class="hidden"></div>
+    <div id="loadMoreWrap" class="load-more-wrap hidden">
+        <button class="btn" onclick="loadMore()">展开更多资讯</button>
+    </div>
 
     <footer>
-        数据来源：<a href="https://github.com/Thysrael/Horizon">Horizon</a> · <a href="../web/index.html">返回知识库</a>
+        <a href="../web/index.html">返回工作台主页</a> ·
+        <a href="../cloud-workbench/index.html">查看日报归档</a> ·
+        <a href="https://github.com/LCC0528/knowledge-workbench/actions/workflows/fetch-ai.yml" target="_blank" rel="noopener">GitHub Actions 运行记录</a>
     </footer>
 </div>
 
+<!-- Settings Modal -->
+<div id="settingsModal" class="modal-mask hidden" onclick="if(event.target===this)closeSettings()">
+    <div class="modal">
+        <h3>⚙️ AI 资讯设置</h3>
+        <div class="field">
+            <label>DeepSeek API Key（用于一键中文翻译与摘要）</label>
+            <input type="password" id="dsKeyInput" placeholder="sk-xxxxxxxxxxxxxxxx" autocomplete="off">
+            <div class="hint">与「英语学习工作台」共用本机浏览器密钥（localStorage），不会上传到仓库。</div>
+        </div>
+        <div class="field">
+            <label>GitHub Token（可选，用于一键触发云端 Actions 更新）</label>
+            <input type="password" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxxxxxx" autocomplete="off">
+            <div class="hint">需包含 <code>workflow</code> 或 <code>repo</code> 权限，同样与英语工作台共用本机配置。</div>
+        </div>
+        <div class="modal-actions">
+            <button class="btn" onclick="closeSettings()">取消</button>
+            <button class="btn btn-primary" onclick="saveSettings()">保存</button>
+        </div>
+    </div>
+</div>
+
+<!-- Fallback script for local file:// preview without CORS -->
+<script src="../data/ai-news.js" onerror="void(0)"></script>
+
 <script>
-    const FEED_URL = 'https://raw.githubusercontent.com/LCC0528/knowledge-workbench/main/data/ai-news.json';
+    const GITHUB_OWNER = 'LCC0528';
+    const GITHUB_REPO = 'knowledge-workbench';
+    const WORKFLOW_FILE = 'fetch-ai.yml';
+
+    // Share keys with english-workbench so user only configures once
+    const DEEPSEEK_KEY_STORAGE = 'ew_deepseek_key';
+    const GITHUB_TOKEN_STORAGE = 'ew_github_token';
+    const TRANS_CACHE_KEY = 'ai_news_zh_cache_v1';
+    const LIVE_CACHE_KEY = 'ai_news_live_items_v1';
+
+    const AI_REGEX = /(\bai\b|\bllm\b|\bllms\b|\bgpt(?:-\d[\w.-]*)?\b|\bclaude\b|\bgemini\b|\bdeepseek\b|\bopenai\b|\banthropic\b|\bqwen\b|\bllama\b|\bmistral\b|\bagi\b|\bmcp\b|artificial intelligence|machine learning|deep learning|language model|neural network|hugging\s*face|diffusion|transformer|agentic|coding agent|vibe coding|robotics)/i;
+
+    let allItems = [];
+    let filteredItems = [];
+    let selectedDays = 7;
+    let displayLimit = 40;
+    let transCache = loadJsonStorage(TRANS_CACHE_KEY, {});
+
+    function loadJsonStorage(key, fallback) {
+        try { return JSON.parse(localStorage.getItem(key) || '') || fallback; }
+        catch { return fallback; }
+    }
+
+    function saveJsonStorage(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    function todayStr() {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function hasChinese(str) {
+        return /[\u4e00-\u9fff]/.test(str || '');
+    }
+
+    function showToast(msg, type = '') {
+        const el = document.getElementById('statusToast');
+        el.textContent = msg;
+        el.className = 'status-toast' + (type ? ' ' + type : '');
+        el.classList.remove('hidden');
+    }
+
+    function hideToast() {
+        document.getElementById('statusToast').classList.add('hidden');
+    }
+
+    function decodeBase64Utf8(b64) {
+        const bin = atob(b64.replace(/\s+/g, ''));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder('utf-8').decode(bytes);
+    }
+
+    async function fetchFeedWithFallback() {
+        const ts = Date.now();
+        const isFileProtocol = location.protocol === 'file:';
+
+        // 1. Same-origin JSON (fast & reliable on GitHub Pages / local server)
+        if (!isFileProtocol) {
+            for (const relUrl of [`../data/ai-news.json?t=${ts}`, `../cloud-workbench/data/ai-news.json?t=${ts}`]) {
+                try {
+                    const resp = await fetch(relUrl);
+                    if (resp.ok) {
+                        const data = await resp.json();
+                        if (data && Array.isArray(data.items) && data.items.length > 0) {
+                            return { data, sourceLabel: '站内数据' };
+                        }
+                    }
+                } catch (e) {
+                    console.warn('Relative fetch failed:', relUrl, e);
+                }
+            }
+        }
+
+        // 2. Local JS script fallback (works on file:// with zero CORS issue)
+        if (window.__AI_NEWS_FEED__ && Array.isArray(window.__AI_NEWS_FEED__.items) && window.__AI_NEWS_FEED__.items.length > 0) {
+            return { data: window.__AI_NEWS_FEED__, sourceLabel: '本地数据' };
+        }
+
+        // 3. GitHub Contents API (works even when raw.githubusercontent.com is blocked)
+        try {
+            const headers = { Accept: 'application/vnd.github.v3+json' };
+            const ghToken = (localStorage.getItem(GITHUB_TOKEN_STORAGE) || '').trim();
+            if (ghToken) headers.Authorization = `token ${ghToken}`;
+            const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/data/ai-news.json`;
+            const resp = await fetch(apiUrl, { headers });
+            if (resp.ok) {
+                const meta = await resp.json();
+                if (meta && meta.content) {
+                    const data = JSON.parse(decodeBase64Utf8(meta.content));
+                    if (data && Array.isArray(data.items)) {
+                        return { data, sourceLabel: 'GitHub API' };
+                    }
+                }
+            }
+        } catch (e) {
+            console.warn('GitHub API fetch failed:', e);
+        }
+
+        // 4. Last fallback: raw.githubusercontent.com
+        const rawUrl = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/data/ai-news.json?t=${ts}`;
+        const resp = await fetch(rawUrl);
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const data = await resp.json();
+        return { data, sourceLabel: 'GitHub Raw' };
+    }
+
+    function mergeLiveItems(baseItems) {
+        const cached = loadJsonStorage(LIVE_CACHE_KEY, { date: '', items: [] });
+        const liveItems = (cached.date === todayStr() && Array.isArray(cached.items)) ? cached.items : [];
+        const seen = new Set();
+        const merged = [];
+
+        for (const item of [...liveItems, ...baseItems]) {
+            if (item.topic && item.topic !== 'ai') continue;
+            const key = (item.url || item.title || '').trim().toLowerCase();
+            if (!key || seen.has(key)) continue;
+            seen.add(key);
+            merged.push(item);
+        }
+
+        merged.sort((a, b) => {
+            const cmpDate = (b.date || '').localeCompare(a.date || '');
+            if (cmpDate !== 0) return cmpDate;
+            if (Boolean(b._live) !== Boolean(a._live)) return b._live ? 1 : -1;
+            return (Number(b.ai_score) || 0) - (Number(a.ai_score) || 0);
+        });
+        return merged;
+    }
 
     async function loadNews() {
         document.getElementById('loading').classList.remove('hidden');
@@ -226,41 +545,91 @@
         document.getElementById('newsContent').classList.add('hidden');
 
         try {
-            const resp = await fetch(FEED_URL + '?t=' + Date.now());
-            if (!resp.ok) throw new Error('HTTP ' + resp.status);
-            const feed = await resp.json();
+            const { data, sourceLabel } = await fetchFeedWithFallback();
+            allItems = mergeLiveItems(data.items || []);
 
-            const aiItems = feed.items.filter(i => i.topic === 'ai');
-            aiItems.sort((a,b) => b.date.localeCompare(a.date));
-            renderNews(aiItems);
+            const updated = data.updated || (allItems[0] ? allItems[0].date : '');
+            document.getElementById('subInfo').textContent =
+                `最近更新：${updated || '未知'} · 来源：${sourceLabel} · 共 ${allItems.length} 条归档`;
+
+            document.getElementById('loading').classList.add('hidden');
+            applyFilters();
         } catch (e) {
             console.error(e);
             document.getElementById('loading').classList.add('hidden');
             document.getElementById('error').classList.remove('hidden');
+            document.getElementById('errorMsg').textContent = '读取归档数据失败（你可以直接点击下方「实时抓取」拉取最新热点）';
         }
     }
 
-    function renderNews(items) {
-        document.getElementById('loading').classList.add('hidden');
-        document.getElementById('countBadge').textContent = items.length + ' 条';
+    function setRange(days, btn) {
+        selectedDays = days;
+        displayLimit = 40;
+        document.querySelectorAll('.range-tab').forEach(el => el.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        applyFilters();
+    }
+
+    function applyFilters() {
+        const kw = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+        let cutoff = '';
+        if (selectedDays > 0) {
+            // Compute cutoff relative to newest available date (so it never shows empty if today hasn't run yet)
+            const anchorStr = allItems[0] && allItems[0].date ? allItems[0].date : todayStr();
+            const anchor = new Date(anchorStr + 'T00:00:00');
+            if (!isNaN(anchor.getTime())) {
+                anchor.setDate(anchor.getDate() - (selectedDays - 1));
+                cutoff = anchor.getFullYear() + '-' + String(anchor.getMonth() + 1).padStart(2, '0') + '-' + String(anchor.getDate()).padStart(2, '0');
+            }
+        }
+
+        filteredItems = allItems.filter(item => {
+            if (cutoff && (item.date || '') < cutoff) return false;
+            if (!kw) return true;
+            const cache = transCache[item.url || item.title] || {};
+            const hay = [
+                item.title, item.title_zh, cache.title_zh,
+                item.summary_zh, cache.summary_zh, item.text,
+                item.source, (item.tags || []).join(' ')
+            ].join(' ').toLowerCase();
+            return hay.includes(kw);
+        });
+
+        renderNews(filteredItems.slice(0, displayLimit), filteredItems.length);
+    }
+
+    function loadMore() {
+        displayLimit += 40;
+        renderNews(filteredItems.slice(0, displayLimit), filteredItems.length);
+    }
+
+    function renderNews(items, totalFiltered) {
+        document.getElementById('countBadge').textContent = `显示 ${items.length} / ${totalFiltered} 条`;
 
         const container = document.getElementById('newsContent');
         container.classList.remove('hidden');
         container.innerHTML = '';
 
+        const loadMoreWrap = document.getElementById('loadMoreWrap');
+        if (items.length < totalFiltered) {
+            loadMoreWrap.classList.remove('hidden');
+        } else {
+            loadMoreWrap.classList.add('hidden');
+        }
+
         if (items.length === 0) {
-            container.innerHTML = '<div class="empty-state"><div class="icon">📭</div><p>暂无资讯</p></div>';
+            container.innerHTML = '<div class="empty-state"><div style="font-size:42px;margin-bottom:8px;">📭</div><p>当前筛选条件下暂无资讯</p></div>';
             return;
         }
 
         const groups = {};
         items.forEach(item => {
-            const d = item.date || '';
+            const d = item.date || '未知日期';
             if (!groups[d]) groups[d] = [];
             groups[d].push(item);
         });
 
-        const sortedDates = Object.keys(groups).sort((a,b) => b.localeCompare(a));
+        const sortedDates = Object.keys(groups).sort((a, b) => b.localeCompare(a));
 
         sortedDates.forEach(dateStr => {
             const group = document.createElement('div');
@@ -268,42 +637,44 @@
 
             const header = document.createElement('div');
             header.className = 'date-header';
-            header.innerHTML = `📅 ${dateStr} <span class="count">${groups[dateStr].length} 条</span>`;
+            header.innerHTML = `📅 ${escHtml(dateStr)} <span class="count">${groups[dateStr].length} 条</span>`;
             group.appendChild(header);
 
             groups[dateStr].forEach(item => {
                 const card = document.createElement('div');
-                card.className = 'news-card';
+                card.className = 'news-card' + (item._live ? ' live-card' : '');
 
-                const score = item.ai_score || 0;
-                const pct = Math.round(score / 10 * 100);
-                const title = item.title || '';
+                const cache = transCache[item.url || item.title] || {};
+                const score = Number(item.ai_score) || 6.0;
+                const pct = Math.min(100, Math.max(10, Math.round((score / 10) * 100)));
+
+                const rawTitle = (item.title || '').trim();
+                const zhTitle = (item.title_zh || cache.title_zh || '').trim();
+                const mainTitle = zhTitle || rawTitle;
+                const showOrig = zhTitle && rawTitle && zhTitle !== rawTitle;
+
+                const summary = (item.summary_zh || cache.summary_zh || item.text || '').trim();
                 const url = item.url || '#';
                 const source = item.source || '';
-                const tags = item.tags || [];
+                const tags = Array.isArray(item.tags) && item.tags.length ? item.tags : (cache.tags || []);
 
-                let summary = '';
-                if (item.summary_zh) {
-                    summary = item.summary_zh;
-                } else if (item.title_zh && item.title_zh !== title) {
-                    summary = item.title_zh;
-                } else {
-                    summary = title;
-                }
-
-                const cardContent = `
-                    <div class="score">
-                        ⭐ ${score.toFixed(1)}
-                        <div class="bar"><div class="bar-fill" style="width:${pct}%"></div></div>
+                card.innerHTML = `
+                    <div class="card-top">
+                        <div class="score">
+                            ⭐ ${score.toFixed(1)}
+                            <div class="bar"><div class="bar-fill" style="width:${pct}%"></div></div>
+                        </div>
+                        ${item._live ? '<span class="live-pill">实时抓取</span>' : ''}
                     </div>
-                    <h2><a href="${url}" target="_blank" rel="noopener">${escHtml(title)}</a></h2>
-                    <div class="summary">${escHtml(summary)}</div>
+                    <h2><a href="${escAttr(url)}" target="_blank" rel="noopener">${escHtml(mainTitle)}</a></h2>
+                    ${showOrig ? `<div class="orig-title">${escHtml(rawTitle)}</div>` : ''}
+                    ${summary && summary !== mainTitle ? `<div class="summary">${escHtml(summary)}</div>` : ''}
                     <div class="meta">
                         ${source ? `<span class="source">${escHtml(source)}</span>` : ''}
+                        ${item.score ? `<span class="source">👍 ${item.score}</span>` : ''}
                         ${tags.slice(0, 4).map(t => `<span class="tag">${escHtml(t)}</span>`).join('')}
                     </div>
                 `;
-                card.innerHTML = cardContent;
                 group.appendChild(card);
             });
 
@@ -311,11 +682,258 @@
         });
     }
 
+    // --- Live Browser Fetch (Hacker News Firebase API, CORS-friendly) ---
+    async function fetchLiveNews() {
+        const btn = document.getElementById('btnLiveFetch');
+        btn.disabled = true;
+        btn.textContent = '⏳ 正在实时抓取...';
+        showToast('正在从 Hacker News 实时拉取今日 AI 热点，请稍候...');
+
+        try {
+            const idsResp = await fetch('https://hacker-news.firebaseio.com/v0/topstories.json');
+            if (!idsResp.ok) throw new Error('HN API HTTP ' + idsResp.status);
+            const ids = (await idsResp.json()).slice(0, 60);
+
+            const stories = await Promise.all(
+                ids.map(id =>
+                    fetch(`https://hacker-news.firebaseio.com/v0/item/${id}.json`)
+                        .then(r => (r.ok ? r.json() : null))
+                        .catch(() => null)
+                )
+            );
+
+            const today = todayStr();
+            const matched = stories
+                .filter(s => s && s.title && AI_REGEX.test(s.title))
+                .sort((a, b) => (b.score || 0) - (a.score || 0))
+                .slice(0, 10)
+                .map(s => {
+                    const sc = s.score || 0;
+                    const aiScore = sc >= 500 ? 8.8 : sc >= 250 ? 8.2 : sc >= 120 ? 7.5 : 6.8;
+                    return {
+                        title: s.title,
+                        url: s.url || `https://news.ycombinator.com/item?id=${s.id}`,
+                        source: 'Hacker News (实时)',
+                        score: sc,
+                        text: '',
+                        ai_score: aiScore,
+                        date: today,
+                        topic: 'ai',
+                        tags: ['实时热点', 'AI'],
+                        _live: true,
+                    };
+                });
+
+            if (matched.length === 0) {
+                showToast('当前 HN 热门榜暂无匹配的新 AI 条目，请稍后再试。', 'err');
+                return;
+            }
+
+            // Auto-translate if DeepSeek key is available
+            const dsKey = (localStorage.getItem(DEEPSEEK_KEY_STORAGE) || '').trim();
+            if (dsKey) {
+                showToast(`已抓到 ${matched.length} 条实时热点，正在用 DeepSeek 翻译为中文...`);
+                await translateItemsBatch(matched, dsKey);
+            }
+
+            saveJsonStorage(LIVE_CACHE_KEY, { date: today, items: matched });
+            allItems = mergeLiveItems(allItems.filter(i => !i._live));
+            document.getElementById('error').classList.add('hidden');
+            document.getElementById('loading').classList.add('hidden');
+            applyFilters();
+
+            showToast(
+                dsKey
+                    ? `✅ 实时抓取并翻译完成！已新增 ${matched.length} 条今日 AI 热点。`
+                    : `✅ 实时抓取完成！已新增 ${matched.length} 条今日 AI 热点（配置 DeepSeek Key 可自动翻译中文）。`,
+                'ok'
+            );
+        } catch (e) {
+            console.error(e);
+            showToast('实时抓取失败：' + e.message + '（请检查网络环境）', 'err');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = '🌐 实时抓取热点';
+        }
+    }
+
+    // --- DeepSeek Translation ---
+    async function translateItemsBatch(items, dsKey) {
+        const need = items.filter(it => {
+            const key = it.url || it.title;
+            const cached = transCache[key];
+            if (it.title_zh && hasChinese(it.title_zh)) return false;
+            if (cached && cached.title_zh) return false;
+            return !hasChinese(it.title);
+        }).slice(0, 15);
+
+        if (need.length === 0) return 0;
+
+        const payloadItems = need.map((it, idx) => ({
+            id: idx,
+            title: it.title,
+            snippet: (it.text || '').slice(0, 160),
+        }));
+
+        const resp = await fetch('https://api.deepseek.com/chat/completions', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: 'Bearer ' + dsKey,
+            },
+            body: JSON.stringify({
+                model: 'deepseek-chat',
+                response_format: { type: 'json_object' },
+                temperature: 0.3,
+                messages: [
+                    { role: 'system', content: '你是中文 AI 科技编辑，只输出合法 JSON。' },
+                    {
+                        role: 'user',
+                        content:
+                            '请将以下英文 AI 资讯翻译成自然流畅的中文标题，并各写一句简明中文摘要（不超过45字），返回 JSON：\n' +
+                            '{"items":[{"id":0,"title_zh":"...","summary_zh":"...","tags":["标签1","标签2"]}]}\n\n' +
+                            JSON.stringify(payloadItems),
+                    },
+                ],
+            }),
+        });
+
+        if (!resp.ok) {
+            const errText = await resp.text().catch(() => '');
+            throw new Error(`DeepSeek HTTP ${resp.status} ${errText.slice(0, 120)}`);
+        }
+
+        const json = await resp.json();
+        const rawContent = json.choices?.[0]?.message?.content || '';
+        const parsed = JSON.parse(rawContent.replace(/^```(?:json)?\s*|\s*```$/gm, ''));
+        const list = parsed.items || [];
+        let doneCount = 0;
+
+        list.forEach(entry => {
+            const target = need[entry.id];
+            if (!target) return;
+            const key = target.url || target.title;
+            transCache[key] = {
+                title_zh: (entry.title_zh || '').trim(),
+                summary_zh: (entry.summary_zh || '').trim(),
+                tags: Array.isArray(entry.tags) ? entry.tags.slice(0, 3) : [],
+            };
+            if (target._live) {
+                target.title_zh = transCache[key].title_zh;
+                target.summary_zh = transCache[key].summary_zh;
+            }
+            doneCount++;
+        });
+
+        saveJsonStorage(TRANS_CACHE_KEY, transCache);
+        return doneCount;
+    }
+
+    async function translateVisibleItems() {
+        const dsKey = (localStorage.getItem(DEEPSEEK_KEY_STORAGE) || '').trim();
+        if (!dsKey) {
+            showToast('请先在「⚙️ 设置」中填入 DeepSeek API Key（若英语工作台已填过会自动读取）。', 'err');
+            openSettings();
+            return;
+        }
+
+        const btn = document.getElementById('btnTranslate');
+        btn.disabled = true;
+        btn.textContent = '⏳ 翻译中...';
+        showToast('正在调用 DeepSeek 将当前页英文资讯翻译为中文（最多每次 15 条）...');
+
+        try {
+            const visible = filteredItems.slice(0, displayLimit);
+            const count = await translateItemsBatch(visible, dsKey);
+            applyFilters();
+            if (count > 0) {
+                showToast(`✅ 已翻译 ${count} 条资讯为中文并保存在本机缓存！`, 'ok');
+            } else {
+                showToast('当前页资讯都已有中文标题，无需重复翻译。', 'ok');
+            }
+        } catch (e) {
+            console.error(e);
+            showToast('翻译失败：' + e.message, 'err');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = '🤖 一键中文翻译';
+        }
+    }
+
+    // --- Trigger GitHub Actions Workflow ---
+    async function triggerCloudWorkflow() {
+        const ghToken = (localStorage.getItem(GITHUB_TOKEN_STORAGE) || '').trim();
+        if (!ghToken) {
+            showToast('尚未配置 GitHub Token，请在「⚙️ 设置」中填入，或点击页面底部「GitHub Actions 运行记录」手动运行。', 'err');
+            openSettings();
+            return;
+        }
+
+        const btn = document.getElementById('btnCloudTrigger');
+        btn.disabled = true;
+        btn.textContent = '⏳ 触发中...';
+        showToast('正在向 GitHub Actions 发送抓取指令...');
+
+        try {
+            const url = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/actions/workflows/${WORKFLOW_FILE}/dispatches`;
+            const resp = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    Accept: 'application/vnd.github+json',
+                    Authorization: 'Bearer ' + ghToken,
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ ref: 'main' }),
+            });
+
+            if (resp.status === 204) {
+                showToast('✅ 已成功触发云端 GitHub Actions 抓取任务！预计 1~2 分钟后完成，届时刷新页面即可看到最新日报。', 'ok');
+            } else {
+                const body = await resp.text().catch(() => '');
+                throw new Error(`HTTP ${resp.status} ${body.slice(0, 120)}`);
+            }
+        } catch (e) {
+            console.error(e);
+            showToast('触发失败：' + e.message + '（请确认 Token 包含 workflow 权限）', 'err');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = '⚡ 触发云端更新';
+        }
+    }
+
+    // --- Settings Modal ---
+    function openSettings() {
+        document.getElementById('dsKeyInput').value = localStorage.getItem(DEEPSEEK_KEY_STORAGE) || '';
+        document.getElementById('ghTokenInput').value = localStorage.getItem(GITHUB_TOKEN_STORAGE) || '';
+        document.getElementById('settingsModal').classList.remove('hidden');
+    }
+
+    function closeSettings() {
+        document.getElementById('settingsModal').classList.add('hidden');
+    }
+
+    function saveSettings() {
+        const ds = document.getElementById('dsKeyInput').value.trim();
+        const gh = document.getElementById('ghTokenInput').value.trim();
+        if (ds) localStorage.setItem(DEEPSEEK_KEY_STORAGE, ds);
+        else localStorage.removeItem(DEEPSEEK_KEY_STORAGE);
+
+        if (gh) localStorage.setItem(GITHUB_TOKEN_STORAGE, gh);
+        else localStorage.removeItem(GITHUB_TOKEN_STORAGE);
+
+        closeSettings();
+        showToast('✅ 设置已保存（与英语学习工作台共用本机密钥）。', 'ok');
+    }
+
     function escHtml(s) {
         if (!s) return '';
         const d = document.createElement('div');
         d.textContent = s;
         return d.innerHTML;
+    }
+
+    function escAttr(s) {
+        return escHtml(s).replace(/"/g, '&quot;');
     }
 
     document.addEventListener('DOMContentLoaded', loadNews);

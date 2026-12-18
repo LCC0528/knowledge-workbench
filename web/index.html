@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>自生长知识库 · 工作台</title>
+    <title>个人工作台</title>
     <style>
         :root {
             --green-50: #e8f5e9;
@@ -13,12 +13,11 @@
             --green-500: #4caf50;
             --green-700: #388e3c;
             --green-800: #2e7d32;
-            --green-900: #1b5e20;
             --bg: #f0f7f0;
             --card-bg: #ffffff;
             --text: #2d3436;
             --text-light: #636e72;
-            --shadow: 0 4px 24px rgba(0,0,0,0.06);
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
             --radius: 20px;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -29,7 +28,7 @@
             padding: 24px;
             color: var(--text);
         }
-        .container { max-width: 960px; margin: 0 auto; }
+        .container { max-width: 880px; margin: 0 auto; }
 
         header {
             text-align: center;
@@ -51,85 +50,6 @@
             margin-top: 12px;
         }
 
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 14px;
-            margin-bottom: 24px;
-        }
-        .stat-card {
-            background: var(--card-bg);
-            border-radius: 16px;
-            padding: 20px 12px;
-            text-align: center;
-            box-shadow: var(--shadow);
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            text-decoration: none;
-            display: block;
-        }
-        .stat-card:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(0,0,0,0.1); }
-        .stat-card .icon { font-size: 28px; margin-bottom: 8px; }
-        .stat-card .num { font-size: 24px; font-weight: 700; color: var(--green-800); }
-        .stat-card .label { font-size: 13px; color: var(--text-light); margin-top: 4px; }
-        .stat-card .status {
-            font-size: 11px;
-            padding: 2px 10px;
-            border-radius: 10px;
-            display: inline-block;
-            margin-top: 8px;
-        }
-        .status.ready { background: #fff3e0; color: #e65100; }
-        .status.done { background: var(--green-50); color: var(--green-700); }
-        .status.empty { background: #f5f5f5; color: #9e9e9e; }
-
-        .tools-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-            margin-bottom: 24px;
-        }
-        .tool-card {
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            padding: 28px 24px;
-            box-shadow: var(--shadow);
-            transition: transform 0.2s;
-            text-decoration: none;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-        .tool-card:hover { transform: translateY(-2px); }
-        .tool-card .icon { font-size: 40px; margin-bottom: 12px; }
-        .tool-card h3 { color: var(--green-800); font-size: 18px; margin-bottom: 6px; }
-        .tool-card p { color: var(--text-light); font-size: 13px; line-height: 1.6; }
-        .tool-card .tag {
-            display: inline-block;
-            background: var(--green-50);
-            color: var(--green-700);
-            padding: 3px 10px;
-            border-radius: 10px;
-            font-size: 11px;
-            margin-top: 10px;
-        }
-        .tool-card.featured {
-            border: 2px solid var(--green-400);
-            position: relative;
-        }
-        .tool-card.featured::after {
-            content: '推荐';
-            position: absolute;
-            top: -8px;
-            right: 16px;
-            background: var(--green-500);
-            color: white;
-            padding: 2px 12px;
-            border-radius: 10px;
-            font-size: 11px;
-        }
-
         .section-title {
             font-size: 18px;
             color: var(--green-800);
@@ -144,6 +64,57 @@
             font-weight: 400;
         }
 
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .tool-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 30px 22px;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            color: inherit;
+        }
+        .tool-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(46, 125, 50, 0.12);
+        }
+        .tool-card .icon { font-size: 42px; margin-bottom: 14px; }
+        .tool-card h3 { color: var(--green-800); font-size: 18px; margin-bottom: 8px; }
+        .tool-card p { color: var(--text-light); font-size: 13px; line-height: 1.6; flex: 1; }
+        .tool-card .tag {
+            display: inline-block;
+            background: var(--green-50);
+            color: var(--green-700);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            margin-top: 14px;
+        }
+        .tool-card.featured {
+            border: 2px solid var(--green-400);
+            position: relative;
+        }
+        .tool-card.featured::after {
+            content: '每日更新';
+            position: absolute;
+            top: -10px;
+            right: 16px;
+            background: var(--green-500);
+            color: #fff;
+            padding: 2px 12px;
+            border-radius: 10px;
+            font-size: 11px;
+        }
+
         .card {
             background: var(--card-bg);
             border-radius: var(--radius);
@@ -151,46 +122,53 @@
             margin-bottom: 24px;
             box-shadow: var(--shadow);
         }
-        .card h2 { color: var(--green-800); font-size: 20px; margin-bottom: 4px; }
-        .card .meta { color: var(--green-400); font-size: 13px; margin-bottom: 12px; }
 
-        .recent-list { list-style: none; }
-        .recent-list li {
-            padding: 12px 16px;
-            border-radius: 12px;
-            background: #fafffa;
-            margin-bottom: 8px;
+        .checkin-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            margin-bottom: 16px;
         }
-        .recent-list li .name { font-weight: 500; color: var(--green-800); }
-        .recent-list li .info { color: var(--text-light); font-size: 12px; }
-        .recent-list li .tag {
-            background: var(--green-50);
-            padding: 2px 10px;
+        .btn-checkin {
+            background: var(--green-500);
+            color: #fff;
+            border: none;
+            padding: 8px 20px;
             border-radius: 10px;
-            font-size: 11px;
-            color: var(--green-700);
+            font-size: 14px;
+            cursor: pointer;
+            transition: opacity 0.2s;
         }
+        .btn-checkin:hover { opacity: 0.9; }
 
-        .empty-state {
-            text-align: center;
-            padding: 40px 20px;
+        .streak { display: flex; gap: 8px; justify-content: center; }
+        .streak .day {
+            width: 40px;
+            height: 46px;
+            border-radius: 10px;
+            background: var(--green-50);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
             color: var(--text-light);
+            font-weight: 600;
+            border: 2px solid transparent;
         }
-        .empty-state .icon { font-size: 48px; margin-bottom: 12px; opacity: 0.5; }
+        .streak .day.done { background: var(--green-500); color: #fff; }
+        .streak .day.today { border-color: var(--green-700); }
+        .streak .day .dow { font-size: 9px; font-weight: 400; opacity: 0.75; }
 
         footer {
             text-align: center;
-            padding: 20px;
+            padding: 16px;
             color: var(--green-200);
             font-size: 12px;
         }
 
         @media (max-width: 768px) {
-            body { padding: 12px; }
-            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            body { padding: 14px; }
             .tools-grid { grid-template-columns: 1fr; }
         }
     </style>
@@ -198,259 +176,82 @@
 <body>
 <div class="container">
     <header>
-        <h1>🌱 自生长知识库</h1>
-        <div class="sub">基于 Karpathy 理论 · Obsidian + AI 驱动</div>
-        <div class="badge">2026-07-29 · 4 个领域 · 4 个工具</div>
+        <h1>🌱 个人工作台</h1>
+        <div class="sub">记账管理 · 英语学习 · AI 最新资讯</div>
+        <div class="badge" id="dateBadge">3 个常用工具</div>
     </header>
 
-    <div class="stats-grid">
-        <a class="stat-card" href="https://github.com/LCC0528/knowledge-workbench/blob/main/01-AI%E9%AB%98%E6%95%88%E4%BD%BF%E7%94%A8/AI%E9%AB%98%E6%95%88%E4%BD%BF%E7%94%A8-MOC.md" target="_blank">
-            <div class="icon">🤖</div>
-            <div class="num">4</div>
-            <div class="label">AI 高效使用</div>
-            <div class="status done">raw 有资料</div>
-        </a>
-        <a class="stat-card" href="https://github.com/LCC0528/knowledge-workbench/blob/main/02-Unity%E5%AD%A6%E4%B9%A0/Unity%E5%AD%A6%E4%B9%A0-MOC.md" target="_blank">
-            <div class="icon">🎮</div>
-            <div class="num">6</div>
-            <div class="label">Unity 学习</div>
-            <div class="status done">已更新</div>
-        </a>
-        <a class="stat-card" href="https://github.com/LCC0528/knowledge-workbench/blob/main/03-%E8%8B%B1%E8%AF%AD%E5%AD%A6%E4%B9%A0/%E8%8B%B1%E8%AF%AD%E5%AD%A6%E4%B9%A0-MOC.md" target="_blank">
-            <div class="icon">📖</div>
-            <div class="num">0</div>
-            <div class="label">英语学习</div>
-            <div class="status empty">待填充</div>
-        </a>
-        <a class="stat-card" href="https://github.com/LCC0528/knowledge-workbench/blob/main/04-%E5%85%B1%E4%BA%AB%E6%96%B9%E6%B3%95%E5%BA%93/%E5%85%B1%E4%BA%AB%E6%96%B9%E6%B3%95%E5%BA%93-MOC.md" target="_blank">
-            <div class="icon">🧰</div>
-            <div class="num">0</div>
-            <div class="label">共享方法库</div>
-            <div class="status empty">待填充</div>
-        </a>
-    </div>
-
-    <div class="section-title">🧰 工作台工具 <span class="count">4 个可直接使用的工具</span></div>
+    <div class="section-title">🧰 核心工作台 <span class="count">点击进入</span></div>
 
     <div class="tools-grid">
-        <a class="tool-card featured" href="../ai-news/index.html">
-            <div class="icon">📡</div>
-            <h3>AI 大事件</h3>
-            <p>每日 AI 热点资讯 · 全部中文 · Horizon 雷达抓取</p>
-            <span class="tag">新增 · 已上线</span>
-        </a>
-        <a class="tool-card" href="../notes/index.html">
-            <div class="icon">📓</div>
-            <h3>学习笔记本</h3>
-            <p>随手记 · 支持图文 · 按领域分类</p>
-            <span class="tag">新增</span>
-        </a>
-        <a class="tool-card" href="../english-workbench/index.html">
-            <div class="icon">📝</div>
-            <h3>英语学习工作台</h3>
-            <p>艾宾浩斯遗忘曲线背单词 · 每日复习池 · 发音 · 打卡</p>
-            <span class="tag">已上线</span>
-        </a>
-        <a class="tool-card" href="../unity-wiki/index.html">
-            <div class="icon">🎮</div>
-            <h3>Unity 知识库</h3>
-            <p>动画系统 · 寻路系统 · UI 系统 · 性能优化 · 底层架构</p>
-            <span class="tag">新增</span>
-        </a>
-        <a class="tool-card" href="../cloud-workbench/index.html">
-            <div class="icon">☁️</div>
-            <h3>云端资讯工作台</h3>
-            <p>AI 日报 / Unity 周报 · 自动抓取 · 微信推送</p>
-            <span class="tag">已上线</span>
-        </a>
         <a class="tool-card" href="../accounting-workbench/index.html">
             <div class="icon">💰</div>
             <h3>记账工作台</h3>
-            <p>简易记账 · 收支管理 · 数据统计 · 云同步</p>
-            <span class="tag">新增</span>
+            <p>简易记账 · 收支分类管理 · 图表统计 · 云端同步</p>
+            <span class="tag">日常财务</span>
+        </a>
+
+        <a class="tool-card" href="../english-workbench/index.html">
+            <div class="icon">📝</div>
+            <h3>英语学习工作台</h3>
+            <p>艾宾浩斯遗忘曲线背单词 · 每日复习池 · DeepSeek 自动补全</p>
+            <span class="tag">每日学习</span>
+        </a>
+
+        <a class="tool-card featured" href="../ai-news/index.html">
+            <div class="icon">📡</div>
+            <h3>AI 最新资讯</h3>
+            <p>每日自动抓取 AI 热点 · 中文标题与摘要 · 支持一键实时刷新</p>
+            <span class="tag" id="newsTag">加载状态中...</span>
         </a>
     </div>
 
-    <div class="card">
-        <h2>📥 最近原始资料</h2>
-        <div class="meta">待 AI 整理为知识页</div>
-        <ul class="recent-list">
-            <li>
-                <div>
-                    <div class="name">麦扣Unity动画系统课程</div>
-                    <div class="info">30 集 · B 站 · 动画系统 · 寻路系统</div>
-                </div>
-            </li>
-            <li>
-                <div>
-                    <div class="name">Horizon AI 日报 2026-07-27</div>
-                    <div class="info">Claude Opus 5 · 形式化验证 · AI Token 欺诈</div>
-                </div>
-                <span class="tag">AI</span>
-            </li>
-            <li>
-                <div>
-                    <div class="name">Horizon AI 日报 2026-07-25</div>
-                    <div class="info">GrapheneOS 边境案 · 数据导向设计 · 火积雨云</div>
-                </div>
-                <span class="tag">AI</span>
-            </li>
-        </ul>
-    </div>
-
-    <div class="section-title">📚 知识库 <span class="count">从 raw 提炼的结构化知识</span></div>
+    <div class="section-title">📅 每日打卡 <span class="count">记录坚持天数</span></div>
 
     <div class="card">
-        <ul class="recent-list">
-            <li>
-                <div>
-                    <div class="name">Unity 动画系统</div>
-                    <div class="info">状态机 · 混合树 · IK · 代码控制 · 动画重定向</div>
-                </div>
-                <a class="tag" href="../unity-wiki/index.html#page-animation" style="text-decoration:none;">查看 →</a>
-            </li>
-            <li>
-                <div>
-                    <div class="name">Unity 寻路系统</div>
-                    <div class="info">NavMesh · NavMeshAgent · 动态障碍物</div>
-                </div>
-                <a class="tag" href="../unity-wiki/index.html#page-navigation" style="text-decoration:none;">查看 →</a>
-            </li>
-            <li>
-                <div>
-                    <div class="name">Unity UI 系统</div>
-                    <div class="info">Canvas · RectTransform · UGUI · 响应式布局</div>
-                </div>
-                <a class="tag" href="../unity-wiki/index.html#page-ui" style="text-decoration:none;">查看 →</a>
-            </li>
-            <li>
-                <div>
-                    <div class="name">LLM 驱动形式化验证</div>
-                    <div class="info">用 AI 自动生成 Lean 证明 · 成本降至 1/20</div>
-                </div>
-                <a class="tag" href="https://github.com/LCC0528/knowledge-workbench/blob/main/01-AI%E9%AB%98%E6%95%88%E4%BD%BF%E7%94%A8/wiki/LLM%E9%A9%B1%E5%8A%A8%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81.md" target="_blank" style="text-decoration:none;">查看 →</a>
-            </li>
-            <li>
-                <div>
-                    <div class="name">Lean 定理证明器</div>
-                    <div class="info">交互式定理证明工具 · 证明编译器</div>
-                </div>
-                <a class="tag" href="https://github.com/LCC0528/knowledge-workbench/blob/main/01-AI%E9%AB%98%E6%95%88%E4%BD%BF%E7%94%A8/wiki/Lean%E5%AE%9A%E7%90%86%E8%AF%81%E6%98%8E%E5%99%A8.md" target="_blank" style="text-decoration:none;">查看 →</a>
-            </li>
-        </ul>
-    </div>
-
-    <div class="card">
-        <h2>⚡ 快速操作</h2>
-        <div class="meta" style="margin-bottom: 16px;">告诉 AI 帮你做这些事</div>
-        <ul class="recent-list">
-            <li>
-                <div class="name">📂 整理 AI 领域的原始资料</div>
-                <span class="tag">知识蒸馏</span>
-            </li>
-            <li>
-                <div class="name">🔗 检查并补全知识页间的双向链接</div>
-                <span class="tag">链接补全</span>
-            </li>
-            <li>
-                <div class="name">🔍 检查 wiki 中重复内容并合并</div>
-                <span class="tag">去重合并</span>
-            </li>
-        </ul>
-    </div>
-
-    <div class="section-title">📊 学习统计 <span class="count">Unity 知识库进度</span></div>
-
-    <div class="card">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
-            <div style="text-align:center;padding:16px;background:var(--bg);border-radius:16px">
-                <div style="font-size:28px;font-weight:700;color:var(--green-700)">6</div>
-                <div style="font-size:12px;color:var(--text-light);margin-top:4px">知识页</div>
-            </div>
-            <div style="text-align:center;padding:16px;background:var(--bg);border-radius:16px">
-                <div style="font-size:28px;font-weight:700;color:var(--green-700)">22</div>
-                <div style="font-size:12px;color:var(--text-light);margin-top:4px">代码文件</div>
-            </div>
-            <div style="text-align:center;padding:16px;background:var(--bg);border-radius:16px">
-                <div style="font-size:28px;font-weight:700;color:var(--green-700)">2</div>
-                <div style="font-size:12px;color:var(--text-light);margin-top:4px">原始资料</div>
-            </div>
-            <div style="text-align:center;padding:16px;background:var(--bg);border-radius:16px">
-                <div style="font-size:28px;font-weight:700;color:var(--green-700)">4</div>
-                <div style="font-size:12px;color:var(--text-light);margin-top:4px">主题领域</div>
-            </div>
-        </div>
-
-        <div style="font-size:14px;font-weight:600;margin-bottom:12px;color:var(--green-800)">各主题代码量</div>
-
-        <div class="bar-chart" id="topicChart">
-            <div class="bar-row"><span class="bar-label">动画系统</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-count">6</span></div>
-            <div class="bar-row"><span class="bar-label">寻路系统</span><div class="bar-track"><div class="bar-fill" style="width:auto" data-pct="67"></div></div><span class="bar-count">4</span></div>
-            <div class="bar-row"><span class="bar-label">UI 系统</span><div class="bar-track"><div class="bar-fill" style="width:auto" data-pct="67"></div></div><span class="bar-count">4</span></div>
-            <div class="bar-row"><span class="bar-label">性能优化</span><div class="bar-track"><div class="bar-fill" style="width:auto" data-pct="50"></div></div><span class="bar-count">3</span></div>
-            <div class="bar-row"><span class="bar-label">底层架构</span><div class="bar-track"><div class="bar-fill" style="width:auto" data-pct="67"></div></div><span class="bar-count">4</span></div>
-            <div class="bar-row"><span class="bar-label">Shader</span><div class="bar-track"><div class="bar-fill" style="width:auto" data-pct="67"></div></div><span class="bar-count">4</span></div>
-        </div>
-    </div>
-
-    <div class="section-title">📅 每日学习进度 <span class="count">打卡记录</span></div>
-
-    <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-            <div id="todayStatus" style="font-size:14px;color:var(--text-light)">今天还没学习</div>
-            <button id="btnCheckin" onclick="checkin()" style="background:var(--green-500);color:#fff;border:none;padding:8px 20px;border-radius:10px;font-size:14px;cursor:pointer">✅ 打卡</button>
+        <div class="checkin-row">
+            <div id="todayStatus" style="font-size:14px;color:var(--text-light)">⏳ 今天还没打卡</div>
+            <button id="btnCheckin" class="btn-checkin" onclick="checkin()">✅ 打卡</button>
         </div>
 
         <div class="streak" id="streakBar"></div>
 
         <div style="margin-top:14px;font-size:13px;color:var(--text-light);text-align:center">
-            连续学习 <strong id="streakCount" style="color:var(--green-700)">0</strong> 天
+            连续打卡 <strong id="streakCount" style="color:var(--green-700)">0</strong> 天
         </div>
     </div>
 
     <footer>
-        用 <a href="https://obsidian.md" style="color: var(--green-400);">Obsidian</a> 打开效果更佳 · 由 AI 持续维护
+        个人工作台 · 简洁高效
     </footer>
 </div>
 
-<style>
-    .bar-chart { display:flex; flex-direction:column; gap:8px; }
-    .bar-row { display:grid; grid-template-columns:80px 1fr 36px; align-items:center; gap:10px; }
-    .bar-label { font-size:12px; color:var(--text-light); text-align:right; white-space:nowrap; }
-    .bar-track { height:18px; background:var(--green-50); border-radius:9px; overflow:hidden; }
-    .bar-fill { height:100%; background:linear-gradient(90deg,var(--green-400),var(--green-500)); border-radius:9px; transition:width 0.6s ease; }
-    .bar-count { font-size:12px; color:var(--green-700); font-weight:600; }
-
-    .streak { display:flex; gap:6px; justify-content:center; }
-    .streak .day { width:38px; height:44px; border-radius:10px; background:var(--green-50); display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:12px; color:var(--text-light); font-weight:600; border:2px solid transparent; }
-    .streak .day.done { background:var(--green-500); color:#fff; }
-    .streak .day.today { border-color:var(--green-700); }
-    .streak .day .dow { font-size:9px; font-weight:400; opacity:0.7; }
-</style>
-
+<script src="../data/ai-news.js" onerror="void(0)"></script>
 <script>
-(function(){
+(function () {
     const KEY = 'kb_checkin_dates';
+
     function getDates() {
         try { return JSON.parse(localStorage.getItem(KEY) || '[]'); }
         catch { return []; }
     }
+
     function saveDates(dates) {
         localStorage.setItem(KEY, JSON.stringify(dates));
     }
 
     function todayStr() {
-        var d = new Date();
-        return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     }
 
     function calcStreak(dates) {
         if (dates.length === 0) return 0;
-        var sorted = dates.sort().reverse();
-        var streak = 0;
-        var d = new Date();
-        for (var i = 0; i < sorted.length; i++) {
-            var expected = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+        const sorted = [...new Set(dates)].sort().reverse();
+        let streak = 0;
+        const d = new Date();
+        for (let i = 0; i < sorted.length; i++) {
+            const expected = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
             if (sorted[i] === expected) {
                 streak++;
                 d.setDate(d.getDate() - 1);
@@ -462,17 +263,17 @@
     }
 
     function renderStreak() {
-        var bar = document.getElementById('streakBar');
+        const bar = document.getElementById('streakBar');
         bar.innerHTML = '';
-        var dates = getDates();
-        var today = todayStr();
-        var days = ['日','一','二','三','四','五','六'];
+        const dates = getDates();
+        const today = todayStr();
+        const days = ['日', '一', '二', '三', '四', '五', '六'];
 
-        for (var i = 6; i >= 0; i--) {
-            var d = new Date();
+        for (let i = 6; i >= 0; i--) {
+            const d = new Date();
             d.setDate(d.getDate() - i);
-            var dateStr = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-            var day = document.createElement('div');
+            const dateStr = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+            const day = document.createElement('div');
             day.className = 'day';
             if (dates.includes(dateStr)) day.classList.add('done');
             if (dateStr === today) day.classList.add('today');
@@ -482,13 +283,13 @@
         }
 
         document.getElementById('streakCount').textContent = calcStreak(dates);
-        document.getElementById('todayStatus').textContent = dates.includes(today) ? '✅ 今日已打卡' : '⏳ 今天还没学习';
+        document.getElementById('todayStatus').textContent = dates.includes(today) ? '✅ 今日已打卡' : '⏳ 今天还没打卡';
         document.getElementById('btnCheckin').textContent = dates.includes(today) ? '✅ 已打卡' : '✅ 打卡';
     }
 
-    window.checkin = function() {
-        var dates = getDates();
-        var today = todayStr();
+    window.checkin = function () {
+        const dates = getDates();
+        const today = todayStr();
         if (!dates.includes(today)) {
             dates.push(today);
             saveDates(dates);
@@ -496,14 +297,28 @@
         renderStreak();
     };
 
+    document.getElementById('dateBadge').textContent = todayStr() + ' · 3 个核心工具';
     renderStreak();
 
-    // animate bar widths on load
-    setTimeout(function(){
-        document.querySelectorAll('.bar-fill[data-pct]').forEach(function(el){
-            el.style.width = el.getAttribute('data-pct') + '%';
-        });
-    }, 100);
+    // Display latest AI news date badge if available
+    async function loadNewsStatus() {
+        const tag = document.getElementById('newsTag');
+        try {
+            let feed = window.__AI_NEWS_FEED__;
+            if (!feed) {
+                const resp = await fetch('../data/ai-news.json?t=' + Date.now());
+                if (resp.ok) feed = await resp.json();
+            }
+            if (feed && feed.updated) {
+                tag.textContent = '更新于 ' + feed.updated + ' · 共 ' + (feed.count || (feed.items ? feed.items.length : 0)) + ' 条';
+            } else {
+                tag.textContent = '点击查看最新资讯';
+            }
+        } catch {
+            tag.textContent = '点击查看最新资讯';
+        }
+    }
+    loadNewsStatus();
 })();
 </script>
 </body>
