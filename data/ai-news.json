@@ -1,8 +1,78 @@
 {
-    "updated":  "2026-12-16",
-    "generated_at":  "2026-12-18 11:26",
-    "count":  595,
+    "updated":  "2026-12-18",
+    "generated_at":  "2026-12-18 11:43",
+    "count":  602,
     "items":  [
+                  {
+                      "title":  "Ask HN: Google disabled my company\u0027s billing mail out of the blue",
+                      "url":  "https://news.ycombinator.com/item?id=50936177",
+                      "source":  "Hacker News",
+                      "score":  643,
+                      "text":  "Hey,\u003cp\u003eLong time lurker here.\u003cp\u003eI simply don\u0026#x27;t know where to ask for advice.\nMy company\u0026#x27;s billing email, where ALL subscriptions and bills land, got disabled out of the blue by google. I can\u0026#x27;t login because of the broken SMS loop so I can\u0026#x27;t appeal. Called google one from my recovery email and it didn\u0026#x27;t work. Already filed a BBB complaint but they give me copy paste answers to use the recovery tool.\u003cp\u003eI cannot access multiple accounts that I accessed through oauth (foolish, I know, but I never expected a ban), can\u0026#x27;t cancel some very expensive subscription and can\u0026#x27;t receive any bills per mail.\u003cp\u003eThis account was subscribed to Gemini (google one or whatever they call it).\u003cp\u003eWords can\u0026#x27;t describe in how difficult of a spot I\u0026#x27;m now in. There are multiple accounts I can\u0026#x27;t reach, with subscriptions that keep charging me, etc.\u003cp\u003eDoes anyone have any advice? I\u0026#x27;m honestly baffled that this is even possible and that this is still happening even after the recent high profile case on X\u003cp\u003eIs google taking any measures to prevent this from happening to people? Why is it linked to Gemini accounts?\u003cp\u003eEdit: before you ask me why I used a standart account for business; I was broke when I started this. I have workspace accounts for everything else now, but kept this out of handyness",
+                      "ai_score":  7.0,
+                      "date":  "2026-12-18",
+                      "topic":  "ai"
+                  },
+                  {
+                      "title":  "1Password autofill leaked name, email and partial card numbers",
+                      "url":  "https://www.terra.security/blog/1leak-1password-autofill-leak",
+                      "source":  "Hacker News",
+                      "score":  351,
+                      "text":  "",
+                      "ai_score":  6.0,
+                      "date":  "2026-12-18",
+                      "topic":  "ai"
+                  },
+                  {
+                      "title":  "Allstate has been attacked almost continuously by AI tools",
+                      "url":  "https://www.allstate.com/serviceupdate",
+                      "source":  "Hacker News",
+                      "score":  442,
+                      "text":  "",
+                      "ai_score":  6.0,
+                      "date":  "2026-12-17",
+                      "topic":  "ai"
+                  },
+                  {
+                      "title":  "Neither snow nor rain nor heat nor gloom of night: becoming a mail carrier",
+                      "url":  "https://a.wholelottanothing.org/neither-snow-nor-rain-nor-heat-nor-gloom-of-night-becoming-a-mail-carrier/",
+                      "source":  "Hacker News",
+                      "score":  147,
+                      "text":  "",
+                      "ai_score":  6.0,
+                      "date":  "2026-12-17",
+                      "topic":  "ai"
+                  },
+                  {
+                      "title":  "Opensky – Open-source alternative to OpenAI Skydive",
+                      "url":  "https://github.com/saadkamal/opensky",
+                      "source":  "Hacker News",
+                      "score":  454,
+                      "text":  "",
+                      "ai_score":  6.0,
+                      "date":  "2026-12-17",
+                      "topic":  "ai"
+                  },
+                  {
+                      "title":  "Show HN: I\u0027m 80 and built a wisdom playground with AI",
+                      "url":  "https://wisdomtable.ai/",
+                      "source":  "Hacker News",
+                      "score":  155,
+                      "text":  "Hi HN. I\u0026#x27;m 80. Over a long life I\u0026#x27;ve been a tailor, co-founded The Farm community in Tennessee and The Book Publishing Company, and spent six decades practicing Zen in Suzuki Roshi\u0026#x27;s lineage. I\u0026#x27;m not a programmer. I built this over a few months on my iPad, by talking it through with Claude.\u003cp\u003eThe idea is simple: bring a real question, choose up to ten voices from 79 (the Buddha, Jesus, Marcus Aurelius, Hannah Arendt, Freud, Mary Oliver, a hospice nurse, your grandmother…) or add your own favorite, and they answer together, nodding to or gently differing with each other. You can ask a follow-up, have one voice \u0026quot;tell me more,\u0026quot; or sum up the table: where the voices agree, where they differ, and one thing to carry with you.\u003cp\u003eThe replies are imagined by AI from each person\u0026#x27;s real teachings and way of speaking. They\u0026#x27;re not quotes, and the site says so. I think of it as an invitation to go and read the real words.\u003cp\u003eUnder the hood it\u0026#x27;s one HTML page on GitHub Pages, with a small Cloudflare Worker that calls Claude. There are no accounts, no ads and nothing stored. It\u0026#x27;s free; I cover the AI costs as a gift.\u003cp\u003eThe few people I\u0026#x27;ve shown it to have found it fun, and sometimes moving. I\u0026#x27;d love to hear what you\u0026#x27;d ask it, who\u0026#x27;s missing from the table, and where it falls short.",
+                      "ai_score":  6.0,
+                      "date":  "2026-12-17",
+                      "topic":  "ai"
+                  },
+                  {
+                      "title":  "AI undermines decades of research on effective problem solving",
+                      "url":  "https://www.fast.ai/posts/2026-12-09-problem-finding/",
+                      "source":  "Hacker News",
+                      "score":  399,
+                      "text":  "",
+                      "ai_score":  6.0,
+                      "date":  "2026-12-17",
+                      "topic":  "ai"
+                  },
                   {
                       "title":  "AI was cheap until we couldn\u0027t work without it",
                       "url":  "https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/",
