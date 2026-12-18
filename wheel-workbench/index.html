@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>决定大转盘 · 个人工作台</title>
+    <style>
+        :root {
+            --bg: #f4f7f4;
+            --card: #ffffff;
+            --primary: #3b7a57;
+            --primary-dark: #2c5e42;
+            --primary-light: #e8f3ec;
+            --accent: #e67e22;
+            --danger: #c95b5b;
+            --text: #2d3436;
+            --text-light: #636e72;
+            --border: #e5ebe5;
+            --shadow: 0 4px 24px rgba(45, 94, 66, 0.08);
+            --radius: 20px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            color: var(--text);
+            padding: 16px;
+        }
+        .container { max-width: 960px; margin: 0 auto; }
+        .hidden { display: none !important; }
+
+        header {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 20px 22px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+        .back-link:hover { color: var(--primary); }
+        header h1 { font-size: 22px; color: var(--primary-dark); }
+        header .sub { font-size: 13px; color: var(--text-light); margin-top: 3px; }
+        .header-actions { display: flex; gap: 8px; align-items: center; }
+
+        .preset-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .preset-pill {
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .preset-pill:hover { border-color: var(--primary); color: var(--primary); }
+        .preset-pill.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            font-weight: 500;
+        }
+        .preset-pill.add-pill {
+            border-style: dashed;
+            color: var(--primary);
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 16px;
+            align-items: start;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 22px;
+            box-shadow: var(--shadow);
+            margin-bottom: 16px;
+        }
+
+        .wheel-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .wheel-title-row {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .wheel-title-row h2 { font-size: 17px; color: var(--primary-dark); }
+        .wheel-stage {
+            position: relative;
+            width: 100%;
+            max-width: 390px;
+            aspect-ratio: 1 / 1;
+            margin: 6px auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .pointer {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            width: 0;
+            height: 0;
+            border-left: 14px solid transparent;
+            border-right: 14px solid transparent;
+            border-top: 28px solid var(--accent);
+            filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.2));
+        }
+        #wheelCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            border-radius: 50%;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+        .hub-btn {
+            position: absolute;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            transition: transform 0.15s, opacity 0.15s;
+            z-index: 8;
+        }
+        .hub-btn:hover:not(:disabled) { transform: scale(1.06); }
+        .hub-btn:active:not(:disabled) { transform: scale(0.96); }
+        .hub-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+        .result-banner {
+            width: 100%;
+            min-height: 60px;
+            background: var(--primary-light);
+            border-radius: 14px;
+            padding: 12px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+        .result-banner .label { font-size: 12px; color: var(--text-light); }
+        .result-banner .value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-top: 2px;
+            word-break: break-word;
+        }
+
+        .spin-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            font-weight: 500;
+        }
+        .btn-primary:hover:not(:disabled) { background: var(--primary-dark); color: #fff; }
+        .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+        .btn-danger { color: var(--danger); }
+        .btn-danger:hover:not(:disabled) { border-color: var(--danger); color: var(--danger); }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 8px;
+        }
+        .panel-header h3 { font-size: 16px; color: var(--primary-dark); }
+
+        .add-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .add-row input {
+            flex: 1;
+            padding: 9px 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 13px;
+            outline: none;
+        }
+        .add-row input:focus { border-color: var(--primary); }
+
+        .option-list {
+            list-style: none;
+            max-height: 320px;
+            overflow-y: auto;
+            margin-bottom: 12px;
+        }
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: #f9fbf9;
+            margin-bottom: 6px;
+        }
+        .color-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .option-name {
+            flex: 1;
+            font-size: 13.5px;
+            word-break: break-word;
+        }
+        .weight-ctrl {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        .weight-ctrl button {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: #fff;
+            cursor: pointer;
+            font-size: 13px;
+            line-height: 1;
+        }
+        .weight-ctrl button:hover { border-color: var(--primary); color: var(--primary); }
+        .del-btn {
+            border: none;
+            background: transparent;
+            color: #b2bec3;
+            cursor: pointer;
+            font-size: 15px;
+            padding: 2px 5px;
+        }
+        .del-btn:hover { color: var(--danger); }
+
+        .bulk-area {
+            width: 100%;
+            min-height: 180px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 13.5px;
+            line-height: 1.6;
+            outline: none;
+            resize: vertical;
+            margin-bottom: 10px;
+        }
+        .bulk-area:focus { border-color: var(--primary); }
+
+        .panel-footer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: space-between;
+            padding-top: 8px;
+            border-top: 1px solid var(--border);
+        }
+
+        .history-list { list-style: none; max-height: 210px; overflow-y: auto; }
+        .history-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: #f9fbf9;
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+        .history-list .h-val { font-weight: 600; color: var(--primary-dark); }
+        .history-list .h-meta { font-size: 11.5px; color: var(--text-light); white-space: nowrap; }
+
+        /* Result & New Preset Modal */
+        .modal-mask {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1000;
+        }
+        .modal {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 26px 22px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22);
+            animation: popIn 0.22s ease;
+        }
+        @keyframes popIn {
+            from { transform: scale(0.92); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .modal .big-icon { font-size: 44px; margin-bottom: 8px; }
+        .modal h3 { font-size: 15px; color: var(--text-light); font-weight: 500; }
+        .modal .winner-text {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin: 12px 0 20px;
+            word-break: break-word;
+        }
+        .modal-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+        .modal.left-align { text-align: left; }
+        .modal input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+            margin: 10px 0 16px;
+            outline: none;
+        }
+        .modal input[type="text"]:focus { border-color: var(--primary); }
+
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @media (max-width: 780px) {
+            body { padding: 12px; }
+            .main-grid { grid-template-columns: 1fr; }
+            .wheel-stage { max-width: 330px; }
+            .hub-btn { width: 64px; height: 64px; font-size: 15px; }
+        }
+    </style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="container">
+    <header>
+        <div>
+            <a class="back-link" href="../web/index.html">← 返回工作台主页</a>
+            <h1>🎡 决定大转盘</h1>
+            <div class="sub">选择困难症救星 · 支持自定义场景、权重与本轮排除</div>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-sm" id="btnSound" onclick="toggleSound()">🔊 音效：开</button>
+        </div>
+    </header>
+
+    <div class="preset-bar" id="presetBar"></div>
+
+    <div class="main-grid">
+        <!-- Left: Wheel -->
+        <div class="card wheel-card">
+            <div class="wheel-title-row">
+                <h2 id="currentPresetTitle">今天吃什么</h2>
+                <span style="font-size:12px;color:var(--text-light);" id="optionCountBadge">0 个选项</span>
+            </div>
+
+            <div class="wheel-stage">
+                <div class="pointer"></div>
+                <canvas id="wheelCanvas"></canvas>
+                <button class="hub-btn" id="hubBtn" onclick="spinWheel()">开始</button>
+            </div>
+
+            <div class="result-banner">
+                <div class="label" id="resultLabel">点击转盘中心或下方按钮开始抽取</div>
+                <div class="value" id="resultValue">准备就绪</div>
+            </div>
+
+            <div class="spin-controls">
+                <button class="btn btn-primary" id="btnSpin" onclick="spinWheel()">🎯 开始转动</button>
+                <button class="btn" id="btnRemoveWinner" onclick="excludeLastWinner()" disabled>🚫 排除上次结果</button>
+                <button class="btn" onclick="shuffleOptions()">🔀 打乱顺序</button>
+            </div>
+        </div>
+
+        <!-- Right: Options + History -->
+        <div>
+            <div class="card">
+                <div class="panel-header">
+                    <h3>📝 选项列表</h3>
+                    <button class="btn btn-sm" id="btnBulkToggle" onclick="toggleBulkMode()">批量编辑</button>
+                </div>
+
+                <div id="listMode">
+                    <div class="add-row">
+                        <input id="newOptionInput" type="text" placeholder="输入新选项，回车添加..." onkeydown="if(event.key==='Enter')addOption()">
+                        <button class="btn btn-primary btn-sm" onclick="addOption()">添加</button>
+                    </div>
+                    <ul class="option-list" id="optionList"></ul>
+                </div>
+
+                <div id="bulkMode" class="hidden">
+                    <textarea id="bulkTextarea" class="bulk-area" placeholder="每行输入一个选项..."></textarea>
+                    <div style="display:flex;gap:8px;margin-bottom:10px;">
+                        <button class="btn btn-primary btn-sm" style="flex:1" onclick="applyBulkEdit()">保存批量修改</button>
+                        <button class="btn btn-sm" onclick="toggleBulkMode()">取消</button>
+                    </div>
+                </div>
+
+                <div class="panel-footer">
+                    <button class="btn btn-sm" onclick="resetCurrentPreset()">↺ 恢复默认</button>
+                    <button class="btn btn-sm btn-danger hidden" id="btnDeletePreset" onclick="deleteCurrentPreset()">🗑 删除此转盘</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="panel-header">
+                    <h3>🕒 最近决定记录</h3>
+                    <button class="btn btn-sm" onclick="clearHistory()">清空</button>
+                </div>
+                <ul class="history-list" id="historyList"></ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Winner Modal -->
+<div id="winnerModal" class="modal-mask hidden" onclick="if(event.target===this)closeWinnerModal()">
+    <div class="modal">
+        <div class="big-icon">🎉</div>
+        <h3>命运替你决定了</h3>
+        <div class="winner-text" id="modalWinnerText"></div>
+        <div class="modal-actions">
+            <button class="btn btn-primary" onclick="closeWinnerModal();spinWheel();">再转一次</button>
+            <button class="btn" id="btnModalExclude" onclick="excludeLastWinner();closeWinnerModal();">排除此项</button>
+            <button class="btn" onclick="closeWinnerModal()">就选它了</button>
+        </div>
+    </div>
+</div>
+
+<!-- New Preset Modal -->
+<div id="newPresetModal" class="modal-mask hidden" onclick="if(event.target===this)closeNewPresetModal()">
+    <div class="modal left-align">
+        <h3 style="font-size:17px;color:var(--primary-dark);font-weight:600;">➕ 新建自定义转盘</h3>
+        <input type="text" id="newPresetNameInput" placeholder="例如：今晚看什么电影、买哪款耳机..." onkeydown="if(event.key==='Enter')confirmNewPreset()">
+        <div class="modal-actions" style="justify-content:flex-end;">
+            <button class="btn" onclick="closeNewPresetModal()">取消</button>
+            <button class="btn btn-primary" onclick="confirmNewPreset()">创建</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'decision_wheel_state_v1';
+const SOUND_KEY = 'decision_wheel_sound_v1';
+
+const PALETTE = [
+    '#5c9ead', '#e8a87c', '#7a9e7e', '#d97b7b', '#8e7cc3',
+    '#e3b559', '#5b8a72', '#c88ea7', '#6c8ebf', '#d48c70',
+    '#7fb685', '#b5838d'
+];
+
+const DEFAULT_PRESETS = [
+    {
+        id: 'eat',
+        icon: '🍜',
+        name: '今天吃什么',
+        builtin: true,
+        options: [
+            { label: '麻辣烫', weight: 1 },
+            { label: '黄焖鸡米饭', weight: 1 },
+            { label: '拉面/米线', weight: 1 },
+            { label: '盖浇饭/炒饭', weight: 1 },
+            { label: '轻食沙拉', weight: 1 },
+            { label: '火锅/冒菜', weight: 1 },
+            { label: '饺子/馄饨', weight: 1 },
+            { label: '汉堡炸鸡', weight: 1 },
+            { label: '烧烤', weight: 1 },
+            { label: '自己做饭', weight: 1 }
+        ]
+    },
+    {
+        id: 'drink',
+        icon: '🧋',
+        name: '喝点什么',
+        builtin: true,
+        options: [
+            { label: '生椰拿铁', weight: 1 },
+            { label: '冰美式', weight: 1 },
+            { label: '珍珠奶茶', weight: 1 },
+            { label: '果茶/柠檬茶', weight: 1 },
+            { label: '乌龙茶', weight: 1 },
+            { label: '多喝白开水', weight: 1 }
+        ]
+    },
+    {
+        id: 'weekend',
+        icon: '🎯',
+        name: '周末干嘛',
+        builtin: true,
+        options: [
+            { label: '看部电影', weight: 1 },
+            { label: '出门散步运动', weight: 1 },
+            { label: '在家躺平补觉', weight: 1 },
+            { label: '约朋友吃饭', weight: 1 },
+            { label: '学点新东西', weight: 1 },
+            { label: '打游戏放松', weight: 1 },
+            { label: '整理房间', weight: 1 }
+        ]
+    },
+    {
+        id: 'yesno',
+        icon: '🤔',
+        name: '做不做决定',
+        builtin: true,
+        options: [
+            { label: '立刻去做！', weight: 1 },
+            { label: '先缓一缓', weight: 1 },
+            { label: '干就完了！', weight: 1 },
+            { label: '算了吧', weight: 1 },
+            { label: '换个方案', weight: 1 },
+            { label: '相信第一直觉', weight: 1 }
+        ]
+    }
+];
+
+function cloneDefaults() {
+    return JSON.parse(JSON.stringify(DEFAULT_PRESETS));
+}
+
+function loadState() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.presets) && parsed.presets.length > 0) {
+                return parsed;
+            }
+        }
+    } catch {}
+    return {
+        presets: cloneDefaults(),
+        activeId: 'eat',
+        history: []
+    };
+}
+
+let state = loadState();
+let soundOn = localStorage.getItem(SOUND_KEY) !== '0';
+let currentRotation = 0; // radians
+let spinning = false;
+let lastWinnerIndex = -1;
+let audioCtx = null;
+
+function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+}
+
+function getActivePreset() {
+    let p = state.presets.find(x => x.id === state.activeId);
+    if (!p) {
+        p = state.presets[0];
+        state.activeId = p.id;
+    }
+    return p;
+}
+
+// --- Sound (Web Audio API tick + chime) ---
+function ensureAudio() {
+    if (!soundOn) return null;
+    try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+    } catch { return null; }
+}
+
+function playTick() {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(720, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(320, ctx.currentTime + 0.035);
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.035);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.04);
+}
+
+function playWinChime() {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const t = ctx.currentTime + i * 0.08;
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.1, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.36);
+    });
+}
+
+function toggleSound() {
+    soundOn = !soundOn;
+    localStorage.setItem(SOUND_KEY, soundOn ? '1' : '0');
+    document.getElementById('btnSound').textContent = soundOn ? '🔊 音效：开' : '🔇 音效：关';
+}
+
+// --- Wheel Geometry & Drawing ---
+function getSlices(options) {
+    const totalWeight = options.reduce((s, o) => s + Math.max(1, Number(o.weight) || 1), 0);
+    let acc = 0;
+    return options.map((opt, idx) => {
+        const w = Math.max(1, Number(opt.weight) || 1);
+        const start = (acc / totalWeight) * Math.PI * 2;
+        acc += w;
+        const end = (acc / totalWeight) * Math.PI * 2;
+        return {
+            index: idx,
+            label: opt.label,
+            weight: w,
+            start,
+            end,
+            mid: (start + end) / 2,
+            color: PALETTE[idx % PALETTE.length]
+        };
+    });
+}
+
+function getSliceIndexAtPointer(rotation, slices) {
+    if (!slices.length) return -1;
+    const twoPi = Math.PI * 2;
+    const pointerAngle = ((-Math.PI / 2 - rotation) % twoPi + twoPi) % twoPi;
+    for (let i = 0; i < slices.length; i++) {
+        if (pointerAngle >= slices[i].start && pointerAngle < slices[i].end) {
+            return i;
+        }
+    }
+    return slices.length - 1;
+}
+
+function drawWheel() {
+    const canvas = document.getElementById('wheelCanvas');
+    const rect = canvas.getBoundingClientRect();
+    const size = Math.max(240, Math.round(rect.width || 360));
+    const dpr = window.devicePixelRatio || 1;
+
+    if (canvas.width !== size * dpr || canvas.height !== size * dpr) {
+        canvas.width = size * dpr;
+        canvas.height = size * dpr;
+    }
+
+    const ctx = canvas.getContext('2d');
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, size, size);
+
+    const cx = size / 2;
+    const cy = size / 2;
+    const radius = size / 2 - 6;
+
+    const preset = getActivePreset();
+    const options = preset.options || [];
+
+    if (options.length === 0) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fillStyle = '#e8f3ec';
+        ctx.fill();
+        ctx.fillStyle = '#636e72';
+        ctx.font = '15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('请先添加至少 2 个选项', cx, cy + 55);
+        ctx.restore();
+        return;
+    }
+
+    const slices = getSlices(options);
+
+    // Outer white ring
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius + 4, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+
+    slices.forEach(sl => {
+        const startA = currentRotation + sl.start;
+        const endA = currentRotation + sl.end;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, startA, endA);
+        ctx.closePath();
+        ctx.fillStyle = sl.color;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        // Draw label along slice radius
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate((startA + endA) / 2);
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#ffffff';
+
+        const fontSize = options.length > 10 ? 12 : options.length > 7 ? 13.5 : 15;
+        ctx.font = `600 ${fontSize}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
+        ctx.shadowColor = 'rgba(0,0,0,0.22)';
+        ctx.shadowBlur = 3;
+
+        let text = sl.label;
+        const maxWidth = radius - 58;
+        while (ctx.measureText(text).width > maxWidth && text.length > 2) {
+            text = text.slice(0, -1);
+        }
+        if (text !== sl.label) text = text.slice(0, -1) + '…';
+
+        ctx.fillText(text, radius - 14, 0);
+        ctx.restore();
+    });
+
+    ctx.restore();
+}
+
+// --- Spin Physics ---
+function spinWheel() {
+    if (spinning) return;
+    const preset = getActivePreset();
+    if (!preset.options || preset.options.length < 2) {
+        alert('请至少保留 2 个选项再开始转动！');
+        return;
+    }
+
+    ensureAudio();
+    spinning = true;
+    lastWinnerIndex = -1;
+    document.getElementById('hubBtn').disabled = true;
+    document.getElementById('btnSpin').disabled = true;
+    document.getElementById('btnRemoveWinner').disabled = true;
+    document.getElementById('resultLabel').textContent = '转盘高速旋转中...';
+
+    const slices = getSlices(preset.options);
+    const startRot = currentRotation;
+    const extraTurns = (5 + Math.random() * 3) * Math.PI * 2;
+    const randomOffset = Math.random() * Math.PI * 2;
+    const targetRot = startRot + extraTurns + randomOffset;
+    const duration = 4200;
+    const startTime = performance.now();
+    let prevSlice = getSliceIndexAtPointer(currentRotation, slices);
+
+    function frame(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(1, elapsed / duration);
+        // Smooth quartic ease-out
+        const eased = 1 - Math.pow(1 - t, 4);
+        currentRotation = startRot + (targetRot - startRot) * eased;
+        drawWheel();
+
+        const curSlice = getSliceIndexAtPointer(currentRotation, slices);
+        if (curSlice !== prevSlice && curSlice >= 0) {
+            prevSlice = curSlice;
+            playTick();
+            document.getElementById('resultValue').textContent = slices[curSlice].label;
+        }
+
+        if (t < 1) {
+            requestAnimationFrame(frame);
+        } else {
+            currentRotation = currentRotation % (Math.PI * 2);
+            const winIdx = getSliceIndexAtPointer(currentRotation, slices);
+            finishSpin(winIdx, slices[winIdx]);
+        }
+    }
+
+    requestAnimationFrame(frame);
+}
+
+function finishSpin(winIdx, slice) {
+    spinning = false;
+    lastWinnerIndex = winIdx;
+    document.getElementById('hubBtn').disabled = false;
+    document.getElementById('btnSpin').disabled = false;
+
+    const preset = getActivePreset();
+    const canExclude = preset.options.length > 2;
+    document.getElementById('btnRemoveWinner').disabled = !canExclude;
+    document.getElementById('btnModalExclude').disabled = !canExclude;
+
+    document.getElementById('resultLabel').textContent = '✨ 本次决定结果';
+    document.getElementById('resultValue').textContent = slice.label;
+
+    // Record history
+    const now = new Date();
+    const timeStr = String(now.getMonth() + 1).padStart(2, '0') + '-' +
+        String(now.getDate()).padStart(2, '0') + ' ' +
+        String(now.getHours()).padStart(2, '0') + ':' +
+        String(now.getMinutes()).padStart(2, '0');
+
+    state.history.unshift({
+        preset: preset.name,
+        result: slice.label,
+        time: timeStr
+    });
+    if (state.history.length > 25) state.history.length = 25;
+    saveState();
+    renderHistory();
+
+    playWinChime();
+    launchConfetti();
+
+    document.getElementById('modalWinnerText').textContent = slice.label;
+    document.getElementById('winnerModal').classList.remove('hidden');
+}
+
+function closeWinnerModal() {
+    document.getElementById('winnerModal').classList.add('hidden');
+}
+
+function excludeLastWinner() {
+    const preset = getActivePreset();
+    if (lastWinnerIndex < 0 || lastWinnerIndex >= preset.options.length) return;
+    if (preset.options.length <= 2) {
+        alert('至少保留 2 个选项哦');
+        return;
+    }
+    const removed = preset.options.splice(lastWinnerIndex, 1)[0];
+    lastWinnerIndex = -1;
+    document.getElementById('btnRemoveWinner').disabled = true;
+    document.getElementById('resultLabel').textContent = `已排除「${removed.label}」，可继续抽取`;
+    saveState();
+    renderAll();
+}
+
+// --- Confetti ---
+function launchConfetti() {
+    const canvas = document.getElementById('confettiCanvas');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const ctx = canvas.getContext('2d');
+    const pieces = Array.from({ length: 70 }, () => ({
+        x: window.innerWidth / 2 + (Math.random() - 0.5) * 160,
+        y: window.innerHeight * 0.35,
+        vx: (Math.random() - 0.5) * 12,
+        vy: -Math.random() * 10 - 3,
+        size: 6 + Math.random() * 6,
+        color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+        rot: Math.random() * 360,
+        vr: (Math.random() - 0.5) * 14,
+        alpha: 1
+    }));
+
+    function step() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        pieces.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.35;
+            p.rot += p.vr;
+            p.alpha -= 0.014;
+            if (p.alpha > 0) {
+                alive = true;
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.alpha);
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rot * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                ctx.restore();
+            }
+        });
+        if (alive) requestAnimationFrame(step);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    requestAnimationFrame(step);
+}
+
+// --- Presets & Options CRUD ---
+function renderPresets() {
+    const bar = document.getElementById('presetBar');
+    bar.innerHTML = '';
+    state.presets.forEach(p => {
+        const btn = document.createElement('button');
+        btn.className = 'preset-pill' + (p.id === state.activeId ? ' active' : '');
+        btn.textContent = `${p.icon || '🎡'} ${p.name}`;
+        btn.onclick = () => {
+            if (spinning) return;
+            state.activeId = p.id;
+            lastWinnerIndex = -1;
+            document.getElementById('btnRemoveWinner').disabled = true;
+            document.getElementById('resultLabel').textContent = '点击转盘中心或下方按钮开始抽取';
+            document.getElementById('resultValue').textContent = '准备就绪';
+            saveState();
+            renderAll();
+        };
+        bar.appendChild(btn);
+    });
+
+    const addBtn = document.createElement('button');
+    addBtn.className = 'preset-pill add-pill';
+    addBtn.textContent = '➕ 新建转盘';
+    addBtn.onclick = openNewPresetModal;
+    bar.appendChild(addBtn);
+}
+
+function renderOptions() {
+    const preset = getActivePreset();
+    document.getElementById('currentPresetTitle').textContent = `${preset.icon || '🎡'} ${preset.name}`;
+    document.getElementById('optionCountBadge').textContent = `${preset.options.length} 个选项`;
+
+    const delPresetBtn = document.getElementById('btnDeletePreset');
+    if (preset.builtin) delPresetBtn.classList.add('hidden');
+    else delPresetBtn.classList.remove('hidden');
+
+    const ul = document.getElementById('optionList');
+    ul.innerHTML = '';
+    preset.options.forEach((opt, idx) => {
+        const li = document.createElement('li');
+        li.className = 'option-item';
+        const color = PALETTE[idx % PALETTE.length];
+        li.innerHTML = `
+            <span class="color-dot" style="background:${color}"></span>
+            <span class="option-name">${escHtml(opt.label)}</span>
+            <span class="weight-ctrl" title="权重越大，被抽中概率越高">
+                <button onclick="changeWeight(${idx}, -1)">-</button>
+                <span>×${opt.weight || 1}</span>
+                <button onclick="changeWeight(${idx}, 1)">+</button>
+            </span>
+            <button class="del-btn" title="删除" onclick="removeOption(${idx})">✕</button>
+        `;
+        ul.appendChild(li);
+    });
+}
+
+function addOption() {
+    const input = document.getElementById('newOptionInput');
+    const val = input.value.trim();
+    if (!val) return;
+    const preset = getActivePreset();
+    preset.options.push({ label: val, weight: 1 });
+    input.value = '';
+    saveState();
+    renderAll();
+}
+
+function removeOption(idx) {
+    if (spinning) return;
+    const preset = getActivePreset();
+    preset.options.splice(idx, 1);
+    saveState();
+    renderAll();
+}
+
+function changeWeight(idx, delta) {
+    if (spinning) return;
+    const preset = getActivePreset();
+    const cur = Number(preset.options[idx].weight) || 1;
+    preset.options[idx].weight = Math.min(10, Math.max(1, cur + delta));
+    saveState();
+    renderAll();
+}
+
+function shuffleOptions() {
+    if (spinning) return;
+    const preset = getActivePreset();
+    for (let i = preset.options.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [preset.options[i], preset.options[j]] = [preset.options[j], preset.options[i]];
+    }
+    saveState();
+    renderAll();
+}
+
+function toggleBulkMode() {
+    const listEl = document.getElementById('listMode');
+    const bulkEl = document.getElementById('bulkMode');
+    const btn = document.getElementById('btnBulkToggle');
+    const openingBulk = bulkEl.classList.contains('hidden');
+
+    if (openingBulk) {
+        const preset = getActivePreset();
+        document.getElementById('bulkTextarea').value = preset.options.map(o => o.label).join('\n');
+        listEl.classList.add('hidden');
+        bulkEl.classList.remove('hidden');
+        btn.textContent = '返回列表';
+    } else {
+        bulkEl.classList.add('hidden');
+        listEl.classList.remove('hidden');
+        btn.textContent = '批量编辑';
+    }
+}
+
+function applyBulkEdit() {
+    const lines = document.getElementById('bulkTextarea').value
+        .split(/\r?\n/)
+        .map(s => s.trim())
+        .filter(Boolean);
+    if (lines.length < 2) {
+        alert('请至少输入 2 行选项');
+        return;
+    }
+    const preset = getActivePreset();
+    preset.options = lines.map(label => ({ label, weight: 1 }));
+    saveState();
+    toggleBulkMode();
+    renderAll();
+}
+
+function resetCurrentPreset() {
+    const preset = getActivePreset();
+    const def = DEFAULT_PRESETS.find(d => d.id === preset.id);
+    if (def) {
+        preset.options = JSON.parse(JSON.stringify(def.options));
+    } else {
+        preset.options = [{ label: '选项 A', weight: 1 }, { label: '选项 B', weight: 1 }];
+    }
+    saveState();
+    renderAll();
+}
+
+function openNewPresetModal() {
+    document.getElementById('newPresetNameInput').value = '';
+    document.getElementById('newPresetModal').classList.remove('hidden');
+    setTimeout(() => document.getElementById('newPresetNameInput').focus(), 50);
+}
+
+function closeNewPresetModal() {
+    document.getElementById('newPresetModal').classList.add('hidden');
+}
+
+function confirmNewPreset() {
+    const name = document.getElementById('newPresetNameInput').value.trim();
+    if (!name) return;
+    const id = 'custom_' + Date.now();
+    state.presets.push({
+        id,
+        icon: '✨',
+        name,
+        builtin: false,
+        options: [
+            { label: '选项 1', weight: 1 },
+            { label: '选项 2', weight: 1 },
+            { label: '选项 3', weight: 1 }
+        ]
+    });
+    state.activeId = id;
+    saveState();
+    closeNewPresetModal();
+    renderAll();
+}
+
+function deleteCurrentPreset() {
+    const preset = getActivePreset();
+    if (preset.builtin) return;
+    if (!confirm(`确定要删除自定义转盘「${preset.name}」吗？`)) return;
+    state.presets = state.presets.filter(p => p.id !== preset.id);
+    state.activeId = state.presets[0].id;
+    saveState();
+    renderAll();
+}
+
+function renderHistory() {
+    const ul = document.getElementById('historyList');
+    if (!state.history || state.history.length === 0) {
+        ul.innerHTML = '<li style="justify-content:center;color:var(--text-light);">暂无抽取记录</li>';
+        return;
+    }
+    ul.innerHTML = state.history.map(h => `
+        <li>
+            <span class="h-val">${escHtml(h.result)}</span>
+            <span class="h-meta">${escHtml(h.preset)} · ${escHtml(h.time)}</span>
+        </li>
+    `).join('');
+}
+
+function clearHistory() {
+    state.history = [];
+    saveState();
+    renderHistory();
+}
+
+function escHtml(s) {
+    const d = document.createElement('div');
+    d.textContent = s || '';
+    return d.innerHTML;
+}
+
+function renderAll() {
+    renderPresets();
+    renderOptions();
+    renderHistory();
+    drawWheel();
+}
+
+document.getElementById('btnSound').textContent = soundOn ? '🔊 音效：开' : '🔇 音效：关';
+window.addEventListener('resize', drawWheel);
+renderAll();
+</script>
+</body>
+</html>

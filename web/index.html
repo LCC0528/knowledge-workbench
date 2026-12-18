@@ -66,7 +66,7 @@
 
         .tools-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 16px;
             margin-bottom: 24px;
         }
@@ -177,8 +177,8 @@
 <div class="container">
     <header>
         <h1>🌱 个人工作台</h1>
-        <div class="sub">记账管理 · 英语学习 · AI 最新资讯</div>
-        <div class="badge" id="dateBadge">3 个常用工具</div>
+        <div class="sub">记账管理 · 英语学习 · AI 最新资讯 · 决定大转盘</div>
+        <div class="badge" id="dateBadge">4 个常用工具</div>
     </header>
 
     <div class="section-title">🧰 核心工作台 <span class="count">点击进入</span></div>
@@ -203,6 +203,13 @@
             <h3>AI 最新资讯</h3>
             <p>每日自动抓取 AI 热点 · 中文标题与摘要 · 支持一键实时刷新</p>
             <span class="tag" id="newsTag">加载状态中...</span>
+        </a>
+
+        <a class="tool-card" href="../wheel-workbench/index.html">
+            <div class="icon">🎡</div>
+            <h3>决定大转盘</h3>
+            <p>今天吃什么 · 喝什么 · 周末干嘛 · 支持自定义选项与权重</p>
+            <span class="tag">生活决策</span>
         </a>
     </div>
 
@@ -297,7 +304,7 @@
         renderStreak();
     };
 
-    document.getElementById('dateBadge').textContent = todayStr() + ' · 3 个核心工具';
+    document.getElementById('dateBadge').textContent = todayStr() + ' · 4 个核心工具';
     renderStreak();
 
     // Display latest AI news date badge if available
