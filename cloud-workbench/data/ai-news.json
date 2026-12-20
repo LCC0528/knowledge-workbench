@@ -1,8 +1,168 @@
 {
-  "updated": "2026-12-19",
-  "generated_at": "2026-12-19 10:49",
-  "count": 612,
+  "updated": "2026-12-20",
+  "generated_at": "2026-12-20 10:31",
+  "count": 622,
   "items": [
+    {
+      "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://twitter.com/mark_k/status/2134189805395120497",
+      "source": "Hacker News",
+      "score": 2067,
+      "text": "https://twitter.com/ylecun/status/2134295429923676256",
+      "ai_score": 8.8,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ],
+      "date": "2026-12-20",
+      "topic": "ai"
+    },
+    {
+      "title": "MIT + NO CLAUDE License (MITNC-1.0)",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://github.com/the-shop/mitnc",
+      "source": "Hacker News",
+      "score": 1703,
+      "text": "",
+      "ai_score": 8.8,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ],
+      "date": "2026-12-20",
+      "topic": "ai"
+    },
+    {
+      "title": "Expanding our safeguards on AI research",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "source": "Hacker News",
+      "score": 761,
+      "text": "",
+      "ai_score": 8.8,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ],
+      "date": "2026-12-20",
+      "topic": "ai"
+    },
+    {
+      "title": "Three bugs in Anthropic's verified Rattle parser",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+      "source": "Hacker News",
+      "score": 564,
+      "text": "",
+      "ai_score": 8.0,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ],
+      "date": "2026-12-20",
+      "topic": "ai"
+    },
+    {
+      "title": "Don't pay Claude API rates",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+      "source": "Hacker News",
+      "score": 451,
+      "text": "",
+      "ai_score": 8.0,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ],
+      "date": "2026-12-20",
+      "topic": "ai"
+    },
+    {
+      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ],
+      "date": "2026-12-20",
+      "topic": "ai"
+    },
+    {
+      "title": "How we built Intelligent UI in ChatGPT",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/how-we-built-intelligent-ui",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ],
+      "date": "2026-12-20",
+      "topic": "ai"
+    },
+    {
+      "title": "Introducing GPT-Live-1.2 with full-duplex video",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ],
+      "date": "2026-12-20",
+      "topic": "ai"
+    },
+    {
+      "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "Abundance Wealth Counselors leverages AI to automate paperwork, build custom tools, and catch issues before they become problems.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ],
+      "date": "2026-12-20",
+      "topic": "ai"
+    },
+    {
+      "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/business/customer-stories/qodo",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "GPT-5.6 speeds up reviews and cuts token use compared with GPT-5.5, while GPT-6 raises the share of bug findings users act on by 20%.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ],
+      "date": "2026-12-20",
+      "topic": "ai"
+    },
     {
       "title": "Mistral 5 Nano and Flash",
       "title_zh": "",
