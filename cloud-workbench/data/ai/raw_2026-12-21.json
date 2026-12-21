@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-21",
+  "topic": "ai",
+  "items": [
+    {
+      "title": "Block Anthropic traffic from your websites",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://github.com/LEXUGE/robotic",
+      "source": "Hacker News",
+      "score": 1412,
+      "text": "",
+      "ai_score": 8.8,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ]
+    },
+    {
+      "title": "Don't pay Claude API rates",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+      "source": "Hacker News",
+      "score": 962,
+      "text": "",
+      "ai_score": 8.8,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ]
+    },
+    {
+      "title": "I got a live feed of everyone's Gemini chat titles",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+      "source": "Hacker News",
+      "score": 524,
+      "text": "",
+      "ai_score": 8.0,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ]
+    },
+    {
+      "title": "Mistral 5 Architecture Notes",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html",
+      "source": "Hacker News",
+      "score": 361,
+      "text": "",
+      "ai_score": 8.0,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ]
+    },
+    {
+      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ]
+    },
+    {
+      "title": "How we built Intelligent UI in ChatGPT",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/how-we-built-intelligent-ui",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ]
+    },
+    {
+      "title": "Introducing GPT-Live-1.2 with full-duplex video",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ]
+    },
+    {
+      "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "Abundance Wealth Counselors leverages AI to automate paperwork, build custom tools, and catch issues before they become problems.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ]
+    },
+    {
+      "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/business/customer-stories/qodo",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "GPT-5.6 speeds up reviews and cuts token use compared with GPT-5.5, while GPT-6 raises the share of bug findings users act on by 20%.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ]
+    },
+    {
+      "title": "Market beyond your means",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/market-beyond-your-means",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ]
+    }
+  ]
+}
