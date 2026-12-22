@@ -1,8 +1,168 @@
 {
-  "updated": "2026-12-21",
-  "generated_at": "2026-12-21 10:49",
-  "count": 632,
+  "updated": "2026-12-22",
+  "generated_at": "2026-12-22 12:31",
+  "count": 642,
   "items": [
+    {
+      "title": "OpenAI Voyager",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/voyager/",
+      "source": "Hacker News",
+      "score": 577,
+      "text": "",
+      "ai_score": 8.0,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ],
+      "date": "2026-12-22",
+      "topic": "ai"
+    },
+    {
+      "title": "Upload your agent logs to accelerate open-source LLM research",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://commontraces.org/",
+      "source": "Hacker News",
+      "score": 556,
+      "text": "See also https://www.jonat.li/writing/share-your-traces",
+      "ai_score": 8.0,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ],
+      "date": "2026-12-22",
+      "topic": "ai"
+    },
+    {
+      "title": "GPT‑Ada helps physicists make progress on decades-old problems",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/gpt-ada-physics/",
+      "source": "Hacker News",
+      "score": 351,
+      "text": "Related: https://www.math.columbia.edu/~woit/wordpress/?p=16057",
+      "ai_score": 8.0,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ],
+      "date": "2026-12-22",
+      "topic": "ai"
+    },
+    {
+      "title": "EY study finds AI value is lost where work hasn’t been redesigned",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned",
+      "source": "Hacker News",
+      "score": 320,
+      "text": "",
+      "ai_score": 8.0,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ],
+      "date": "2026-12-22",
+      "topic": "ai"
+    },
+    {
+      "title": "The next generation of game development",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/next-generation-game-development",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ],
+      "date": "2026-12-22",
+      "topic": "ai"
+    },
+    {
+      "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ],
+      "date": "2026-12-22",
+      "topic": "ai"
+    },
+    {
+      "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ],
+      "date": "2026-12-22",
+      "topic": "ai"
+    },
+    {
+      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ],
+      "date": "2026-12-22",
+      "topic": "ai"
+    },
+    {
+      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "source": "Hacker News",
+      "score": 201,
+      "text": "",
+      "ai_score": 7.4,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ],
+      "date": "2026-12-22",
+      "topic": "ai"
+    },
+    {
+      "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
+      "source": "Hacker News",
+      "score": 196,
+      "text": "",
+      "ai_score": 7.4,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ],
+      "date": "2026-12-22",
+      "topic": "ai"
+    },
     {
       "title": "Block Anthropic traffic from your websites",
       "title_zh": "",
