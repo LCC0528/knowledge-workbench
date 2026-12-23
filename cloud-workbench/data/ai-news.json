@@ -1,8 +1,168 @@
 {
-  "updated": "2026-12-22",
-  "generated_at": "2026-12-22 12:31",
-  "count": 642,
+  "updated": "2026-12-23",
+  "generated_at": "2026-12-23 11:45",
+  "count": 652,
   "items": [
+    {
+      "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+      "source": "Hacker News",
+      "score": 1691,
+      "text": "",
+      "ai_score": 8.8,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ],
+      "date": "2026-12-23",
+      "topic": "ai"
+    },
+    {
+      "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://mistral.ai/news/mistral-discovery/",
+      "source": "Hacker News",
+      "score": 1357,
+      "text": "",
+      "ai_score": 8.8,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ],
+      "date": "2026-12-23",
+      "topic": "ai"
+    },
+    {
+      "title": "Ask HN: Where did you move to from Claude Code",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://news.ycombinator.com/item?id=51002896",
+      "source": "Hacker News",
+      "score": 1290,
+      "text": "For the past year I’ve been paying Anthropic for a max subscription, and was very happy with the results. With the recent guardrails changes, I no longer trust the model to write secure code. Where did you move your agentic coding to? Do you pay subscription or per token? What ha...",
+      "ai_score": 8.8,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ],
+      "date": "2026-12-23",
+      "topic": "ai"
+    },
+    {
+      "title": "Claude Opus 5.6 requires data retention by default",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+      "source": "Hacker News",
+      "score": 633,
+      "text": "",
+      "ai_score": 8.8,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ],
+      "date": "2026-12-23",
+      "topic": "ai"
+    },
+    {
+      "title": "I do not consent to be governed by AI corporations",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://humanparadox.org/i-do-not-consent-to-be-governed-by-ai-corporations/",
+      "source": "Hacker News",
+      "score": 413,
+      "text": "",
+      "ai_score": 8.0,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ],
+      "date": "2026-12-23",
+      "topic": "ai"
+    },
+    {
+      "title": "Anthropic is speedrunning the \"trust\" problem",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://news.ycombinator.com/item?id=51010557",
+      "source": "Hacker News",
+      "score": 302,
+      "text": "Anthropic was once the golden child; the antithesis to OpenAI. I’ve read Empire of AI and the various literature that covered the infamous formation of OpenAI and split by the founders. “Claude” has become both a household and professional term, and for most of the modern era wit...",
+      "ai_score": 8.0,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ],
+      "date": "2026-12-23",
+      "topic": "ai"
+    },
+    {
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ],
+      "date": "2026-12-23",
+      "topic": "ai"
+    },
+    {
+      "title": "An update on OpenAI’s approach to safety cases",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ],
+      "date": "2026-12-23",
+      "topic": "ai"
+    },
+    {
+      "title": "Opening an OpenAI Office in Canada",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/opening-an-openai-office-in-canada",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ],
+      "date": "2026-12-23",
+      "topic": "ai"
+    },
+    {
+      "title": "Introducing OpenAI Voyager",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/voyager",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ],
+      "date": "2026-12-23",
+      "topic": "ai"
+    },
     {
       "title": "OpenAI Voyager",
       "title_zh": "",
