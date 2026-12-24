@@ -1,42 +1,44 @@
-# AI 最新资讯日报 - 2026-12-23
+# AI 最新资讯日报 - 2026-12-24
 
-> 自动生成于 2026-12-23 11:45 (UTC+8)
+> 自动生成于 2026-12-24 11:49 (UTC+8)
 
 ## 今日热点（共 10 条）
 
-### 1. Claude won't finish an XSS audit on my own website without “Defense Access” (8.8/10)
-
-**原文**: [Claude won't finish an XSS audit on my own website without “Defense Access”](https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27)
-**来源**: Hacker News
-
-### 2. Mistral Discovery: Frontier AI in the hands of scientists (8.8/10)
+### 1. Mistral Discovery: Frontier AI in the hands of scientists (8.8/10)
 
 **原文**: [Mistral Discovery: Frontier AI in the hands of scientists](https://mistral.ai/news/mistral-discovery/)
 **来源**: Hacker News
 
-### 3. Ask HN: Where did you move to from Claude Code (8.8/10)
+### 2. Tell HN: OpenAI is nerfing their models too, even with Daybreak (8.0/10)
 
-For the past year I’ve been paying Anthropic for a max subscription, and was very happy with the results. With the recent guardrails changes, I no longer trust the model to write secure code. Where did you move your agentic coding to? Do you pay subscription or per token? What ha...
+Today I have been doing a fun, Christmas-themed mini CTF: https://rootkit.zone/challenges/ Separately, I have Daybreak Blue access, and thought I'd test to see if the Anthropic enshittification is contagious. tl;dr it is. Even with Daybreak enabled, 6.1-Sol refused to break the X...
 
-**原文**: [Ask HN: Where did you move to from Claude Code](https://news.ycombinator.com/item?id=51002896)
+**原文**: [Tell HN: OpenAI is nerfing their models too, even with Daybreak](https://news.ycombinator.com/item?id=51027707)
 **来源**: Hacker News
 
-### 4. Claude Opus 5.6 requires data retention by default (8.8/10)
+### 3. Show HN: Tracking HN sentiment on AI labs and their models (8.0/10)
 
-**原文**: [Claude Opus 5.6 requires data retention by default](https://claude.com/changelog/claude-opus-5-6-data-retention)
+**原文**: [Show HN: Tracking HN sentiment on AI labs and their models](https://www.adriankrebs.ch/hn-lab-sentiment/)
 **来源**: Hacker News
 
-### 5. I do not consent to be governed by AI corporations (8.0/10)
+### 4. Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB (8.0/10)
 
-**原文**: [I do not consent to be governed by AI corporations](https://humanparadox.org/i-do-not-consent-to-be-governed-by-ai-corporations/)
+**原文**: [Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB](https://github.com/erfanzar/inferrex)
 **来源**: Hacker News
 
-### 6. Anthropic is speedrunning the "trust" problem (8.0/10)
+### 5. Animating worlds (7.8/10)
 
-Anthropic was once the golden child; the antithesis to OpenAI. I’ve read Empire of AI and the various literature that covered the infamous formation of OpenAI and split by the founders. “Claude” has become both a household and professional term, and for most of the modern era wit...
+A deeper preview of how artists can use AI to create and refine fully editable animations.
 
-**原文**: [Anthropic is speedrunning the "trust" problem](https://news.ycombinator.com/item?id=51010557)
-**来源**: Hacker News
+**原文**: [Animating worlds](https://openai.com/index/animating-worlds)
+**来源**: OpenAI News
+
+### 6. A Sonnet for Another Machine (7.8/10)
+
+OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.
+
+**原文**: [A Sonnet for Another Machine](https://openai.com/index/surprising-agent-behavior-in-eim1)
+**来源**: OpenAI News
 
 ### 7. The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra (7.8/10)
 

@@ -1,8 +1,168 @@
 {
-  "updated": "2026-12-23",
-  "generated_at": "2026-12-23 11:45",
-  "count": 652,
+  "updated": "2026-12-24",
+  "generated_at": "2026-12-24 11:49",
+  "count": 662,
   "items": [
+    {
+      "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://mistral.ai/news/mistral-discovery/",
+      "source": "Hacker News",
+      "score": 1566,
+      "text": "",
+      "ai_score": 8.8,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ],
+      "date": "2026-12-24",
+      "topic": "ai"
+    },
+    {
+      "title": "Tell HN: OpenAI is nerfing their models too, even with Daybreak",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://news.ycombinator.com/item?id=51027707",
+      "source": "Hacker News",
+      "score": 490,
+      "text": "Today I have been doing a fun, Christmas-themed mini CTF: https://rootkit.zone/challenges/ Separately, I have Daybreak Blue access, and thought I'd test to see if the Anthropic enshittification is contagious. tl;dr it is. Even with Daybreak enabled, 6.1-Sol refused to break the X...",
+      "ai_score": 8.0,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ],
+      "date": "2026-12-24",
+      "topic": "ai"
+    },
+    {
+      "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+      "source": "Hacker News",
+      "score": 370,
+      "text": "",
+      "ai_score": 8.0,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ],
+      "date": "2026-12-24",
+      "topic": "ai"
+    },
+    {
+      "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://github.com/erfanzar/inferrex",
+      "source": "Hacker News",
+      "score": 313,
+      "text": "",
+      "ai_score": 8.0,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ],
+      "date": "2026-12-24",
+      "topic": "ai"
+    },
+    {
+      "title": "Animating worlds",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/animating-worlds",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "A deeper preview of how artists can use AI to create and refine fully editable animations.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ],
+      "date": "2026-12-24",
+      "topic": "ai"
+    },
+    {
+      "title": "A Sonnet for Another Machine",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ],
+      "date": "2026-12-24",
+      "topic": "ai"
+    },
+    {
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ],
+      "date": "2026-12-24",
+      "topic": "ai"
+    },
+    {
+      "title": "An update on OpenAI’s approach to safety cases",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ],
+      "date": "2026-12-24",
+      "topic": "ai"
+    },
+    {
+      "title": "Opening an OpenAI Office in Canada",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/opening-an-openai-office-in-canada",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ],
+      "date": "2026-12-24",
+      "topic": "ai"
+    },
+    {
+      "title": "Introducing OpenAI Voyager",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/voyager",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ],
+      "date": "2026-12-24",
+      "topic": "ai"
+    },
     {
       "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
       "title_zh": "",
