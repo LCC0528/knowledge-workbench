@@ -1,8 +1,168 @@
 {
-  "updated": "2026-12-24",
-  "generated_at": "2026-12-24 11:49",
-  "count": 662,
+  "updated": "2026-12-25",
+  "generated_at": "2026-12-25 11:33",
+  "count": 672,
   "items": [
+    {
+      "title": "Open-source AI backers are organizing for a Washington fight",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
+      "source": "Hacker News",
+      "score": 1157,
+      "text": "",
+      "ai_score": 8.8,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ],
+      "date": "2026-12-25",
+      "topic": "ai"
+    },
+    {
+      "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+      "source": "Hacker News",
+      "score": 1114,
+      "text": "",
+      "ai_score": 8.8,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ],
+      "date": "2026-12-25",
+      "topic": "ai"
+    },
+    {
+      "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://github.com/openai/codex/issues/70477",
+      "source": "Hacker News",
+      "score": 463,
+      "text": "",
+      "ai_score": 8.0,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ],
+      "date": "2026-12-25",
+      "topic": "ai"
+    },
+    {
+      "title": "Animating worlds",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/animating-worlds",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "A deeper preview of how artists can use AI to create and refine fully editable animations.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ],
+      "date": "2026-12-25",
+      "topic": "ai"
+    },
+    {
+      "title": "A Sonnet for Another Machine",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ],
+      "date": "2026-12-25",
+      "topic": "ai"
+    },
+    {
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ],
+      "date": "2026-12-25",
+      "topic": "ai"
+    },
+    {
+      "title": "An update on OpenAI’s approach to safety cases",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ],
+      "date": "2026-12-25",
+      "topic": "ai"
+    },
+    {
+      "title": "Opening an OpenAI Office in Canada",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/opening-an-openai-office-in-canada",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ],
+      "date": "2026-12-25",
+      "topic": "ai"
+    },
+    {
+      "title": "Introducing OpenAI Voyager",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://openai.com/index/voyager",
+      "source": "OpenAI News",
+      "score": 0,
+      "text": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
+      "ai_score": 7.8,
+      "tags": [
+        "OpenAI",
+        "AI"
+      ],
+      "date": "2026-12-25",
+      "topic": "ai"
+    },
+    {
+      "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
+      "title_zh": "",
+      "summary_zh": "",
+      "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
+      "source": "Hacker News",
+      "score": 212,
+      "text": "",
+      "ai_score": 7.4,
+      "tags": [
+        "Hacker News",
+        "AI"
+      ],
+      "date": "2026-12-25",
+      "topic": "ai"
+    },
     {
       "title": "Mistral Discovery: Frontier AI in the hands of scientists",
       "title_zh": "",
