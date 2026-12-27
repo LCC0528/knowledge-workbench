@@ -1,12 +1,12 @@
-# AI 最新资讯日报 - 2026-12-26
+# AI 最新资讯日报 - 2026-12-27
 
-> 自动生成于 2026-12-26 11:31 (UTC+8)
+> 自动生成于 2026-12-27 10:59 (UTC+8)
 
 ## 今日热点（共 10 条）
 
-### 1. Open-source AI backers are organizing for a Washington fight (8.8/10)
+### 1. Frontier AI arrives in laptop-sized open models approximately 11 months later (8.8/10)
 
-**原文**: [Open-source AI backers are organizing for a Washington fight](https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight)
+**原文**: [Frontier AI arrives in laptop-sized open models approximately 11 months later](https://epoch.ai/data-insights/laptop-open-models-eci-gap)
 **来源**: Hacker News
 
 ### 2. Animating worlds (7.8/10)
@@ -51,21 +51,19 @@ OpenAI Voyager is a new program giving companies and researchers access to the n
 **原文**: [Introducing OpenAI Voyager](https://openai.com/index/voyager)
 **来源**: OpenAI News
 
-### 8. Ask HN: Does Anthropic use opted-out Claude traces to build RL environments? (7.4/10)
+### 8. Abandonment of safe medical advice by LLMs under patient resistance (7.4/10)
 
-Just read through Anthropic’s privacy policy https://www.anthropic.com/legal/privacy Section 10 says about my inputs and outputs: To improve the Services and conduct research (excluding model training) Section 2 says: ...to train and improve Anthropic AI models, unless you opt ou...
-
-**原文**: [Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?](https://news.ycombinator.com/item?id=51050528)
+**原文**: [Abandonment of safe medical advice by LLMs under patient resistance](https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F)
 **来源**: Hacker News
 
-### 9. Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails (7.4/10)
-
-**原文**: [Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails](https://twitter.com/_sholtodouglas/status/2136543791209455758)
-**来源**: Hacker News
-
-### 10. Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters (7.4/10)
+### 9. Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters (7.4/10)
 
 **原文**: [Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters](https://huggingface.co/blog/LiquidAI/lfm3-dflash2)
+**来源**: Hugging Face
+
+### 10. From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano (7.4/10)
+
+**原文**: [From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano](https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck)
 **来源**: Hugging Face
 
 ---
