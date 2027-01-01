@@ -1,19 +1,19 @@
-# AI 最新资讯日报 - 2026-12-31
+# AI 最新资讯日报 - 2027-01-01
 
-> 自动生成于 2026-12-31 11:58 (UTC+8)
+> 自动生成于 2027-01-01 12:14 (UTC+8)
 
 ## 今日热点（共 10 条）
 
-### 1. How LLMs work, an intuitive and visual guide (8.8/10)
+### 1. Claude Sift Beacon Evidence (8.8/10)
 
-**原文**: [How LLMs work, an intuitive and visual guide](https://www.jonathanlhuang.com/llms/)
+https://x.com/DavidRBellamy/status/2138458339247833340 Claude Desktop sent plaintext chat titles to third-party tracker Sift through a cloaked subdomain : https://www.tomshardware.com/tech-industry/cyber-security/cl... Chat titles and location data erroneously shared with fraud p...
+
+**原文**: [Claude Sift Beacon Evidence](https://github.com/DavidBellamy/claude-sift-beacon-evidence)
 **来源**: Hacker News
 
-### 2. SpaceX used Anthropic AI to train Grok (8.0/10)
+### 2. Opus 5.6 refuses to engage in jokes about Anthropic or Dario (8.0/10)
 
-https://archive.ph/G6gAj , https://unwall.app/www.nytimes.com/2026/12/30/technology/ai-... https://www.reuters.com/business/media-telecom/spacex-covert...
-
-**原文**: [SpaceX used Anthropic AI to train Grok](https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html)
+**原文**: [Opus 5.6 refuses to engage in jokes about Anthropic or Dario](https://twitter.com/thdxr/status/2138493207973376212)
 **来源**: Hacker News
 
 ### 3. Animating worlds (7.8/10)
@@ -58,15 +58,17 @@ OpenAI Voyager is a new program giving companies and researchers access to the n
 **原文**: [Introducing OpenAI Voyager](https://openai.com/index/voyager)
 **来源**: OpenAI News
 
-### 9. Anthropic replaced the spyware Umber Finch with another: Glistening Summit (7.4/10)
+### 9. Ask HN: Good alternatives to Claude? (7.4/10)
 
-**原文**: [Anthropic replaced the spyware Umber Finch with another: Glistening Summit](https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/)
+OK, after recent events, I guess I'm going to deClaude. Unfortunate, as I really liked Opus 5.5 in the first month or two when it came out, but it's now borderline unusable; it makes too many weird changes on its own, for "safety" or just for the sake of what it considers improve...
+
+**原文**: [Ask HN: Good alternatives to Claude?](https://news.ycombinator.com/item?id=51139409)
 **来源**: Hacker News
 
-### 10. Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters (7.4/10)
+### 10. Honest errors or fraud? AI audits of scientific papers raise host of questions (7.4/10)
 
-**原文**: [Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters](https://huggingface.co/blog/LiquidAI/lfm3-dflash2)
-**来源**: Hugging Face
+**原文**: [Honest errors or fraud? AI audits of scientific papers raise host of questions](https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions)
+**来源**: Hacker News
 
 ---
 
